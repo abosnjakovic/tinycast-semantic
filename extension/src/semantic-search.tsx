@@ -39,9 +39,6 @@ export default function Command() {
     }
   }
 
-  const apps = items.filter((item) => item.kind === "app");
-  const notes = items.filter((item) => item.kind === "note");
-
   return (
     <List
       isLoading={isLoading}
@@ -56,61 +53,59 @@ export default function Command() {
           description="launchctl kickstart -k gui/$(id -u)/io.adimension.qmd-tinycast"
         />
       )}
-      {!isDown && apps.length > 0 && (
-        <List.Section title="Apps">
-          {apps.map((app) => (
+      {/* One list in qmd's ranking, the order eval/score.ts measures; the icon and
+          accessory mark the kind. */}
+      {!isDown &&
+        items.map((item) =>
+          item.kind === "app" ? (
             <List.Item
-              key={`app:${app.bundleId}`}
+              key={`app:${item.bundleId}`}
               icon={Icon.AppWindow}
-              title={app.title}
-              subtitle={app.snippet}
+              title={item.title}
+              subtitle={item.snippet}
+              accessories={[{ text: "App" }]}
               actions={
                 <ActionPanel>
                   <Action
                     title="Open App"
                     icon={Icon.AppWindow}
                     onAction={() =>
-                      execFile("open", ["-b", app.bundleId], (error) => {
+                      execFile("open", ["-b", item.bundleId], (error) => {
                         if (error) {
                           showToast({
                             style: Toast.Style.Failure,
                             title: "Could not open app",
-                            message: app.bundleId,
+                            message: item.bundleId,
                           });
                         }
                       })
                     }
                   />
-                  <Action.CopyToClipboard title="Copy Bundle ID" content={app.bundleId} />
+                  <Action.CopyToClipboard title="Copy Bundle ID" content={item.bundleId} />
                 </ActionPanel>
               }
             />
-          ))}
-        </List.Section>
-      )}
-      {!isDown && notes.length > 0 && (
-        <List.Section title="Notes">
-          {notes.map((note) => (
+          ) : (
             <List.Item
-              key={`note:${note.path}`}
+              key={`note:${item.path}`}
               icon={Icon.Document}
-              title={note.title}
-              subtitle={note.snippet}
+              title={item.title}
+              subtitle={item.snippet}
+              accessories={[{ text: "Note" }]}
               actions={
                 <ActionPanel>
                   <Action
                     title="Open in Obsidian"
                     icon={Icon.Document}
-                    onAction={() => open(`obsidian://open?path=${encodeURIComponent(note.path)}`)}
+                    onAction={() => open(`obsidian://open?path=${encodeURIComponent(item.path)}`)}
                   />
-                  <Action.ShowInFinder path={note.path} />
-                  <Action.CopyToClipboard title="Copy Path" content={note.path} />
+                  <Action.ShowInFinder path={item.path} />
+                  <Action.CopyToClipboard title="Copy Path" content={item.path} />
                 </ActionPanel>
               }
             />
-          ))}
-        </List.Section>
-      )}
+          ),
+        )}
     </List>
   );
 }
