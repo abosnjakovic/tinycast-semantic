@@ -1,0 +1,192 @@
+{
+  "description": "App intent queries, blind to curated phrases",
+  "version": 1,
+  "queries": [
+    {
+      "id": "parsec",
+      "query": "control my gaming PC from the laptop",
+      "expected": [
+        "apps/tv.parsec.www.md"
+      ],
+      "k": 5,
+      "excluded": "contaminated: main's T2 prompt used this query as its Parsec phrase example"
+    },
+    {
+      "id": "crossover",
+      "query": "launch an .exe file on macOS",
+      "expected": [
+        "apps/com.codeweavers.CrossOver.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "karabiner",
+      "query": "remap caps lock to escape",
+      "expected": [
+        "apps/org.pqrs.Karabiner-Elements.Settings.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "beekeeper",
+      "query": "browse tables in Postgres and run queries",
+      "expected": [
+        "apps/io.beekeeperstudio.desktop.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "blender",
+      "query": "sculpt and render a character model",
+      "expected": [
+        "apps/org.blenderfoundation.blender.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "tailscale",
+      "query": "reach my home server from anywhere privately",
+      "expected": [
+        "apps/io.tailscale.ipn.macsys.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "insomnia",
+      "query": "send a test POST request to an API",
+      "expected": [
+        "apps/com.kgarg.insomnia.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "hopper",
+      "query": "read the machine code of an executable",
+      "expected": [
+        "apps/com.cryptic-apps.hopper-web-4.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "audiohijack",
+      "query": "capture the sound coming out of Spotify",
+      "expected": [
+        "apps/com.rogueamoeba.audiohijack.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "audiorelay",
+      "query": "use my phone as a microphone for the Mac",
+      "expected": [
+        "apps/com.azefsw.audioconnect.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "diskutility",
+      "query": "erase and format a USB stick",
+      "expected": [
+        "apps/com.apple.DiskUtility.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "activitymonitor",
+      "query": "see which process is eating the CPU",
+      "expected": [
+        "apps/com.apple.ActivityMonitor.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "colormeter",
+      "query": "pick the hex colour of a pixel on screen",
+      "expected": [
+        "apps/com.apple.DigitalColorMeter.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "fontbook",
+      "query": "install and preview typefaces",
+      "expected": [
+        "apps/com.apple.FontBook.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "dictionary",
+      "query": "look up what a word means",
+      "expected": [
+        "apps/com.apple.Dictionary.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "facetime",
+      "query": "join a video call with family",
+      "expected": [
+        "apps/com.apple.FaceTime.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "weather",
+      "query": "do I need an umbrella this afternoon",
+      "expected": [
+        "apps/com.apple.weather.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "calendar",
+      "query": "plan my week's appointments",
+      "expected": [
+        "apps/com.apple.iCal.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "passwords",
+      "query": "find the login I saved for a website",
+      "expected": [
+        "apps/com.apple.Passwords.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "calibre",
+      "query": "convert an epub for my kindle",
+      "expected": [
+        "apps/net.kovidgoyal.calibre.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "pages",
+      "query": "write a formatted letter",
+      "expected": [
+        "apps/com.apple.iWork.Pages.md",
+        "apps/com.apple.TextEdit.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "numbers",
+      "query": "make a budget spreadsheet",
+      "expected": [
+        "apps/com.apple.iWork.Numbers.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "keynote",
+      "query": "build slides for a talk",
+      "expected": [
+        "apps/com.apple.iWork.Keynote.md"
+      ],
+      "k": 5
+    }
+  ]
+}

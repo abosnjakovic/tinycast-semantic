@@ -1,0 +1,134 @@
+{
+  "description": "Vault topic queries, no title words",
+  "version": 1,
+  "queries": [
+    {
+      "id": "herbs",
+      "query": "keep basil and mint alive in a jar on the windowsill without soil",
+      "expected": [
+        "vault/herbs-in-water.md",
+        "vault/raw-sources/herbs-in-water-year-round.md",
+        "vault/wiki/summaries/herbs-in-water-year-round.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "groundcover",
+      "query": "plants that spread quickly to smother weeds in the Blue Mountains",
+      "expected": [
+        "vault/groundcovers.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "fde",
+      "query": "is locking the whole drive with a password worth it for normal people",
+      "expected": [
+        "vault/raw-sources/against-full-disk-encryption.md",
+        "vault/wiki/summaries/against-full-disk-encryption.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "simd",
+      "query": "process many numbers in one CPU instruction with vector registers",
+      "expected": [
+        "vault/raw-sources/everyone-should-know-simd.md",
+        "vault/wiki/summaries/everyone-should-know-simd.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "dnscache",
+      "query": "Cloudflare shrinking how many bytes each resolver entry takes",
+      "expected": [
+        "vault/raw-sources/saving-100tb-dns-cache.md",
+        "vault/wiki/summaries/saving-100tb-dns-cache.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "tax",
+      "query": "what the government takes from wages across a second job with salary packaging",
+      "expected": [
+        "vault/the-two-ponies.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "dirtbike",
+      "query": "service log for my enduro motorbike",
+      "expected": [
+        "vault/husqvarna-fe-501.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "oignon",
+      "query": "anonymous browsing with an exit node in a country I pick",
+      "expected": [
+        "vault/raw-sources/oignon.md",
+        "vault/wiki/summaries/oignon.md",
+        "vault/raw-sources/oignon-docs.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "nyan",
+      "query": "show how far down the buffer I am with a rainbow cat in the editor",
+      "expected": [
+        "vault/raw-sources/nyan-nvim.md",
+        "vault/wiki/summaries/nyan-nvim.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "automata",
+      "query": "use a handset plugged in by cable to capture my voice on the laptop",
+      "expected": [
+        "vault/raw-sources/automata.md",
+        "vault/wiki/summaries/automata.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "homerow",
+      "query": "shift and control on the letter keys misfire when I type quickly",
+      "expected": [
+        "vault/raw-sources/home-row-mods.md",
+        "vault/wiki/summaries/home-row-mods.md",
+        "vault/wiki/summaries/bilateral.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "parse",
+      "query": "return a refined type after checking input rather than a boolean",
+      "expected": [
+        "vault/raw-sources/parse-dont-validate.md",
+        "vault/wiki/summaries/parse-dont-validate.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "sgp",
+      "query": "keeping all domain state inside one long-running GenServer in Elixir",
+      "expected": [
+        "vault/raw-sources/dangers-of-sgp.md",
+        "vault/wiki/summaries/dangers-of-sgp.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "m4",
+      "query": "which language model fits my laptop's memory bandwidth",
+      "expected": [
+        "vault/raw-sources/local-inference-m4-pro.md",
+        "vault/wiki/summaries/local-inference-m4-pro.md",
+        "vault/raw-sources/inkling-2-mini-m4-pro.md",
+        "vault/wiki/summaries/inkling-2-mini-m4-pro.md"
+      ],
+      "k": 5
+    }
+  ]
+}
