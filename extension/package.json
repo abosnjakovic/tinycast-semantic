@@ -1,0 +1,31 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "tinycast-semantic",
+  "title": "Semantic Search",
+  "description": "Search your Obsidian vault and installed apps by meaning, through a local qmd index.",
+  "icon": "command-icon.png",
+  "author": "adam",
+  "categories": [
+    "Productivity"
+  ],
+  "license": "MIT",
+  "commands": [
+    {
+      "name": "semantic-search",
+      "title": "Semantic Search",
+      "subtitle": "Vault and Apps",
+      "description": "Describe what you are after and open the matching note or app",
+      "mode": "view"
+    }
+  ],
+  "scripts": {
+    "build": "bun build src/semantic-search.tsx --target=node --format=cjs --external @raycast/api --external react --external react/jsx-runtime --outfile semantic-search.js",
+    "test": "node --test src/*.test.ts"
+  },
+  "devDependencies": {
+    "@raycast/api": "^1.101.1",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19",
+    "typescript": "^5.6.0"
+  }
+}
