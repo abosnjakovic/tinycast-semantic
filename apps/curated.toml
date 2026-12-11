@@ -1,0 +1,412 @@
+# Curated app text for the tinycast-semantic app notes (contract C1).
+# One table per installed app, keyed by bundle ID exactly, sorted by app name.
+# description overrides the looked-up one; phrases holds exactly 5 entries,
+# none containing a word of the app's own name.
+
+[apps."com.apple.ActivityMonitor"]
+description = "Shows running processes with their CPU, memory, energy, disk and network use."
+phrases = ["see what is using the cpu", "which process is eating memory", "force quit a stuck program", "check which app drains battery", "what is slowing the Mac down"]
+
+[apps."com.apple.airport.airportutility"]
+description = "Sets up and manages Apple AirPort base stations and Time Capsule wireless networks."
+phrases = ["set up a wireless base station", "manage an old apple router", "check my time capsule backup drive", "update router firmware", "configure a home network device"]
+
+[apps."com.ampcode.amp.macos"]
+phrases = ["ai coding agent in my editor", "let a bot write a feature", "delegate programming to a model", "agentic development helper", "refactor code with an llm"]
+
+[apps."com.apple.AppStore"]
+description = "Apple's shop for browsing, buying, installing and updating Mac software."
+phrases = ["download new software", "update my installed programs", "buy a mac program", "install a tool from the official shop", "look for new software to install"]
+
+[apps."com.apple.apps.launcher"]
+description = "Lists every application installed on the Mac so you can browse and open them."
+phrases = ["see every installed program", "browse what is on this Mac", "launch a tool I rarely use", "list of installed software", "replace launchpad to open things"]
+
+[apps."com.rogueamoeba.audiohijack"]
+phrases = ["record sound from an application", "capture what the Mac is playing", "save a streaming show to disk", "record a voice call", "grab output from a browser tab"]
+
+[apps."com.apple.audio.AudioMIDISetup"]
+description = "Configures sound input and output devices, sample rates, aggregate devices and MIDI instruments."
+phrases = ["configure sound input and output devices", "create an aggregate sound device", "change the sample rate", "connect a music keyboard instrument", "route sound between interfaces"]
+
+[apps."com.azefsw.audioconnect"]
+phrases = ["stream sound from my handset to the Mac", "use a mobile as a speaker", "send music between devices", "wireless sound over the network", "play Mac sound on another device"]
+
+[apps."com.apple.Automator"]
+description = "Builds drag-and-drop workflows that automate repetitive tasks on the Mac."
+phrases = ["batch rename a folder of files", "build a workflow to repeat a task", "make a quick action for finder", "run a saved sequence of steps", "drag and drop task automation"]
+
+[apps."io.beekeeperstudio.desktop"]
+phrases = ["run sql queries", "browse a postgres database", "edit rows in a table", "connect to mysql", "inspect a sqlite file"]
+
+[apps."org.blenderfoundation.blender"]
+phrases = ["3d modelling and sculpting", "render an animation", "make a game asset", "uv unwrap a mesh", "simulate cloth and physics"]
+
+[apps."com.apple.BluetoothFileExchange"]
+description = "Sends and browses files wirelessly with nearby paired Bluetooth devices."
+phrases = ["send a document to a nearby device", "wireless transfer to a handset", "browse a paired device's storage", "push a photo over a short range link", "share something with a device beside me"]
+
+[apps."com.apple.iBooksX"]
+description = "Reads and organises ebooks and audiobooks bought or imported on the Mac."
+phrases = ["read an ebook", "organise my reading library", "listen to an audiobook", "open an epub to read", "continue reading where I left off"]
+
+[apps."com.brave.Browser"]
+phrases = ["block ads while reading the web", "private web surfing", "chromium based web client", "open a site without trackers", "search online with more privacy"]
+
+[apps."com.apple.calculator"]
+description = "Calculator for basic, scientific and programmer maths, with unit conversions."
+phrases = ["add up numbers", "work out a percentage", "convert hex to decimal", "how many kilometres in a mile", "do some quick maths"]
+
+[apps."com.apple.iCal"]
+description = "Keeps appointments and events, with invitations and shared schedules."
+phrases = ["schedule a meeting", "what is on today", "add an event to next week", "see my appointments", "book a recurring catch up"]
+
+[apps."net.kovidgoyal.calibre"]
+phrases = ["organise my ebook library", "convert epub to mobi", "send a book to my kindle", "edit ebook metadata", "manage a digital reading collection"]
+
+[apps."so.cap.desktop"]
+phrases = ["record my screen", "make a quick demo video", "share a recording of a bug", "film a walkthrough for a teammate", "save a clip of what I did"]
+
+[apps."com.apple.Chess"]
+description = "Apple's chess game, played against the Mac or another person."
+phrases = ["play a board game against the Mac", "move pawns and knights", "classic strategy game with pieces", "practise openings alone", "two player board match"]
+
+[apps."com.anthropic.claudefordesktop"]
+phrases = ["chat with an ai assistant", "ask a model to write something", "summarise a document with ai", "brainstorm ideas with a chatbot", "desktop ai conversation"]
+
+[apps."com.anthropic.claude-code-url-handler"]
+exclude = true
+
+[apps."com.apple.clock"]
+description = "Alarms, timers, a stopwatch and world clocks for other cities."
+phrases = ["set an alarm", "start a countdown timer", "stopwatch for a workout", "what hour is it in tokyo", "wake me at seven"]
+
+[apps."com.sindresorhus.Color-Picker"]
+phrases = ["grab a colour from anywhere on screen", "choose a shade for design work", "copy a hex value", "eyedropper for the display", "sample hues from any window"]
+
+[apps."com.apple.ColorSyncUtility"]
+description = "Inspects, repairs and applies ICC colour profiles so colour matches between devices."
+phrases = ["check icc profiles", "calibrate how colours print", "inspect a display profile", "match printed and on screen shades", "repair a broken profile"]
+
+[apps."com.apple.Console"]
+description = "Shows system log messages, crash reports and diagnostics from the Mac and connected devices."
+phrases = ["read system log messages", "check a crash report", "see what the os is reporting", "debug with device logs", "look at diagnostic output"]
+
+[apps."com.apple.AddressBook"]
+description = "Address book holding names, phone numbers, email addresses and other contact details."
+phrases = ["look up someone's mobile number", "add a new person's details", "search for a client's email address", "my address book of people", "update a mate's details"]
+
+[apps."maccatalyst.com.emojiAppsGmbh.gameControllerTester"]
+phrases = ["test a gamepad", "check if my joystick works", "see which buttons register", "diagnose stick drift", "verify pad input on the Mac"]
+
+[apps."com.codeweavers.CrossOver"]
+phrases = ["run windows programs on the Mac", "play a pc game without a vm", "use a windows only tool", "wine based compatibility layer", "install an exe on macos"]
+
+[apps."com.sindresorhus.Dato"]
+phrases = ["see upcoming meetings in the menu bar", "world clocks for other countries", "what is the hour in london", "quick look at today's schedule", "join my next call fast"]
+
+[apps."com.blackmagic-design.DaVinciResolveLite"]
+description = "Professional video editing, colour grading, visual effects and audio post-production suite."
+phrases = ["edit a video professionally", "colour grade footage", "cut a film together", "post production for a short movie", "add visual effects to a clip"]
+
+[apps."com.zed-industries.delta"]
+phrases = ["code alongside ai agents", "collaborate on a repo with teammates", "multiplayer editing session", "work with coding bots", "pair programming with a model"]
+
+[apps."com.apple.Dictionary"]
+description = "Looks up word definitions, synonyms and reference entries."
+phrases = ["what does this word mean", "look up a definition", "find a synonym", "check the spelling of a word", "thesaurus for writing"]
+
+[apps."com.apple.DigitalColorMeter"]
+description = "Measures the exact colour of any pixel on screen and copies its value."
+phrases = ["find the exact colour on screen", "sample a pixel value", "get the hex code from my display", "measure a shade shown on screen", "identify a hue under the pointer"]
+
+[apps."com.apple.DiskUtility"]
+description = "Formats, partitions, erases and repairs drives, volumes and disk images."
+phrases = ["format a usb drive", "erase an external volume", "repair a damaged partition", "make a dmg image", "check a drive for errors"]
+
+[apps."com.epicgames.EpicGamesLauncher"]
+phrases = ["install fortnite", "buy pc titles from a shop", "download a free weekly title", "update an installed pc game", "open my unreal engine library"]
+
+[apps."com.apple.FaceTime"]
+description = "Makes video and audio calls to other Apple devices and to shared links."
+phrases = ["video call a friend", "ring someone with the camera on", "start a group video chat", "call family on their iPad", "join a video meeting link"]
+
+[apps."com.apple.findmy"]
+phrases = ["locate a lost iPhone", "where did I leave the airtag", "track devices on a map", "see a friend's location", "play a sound on a missing laptop"]
+
+[apps."org.flameshot.Flameshot"]
+phrases = ["annotate a screengrab", "draw arrows on a screen picture", "mark up what is on my display", "highlight part of the screen to share", "blur a secret in a picture"]
+
+[apps."com.apple.FontBook"]
+description = "Installs, previews, organises and disables typefaces on the Mac."
+phrases = ["install a new typeface", "preview a family of letterforms", "disable duplicate typefaces", "see which typefaces are available", "manage typography on the Mac"]
+
+[apps."com.apple.freeform"]
+description = "Digital whiteboard for sketching, notes, diagrams and collaborating on a shared canvas."
+phrases = ["sketch ideas on a big canvas", "digital whiteboard for planning", "brainstorm visually with others", "draw a diagram with a pencil", "collaborate on a shared board"]
+
+[apps."com.apple.games"]
+phrases = ["see what friends are playing", "jump back into a game", "challenge a mate to a match", "browse my game library", "track achievements and scores"]
+
+[apps."com.apple.garageband10"]
+phrases = ["record a song at home", "make music with virtual instruments", "lay down guitar tracks", "mix a demo on the Mac", "write a tune with loops"]
+
+[apps."org.godotengine.godot"]
+phrases = ["make an indie game", "2d and 3d game development", "open source game engine", "script gameplay with gdscript", "export a game to several platforms"]
+
+[apps."com.apple.grapher"]
+description = "Plots 2D and 3D graphs of mathematical equations and functions."
+phrases = ["plot a mathematical equation", "draw a 3d surface from a formula", "visualise a function curve", "chart an algebraic expression", "see what a sine wave looks like"]
+
+[apps."com.apple.Home"]
+phrases = ["turn off the lights", "control smart plugs", "set the thermostat", "check a doorbell camera", "run a scene before bed"]
+
+[apps."com.cryptic-apps.hopper-web-4"]
+phrases = ["reverse engineer a binary", "read the assembly of an executable", "decompile a program to pseudocode", "inspect what a mach-o does", "debug software without source"]
+
+[apps."com.apple.Image_Capture"]
+description = "Imports pictures from cameras, phones and scanners, and scans documents."
+phrases = ["scan a document", "import pictures from a camera", "scan pages into the Mac", "pull photos off a connected device", "use a flatbed scanner"]
+
+[apps."com.apple.GenerativePlaygroundApp"]
+description = "Creates pictures from text descriptions and photos using Apple Intelligence."
+phrases = ["generate a picture from text", "make a cartoon of a friend", "create ai artwork", "turn a description into art", "produce a fun illustration"]
+
+[apps."com.apple.iMovieApp"]
+phrases = ["edit home video clips", "make a trailer from my footage", "trim and join holiday recordings", "add titles and music to a video", "simple video editing for family films"]
+
+[apps."com.kgarg.insomnia"]
+phrases = ["test a rest api", "send http requests", "try a graphql query", "debug an endpoint response", "save a collection of api calls"]
+
+[apps."com.apple.ScreenContinuity"]
+description = "Shows and controls a nearby iPhone's screen from the Mac."
+phrases = ["use my mobile from the Mac", "see the handset display on my desktop", "control a small device from the laptop", "reply to mobile notifications on the Mac", "open a mobile app from the keyboard"]
+
+[apps."com.apple.journal"]
+phrases = ["write about my day", "keep a daily diary", "reflect on what I did", "record memories with photos", "log how I am feeling"]
+
+[apps."org.pqrs.Karabiner-Elements.Settings"]
+phrases = ["remap caps lock to escape", "customise keyboard keys", "change what a key does", "swap modifier keys", "make a hyper key"]
+
+[apps."org.pqrs.Karabiner-EventViewer"]
+description = "Shows raw keyboard and mouse events for debugging Karabiner remapping rules."
+phrases = ["see which key code was pressed", "check what my keyboard sends", "inspect mouse button signals", "debug a remapping rule", "watch raw input from a device"]
+
+[apps."org.pqrs.Karabiner-VirtualHIDDevice-Manager"]
+exclude = true
+
+[apps."com.apple.iWork.Keynote"]
+description = "Apple's presentation app for building and showing slide decks."
+phrases = ["build a slide deck", "make a presentation for work", "add animations to slides", "present to a room", "design a talk with transitions"]
+
+[apps."com.sindresorhus.Lungo"]
+phrases = ["stop the Mac going to sleep", "keep the display awake", "prevent dimming during a demo", "stay awake while a download runs", "disable idle sleep for a while"]
+
+[apps."com.apple.Magnifier"]
+phrases = ["zoom into small print", "read tiny text with the camera", "enlarge objects around me", "low vision reading aid", "make a distant sign bigger"]
+
+[apps."dev.magnitude.desktop"]
+description = "Runs AI models locally on the Mac for private, offline inference."
+phrases = ["run an ai model on my Mac", "offline inference without the cloud", "chat with a private local model", "load a language model on device", "serve a model from this laptop"]
+
+[apps."com.apple.mail"]
+description = "Apple's email client for reading, writing and organising messages across accounts."
+phrases = ["check my inbox", "reply to a client", "send a message with an attachment", "search for an old message", "write to a colleague"]
+
+[apps."com.apple.Maps"]
+phrases = ["directions to an address", "find a cafe nearby", "plan a drive across town", "look up a street location", "explore a city before a trip"]
+
+[apps."com.apple.MobileSMS"]
+phrases = ["send a text to a friend", "reply to an sms", "group chat with family", "see unread texts", "share a photo with a mate"]
+
+[apps."com.apple.MigrateAssistant"]
+description = "Transfers accounts, files and settings from another Mac, a PC or a backup."
+phrases = ["move files from my old Mac", "transfer accounts to this computer", "copy everything from a backup drive", "bring data from an old laptop", "move my windows pc data across"]
+
+[apps."com.apple.exposelauncher"]
+description = "Shows all open windows and desktop spaces at once so you can switch between them."
+phrases = ["show all open windows", "switch between desktops", "see every window at once", "arrange my spaces", "overview of what is running"]
+
+[apps."com.moonlight-stream.Moonlight"]
+phrases = ["stream games from my gaming pc", "play pc titles on the Mac", "low latency remote gaming", "connect to a nvidia host", "run a windows game over the network"]
+
+[apps."com.apple.Music"]
+phrases = ["play my albums", "listen to songs", "stream a playlist", "shuffle my library", "put on something to listen to"]
+
+[apps."com.apple.news"]
+phrases = ["read today's headlines", "catch up on current affairs", "browse stories from publishers", "see what is happening in the world", "read a magazine article"]
+
+[apps."com.apple.Notes"]
+description = "Writes and organises notes with checklists, images and iCloud syncing."
+phrases = ["jot down a quick thought", "keep a checklist in icloud", "write something to read later", "scribble ideas during a call", "save a snippet of text"]
+
+[apps."com.notproton.NotProton"]
+phrases = ["link steam play with crossover", "play windows games through wine", "bridge my game library to a wine runner", "run pc titles with a compatibility layer", "glue a game store and wine together"]
+
+[apps."com.apple.iWork.Numbers"]
+description = "Apple's spreadsheet app for tables, formulas and charts."
+phrases = ["spreadsheet for a budget", "add up a column of figures", "make a chart from data", "track expenses in a table", "build a financial model with formulas"]
+
+[apps."com.obsproject.obs-studio"]
+phrases = ["stream to twitch", "record my screen for youtube", "live broadcast with scenes", "mix webcam and game footage", "save gameplay to a video file"]
+
+[apps."md.obsidian"]
+phrases = ["open my markdown vault", "write linked notes", "search my knowledge base", "edit plain text wiki files", "see a graph of connected ideas"]
+
+[apps."com.barut.OmniWM"]
+phrases = ["tile my windows automatically", "arrange windows with the keyboard", "split the display into panes", "manage window layout", "snap windows into a grid"]
+
+[apps."org.openlogi.openlogi"]
+phrases = ["configure my mouse buttons", "customise a wireless pointer", "change dpi settings", "remap keys on an external keyboard", "adjust scroll wheel behaviour"]
+
+[apps."dev.kdrag0n.MacVirt"]
+phrases = ["run docker containers fast", "lightweight linux vm on the Mac", "manage containers without docker desktop", "spin up a ubuntu machine", "kubernetes on my laptop"]
+
+[apps."com.apple.iWork.Pages"]
+description = "Apple's word processor for letters, reports, posters and books."
+phrases = ["write a letter", "word processor for a report", "design a newsletter", "draft a resume from a template", "edit a text document"]
+
+[apps."com.apple.Pages"]
+phrases = ["lay out a poster", "make a digital book", "track changes in a document", "format a report with images", "typeset an essay"]
+
+[apps."tv.parsec.www"]
+phrases = ["control my gaming pc from the laptop", "remote desktop into another computer", "play pc games over the internet", "reach my windows machine from away", "low latency screen streaming"]
+
+[apps."com.apple.Passwords"]
+description = "Stores and fills logins, passkeys and verification codes, synced across Apple devices."
+phrases = ["look up a saved login", "autofill a sign in code", "store a passkey", "generate a strong secret", "two factor verification codes"]
+
+[apps."com.apple.mobilephone"]
+phrases = ["make a call to a landline", "dial a number", "answer an incoming call", "call mum back", "see my recent call history"]
+
+[apps."com.apple.PhotoBooth"]
+description = "Takes photos and short videos with the Mac camera, with live effects."
+phrases = ["take a selfie with the webcam", "silly camera effects", "snap a picture of myself", "fun distorted filters", "record a quick video of me"]
+
+[apps."com.apple.Photos"]
+description = "Apple's library for browsing, editing and organising pictures and videos."
+phrases = ["browse my picture library", "edit an image from the camera roll", "make an album of a holiday", "search pictures by face", "crop and adjust a snapshot"]
+
+[apps."com.apple.podcasts"]
+phrases = ["listen to an episode", "subscribe to a show", "download episodes for a flight", "catch up on a series while walking", "queue spoken shows"]
+
+[apps."com.apple.Preview"]
+phrases = ["open a pdf", "sign a document electronically", "annotate a pdf with comments", "resize an image file", "merge pdf documents"]
+
+[apps."com.apple.printcenter"]
+description = "Shows printer queues so jobs can be paused, resumed or cancelled."
+phrases = ["see what is queued for paper", "cancel a stuck document job", "check why a page did not come out", "manage the queue at the office machine", "pause documents waiting on paper"]
+
+[apps."com.apple.QuickTimePlayerX"]
+description = "Plays video and audio files, and records the screen, camera or sound."
+phrases = ["record my screen to a video", "trim a clip", "watch a mov file", "record sound from a microphone", "capture video from a connected camera"]
+
+[apps."com.apple.reminders"]
+phrases = ["shopping list for groceries", "to do list with due dates", "nudge me to call the dentist", "task list synced across devices", "alert me when I get home"]
+
+[apps."com.superlogical.rex"]
+phrases = ["see my shell sessions on the go", "terminal sessions on my iPad", "keep command line work running", "access a linux box from anywhere", "resume a session from mobile"]
+
+[apps."com.apple.Safari"]
+description = "Apple's web browser, with tabs, bookmarks, reading list and extensions."
+phrases = ["browse the web", "open a website", "read a page in reader mode", "check my bookmarks", "search the internet"]
+
+[apps."com.apple.ScreenSharing"]
+description = "Views and controls another Mac's desktop over the network."
+phrases = ["connect to another Mac's desktop", "remote into a computer on the network", "see someone else's display", "help a colleague with their machine", "control a distant desktop over vnc"]
+
+[apps."com.apple.screenshot.launcher"]
+description = "Captures still pictures or video recordings of the screen or a selected area."
+phrases = ["grab a picture of my screen", "record a video of the desktop", "snip part of a window", "save what is on the display", "capture a selected area"]
+
+[apps."com.apple.ScriptEditor2"]
+description = "Writes, runs and saves AppleScript and JavaScript automation for Mac apps."
+phrases = ["write a small automation program", "tell an app what to do automatically", "run code that drives finder", "build an automation snippet", "control other apps programmatically"]
+
+[apps."com.apple.shortcuts"]
+phrases = ["automate a daily task", "build a workflow from actions", "run an automation from the menu bar", "chain app actions together", "trigger a routine by voice"]
+
+[apps."me.saffer.sill.mac"]
+phrases = ["stream a window to my iPad", "use a tablet as a second display", "draw on a Mac window with pencil", "control an app from a touch device", "mirror one window to a tablet"]
+
+[apps."com.apple.siri.launcher"]
+description = "Opens Apple's voice assistant to ask questions and control the Mac by speaking."
+phrases = ["ask the assistant a question", "voice commands for the Mac", "set a timer by speaking", "talk to my computer", "hands free desktop control"]
+
+[apps."com.apple.campo"]
+description = "Apple's assistant app for asking questions and controlling the Mac."
+unsure = true
+phrases = ["ask an ai assistant something", "chat with the built in helper", "speak a request to the computer", "get answers without typing", "voice powered questions on the Mac"]
+
+[apps."com.valvesoftware.steam"]
+description = "Valve's store and launcher for buying, downloading and playing PC games."
+phrases = ["buy pc games", "launch my game library", "install a title from the shop", "play online with friends", "update downloaded titles"]
+
+[apps."com.apple.Stickies"]
+description = "Keeps small sticky notes floating on the desktop."
+phrases = ["leave a note on the desktop", "pin a reminder to the screen", "scribble a number down quickly", "keep text visible while working", "a yellow note for small scraps"]
+
+[apps."com.apple.stocks"]
+phrases = ["check share prices", "track the market today", "watchlist of companies", "see how my portfolio moved", "business and finance headlines"]
+
+[apps."com.apple.SystemProfiler"]
+description = "Reports the Mac's hardware, software and connected device details."
+phrases = ["check my hardware specs", "how much ram is installed", "serial number of this Mac", "what graphics card do I have", "list connected usb devices"]
+
+[apps."com.apple.systempreferences"]
+description = "Changes macOS preferences such as network, display, sound, privacy and login items."
+phrases = ["change my wallpaper", "configure wifi and sound", "adjust display preferences", "turn on dark mode", "manage login items"]
+
+[apps."io.tailscale.ipn.macsys"]
+phrases = ["connect to my home network remotely", "private vpn between my devices", "reach a server behind a firewall", "mesh network for my machines", "secure link to a remote box"]
+
+[apps."com.apple.Terminal"]
+description = "Apple's terminal emulator for running shell commands on macOS."
+phrases = ["run a shell command", "command line on the Mac", "ssh into a server", "use bash or zsh", "type unix commands"]
+
+[apps."so.stencil.tern"]
+description = "Terminal app for running shell commands, with panes, tabs and a modern interface."
+phrases = ["run shell commands in a fast app", "command line with a modern ui", "split panes for my shell work", "ssh sessions with a gpu rendered ui", "a console for daily dev work"]
+
+[apps."com.apple.TextEdit"]
+description = "Simple editor for plain text and rich text documents."
+phrases = ["open a readme file quickly", "simple word processing document", "jot plain words into a file", "write a rtf document", "basic writing without formatting"]
+
+[apps."com.apple.backup.launcher"]
+description = "Backs up the Mac to a drive and restores earlier versions of files."
+phrases = ["restore a deleted file", "back up to an external drive", "recover an earlier version of a document", "scheduled backups of my Mac", "roll a folder back to yesterday"]
+
+[apps."com.abueammar.tinycast"]
+phrases = ["keyboard launcher for the Mac", "open apps with a hotkey", "quick command palette", "search my files from the keyboard", "run extensions from a search bar"]
+
+[apps."com.apple.helpviewer"]
+description = "Short guides to macOS features and how to use the Mac."
+phrases = ["learn what my Mac can do", "how to use this computer", "discover hidden macos tricks", "beginner guidance for the laptop", "short lessons about the os"]
+
+[apps."com.apple.TV"]
+phrases = ["watch a movie", "stream a show", "rent a film", "catch up on a series", "play a purchased video"]
+
+[apps."net.televator.Vimari"]
+phrases = ["keyboard shortcuts for the browser", "vim style web navigation", "scroll a page without the mouse", "follow links by typing letters", "browse without touching the trackpad"]
+
+[apps."org.videolan.vlc"]
+phrases = ["play any video format", "open an mkv file", "watch a dvd", "stream a network video", "media player for odd codecs"]
+
+[apps."com.apple.VoiceMemos"]
+phrases = ["record a spoken note", "capture an idea out loud", "audio recorder for lectures", "save a song idea I hummed", "transcribe a meeting recording"]
+
+[apps."com.apple.VoiceOverUtility"]
+description = "Configures the VoiceOver screen reader: speech, braille, verbosity and navigation."
+phrases = ["configure the screen reader", "adjust spoken feedback", "braille display preferences", "change how the Mac reads aloud", "accessibility reading options"]
+
+[apps."skula.wBlock"]
+phrases = ["stop ads in safari", "hide trackers while reading", "remove annoying banners from sites", "content filtering for the web", "cleaner pages without clutter"]
+
+[apps."com.apple.weather"]
+phrases = ["forecast for tomorrow", "will it rain today", "check the temperature outside", "ten day outlook", "wind and uv conditions"]
+
+[apps."com.apple.dt.Xcode"]
+phrases = ["build an ios app", "develop for apple platforms", "run the iphone simulator", "debug a swift project", "submit an app to the store"]
+
+[apps."net.whatsapp.WhatsApp"]
+phrases = ["message friends overseas", "chat with family abroad", "send a voice note to a group", "free calls over the internet", "reply to a group thread"]
