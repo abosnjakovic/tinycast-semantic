@@ -20,7 +20,7 @@
   ],
   "scripts": {
     "build": "bun build src/semantic-search.tsx --target=node --format=cjs --external @raycast/api --external react --external react/jsx-runtime --outfile semantic-search.js",
-    "test": "node --test src/*.test.ts"
+    "test": "node --test src/*.test.ts && bun run build && ! grep -qE 'jsxDEV|jsx-dev-runtime' semantic-search.js"
   },
   "devDependencies": {
     "@raycast/api": "^1.101.1",
