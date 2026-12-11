@@ -1,0 +1,418 @@
+#!/usr/bin/env python3
+"""Build one Markdown note per installed app for the qmd `tinycast` index.
+
+Standard library only. Network and subprocess lookups sit behind small
+functions so the tests can pass data in instead.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import plistlib
+import subprocess
+import sys
+import time
+import tomllib
+import urllib.error
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+APP_DIRS = (
+    "/Applications",
+    "/Applications/Utilities",
+    "/System/Applications",
+    "/System/Applications/Utilities",
+    "~/Applications",
+)
+DEFAULT_OUT = "~/.local/share/tinycast-semantic/apps"
+CACHE_DIR = Path("~/.cache/tinycast-semantic").expanduser()
+CASK_API = "https://formulae.brew.sh/api/cask.json"
+LOOKUP_URL = "https://itunes.apple.com/lookup?bundleId={}&country=au&entity=macSoftware"
+BREW = "/opt/homebrew/bin/brew"
+APPSTORE_TTL = 30 * 86400
+CATALOGUE_TTL = 7 * 86400
+SOURCES = ("curated", "appstore", "cask-installed", "cask-catalogue", "cask-token", "none")
+
+
+def warn(message: str) -> None:
+    print(message, file=sys.stderr)
+
+
+# --- app bundles ----------------------------------------------------------
+
+
+def discover_apps(dirs=APP_DIRS) -> list[Path]:
+    """Every *.app in the C1 folders, deduped by resolved path."""
+    seen: set[Path] = set()
+    found: list[Path] = []
+    for directory in dirs:
+        base = Path(directory).expanduser()
+        try:
+            entries = sorted(base.glob("*.app"))
+        except OSError:
+            continue
+        for app in entries:
+            resolved = app.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            found.append(app)
+    return found
+
+
+def _text(value) -> str | None:
+    return value.strip() or None if isinstance(value, str) else None
+
+
+def read_app(path: Path) -> dict:
+    """Identity from Info.plist. `*UsageDescription` keys are never touched."""
+    try:
+        with open(path / "Contents" / "Info.plist", "rb") as handle:
+            info = plistlib.load(handle)
+    except (OSError, ValueError, plistlib.InvalidFileException):
+        info = {}
+    if not isinstance(info, dict):
+        info = {}
+    name = _text(info.get("CFBundleDisplayName")) or _text(info.get("CFBundleName")) or path.stem
+    return {
+        "path": path,
+        "file_name": path.name,
+        "bundle_id": _text(info.get("CFBundleIdentifier")),
+        "name": name,
+        "category_type": _text(info.get("LSApplicationCategoryType")),
+    }
+
+
+def category_label(category_type: str | None) -> str | None:
+    """`public.app-category.developer-tools` -> `Developer Tools`."""
+    if not category_type:
+        return None
+    return category_type.rsplit(".", 1)[-1].replace("-", " ").title() or None
+
+
+def mdls_category(path: Path) -> str | None:
+    try:
+        done = subprocess.run(
+            ["mdls", "-raw", "-name", "kMDItemAppStoreCategory", str(path)],
+            capture_output=True,
+            text=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return None
+    value = done.stdout.strip()
+    return None if not value or value == "(null)" else value
+
+
+# --- caches ---------------------------------------------------------------
+
+
+def _cache_read(path: Path, ttl: int):
+    """(payload, fresh). payload is None when there is no usable cache."""
+    try:
+        age = time.time() - path.stat().st_mtime
+        payload = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None, False
+    return payload, age <= ttl
+
+
+def _cache_write(path: Path, payload) -> None:
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(payload), encoding="utf-8")
+    except OSError as exc:
+        warn(f"cache write failed for {path}: {exc}")
+
+
+def _get_json(url: str, timeout: int):
+    with urllib.request.urlopen(url, timeout=timeout) as response:
+        return json.load(response)
+
+
+def appstore_lookup(bundle_id: str) -> dict | None:
+    """App Store record for a bundle ID. Misses are cached too."""
+    cache = CACHE_DIR / "appstore" / f"{urllib.parse.quote(bundle_id, safe='')}.json"
+    payload, fresh = _cache_read(cache, APPSTORE_TTL)
+    if payload is not None and fresh:
+        return payload.get("result")
+    url = LOOKUP_URL.format(urllib.parse.quote(bundle_id, safe=""))
+    try:
+        results = (_get_json(url, 15) or {}).get("results") or []
+    except (OSError, ValueError) as exc:
+        if payload is not None:
+            warn(f"App Store lookup failed for {bundle_id} ({exc}); using stale cache")
+            return payload.get("result")
+        warn(f"App Store lookup failed for {bundle_id} ({exc}); no cache, skipping that source")
+        return None
+    result = results[0] if results and isinstance(results[0], dict) else None
+    _cache_write(cache, {"result": result})
+    return result
+
+
+def cask_app_names(cask: dict):
+    for artifact in cask.get("artifacts") or []:
+        if not isinstance(artifact, dict):
+            continue
+        for entry in artifact.get("app") or []:
+            if isinstance(entry, str):
+                yield Path(entry).name
+
+
+def index_casks(casks) -> tuple[dict, dict]:
+    """(desc by app file name, desc by cask token)."""
+    by_app: dict[str, str] = {}
+    by_token: dict[str, str] = {}
+    for cask in casks or []:
+        if not isinstance(cask, dict):
+            continue
+        desc = _text(cask.get("desc"))
+        if not desc:
+            continue
+        token = _text(cask.get("token"))
+        if token:
+            by_token.setdefault(token, desc)
+        for name in cask_app_names(cask):
+            by_app.setdefault(name, desc)
+    return by_app, by_token
+
+
+def installed_cask_descs() -> dict[str, str]:
+    try:
+        done = subprocess.run(
+            [BREW, "info", "--cask", "--installed", "--json=v2"],
+            capture_output=True,
+            text=True,
+            timeout=180,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        warn(f"brew lookup failed ({exc}); carrying on without installed cask descriptions")
+        return {}
+    if done.returncode != 0:
+        warn(f"brew exited {done.returncode}; carrying on without installed cask descriptions")
+        return {}
+    try:
+        data = json.loads(done.stdout)
+    except ValueError as exc:
+        warn(f"brew output unreadable ({exc}); carrying on without installed cask descriptions")
+        return {}
+    by_app, _ = index_casks(data.get("casks"))
+    return by_app
+
+
+def cask_catalogue() -> tuple[dict, dict]:
+    cache = CACHE_DIR / "cask.json"
+    payload, fresh = _cache_read(cache, CATALOGUE_TTL)
+    if payload is not None and fresh:
+        return index_casks(payload)
+    try:
+        casks = _get_json(CASK_API, 60)
+    except (OSError, ValueError) as exc:
+        if payload is not None:
+            warn(f"cask catalogue fetch failed ({exc}); using stale cache")
+            return index_casks(payload)
+        warn(f"cask catalogue fetch failed ({exc}); no cache, skipping that source")
+        return {}, {}
+    _cache_write(cache, casks)
+    return index_casks(casks)
+
+
+# --- curated --------------------------------------------------------------
+
+
+def load_curated(path: Path) -> dict:
+    try:
+        with open(path, "rb") as handle:
+            data = tomllib.load(handle)
+    except FileNotFoundError:
+        return {}
+    apps = data.get("apps") or {}
+    return {k: v for k, v in apps.items() if isinstance(v, dict)}
+
+
+# --- notes ----------------------------------------------------------------
+
+
+def first_line(text) -> str | None:
+    """First non-empty line, whitespace collapsed."""
+    if not isinstance(text, str):
+        return None
+    for line in text.splitlines():
+        collapsed = " ".join(line.split())
+        if collapsed:
+            return collapsed
+    return None
+
+
+def note_text(name: str, description: str | None, category: str | None, phrases) -> str:
+    lines = [f"# {name}"]
+    if description:
+        lines.append(description)
+    if category:
+        lines.append(f"Category: {category}")
+    if phrases:
+        lines.append("Search phrases: " + "; ".join(phrases))
+    return "\n".join(lines) + "\n"
+
+
+def write_if_changed(path: Path, text: str) -> bool:
+    try:
+        if path.read_text(encoding="utf-8") == text:
+            return False
+    except (OSError, ValueError):
+        pass
+    path.write_text(text, encoding="utf-8")
+    return True
+
+
+def token_candidates(file_name: str):
+    token = Path(file_name).stem.lower().replace(" ", "-")
+    return (token, f"{token}-app")
+
+
+def build(
+    apps,
+    curated,
+    out_dir: Path,
+    *,
+    phrases: bool = True,
+    appstore=lambda bundle_id: None,
+    cask_installed=None,
+    cask_by_app=None,
+    cask_by_token=None,
+    mdls=lambda path: None,
+) -> dict:
+    """Write the notes. Returns counts, the no-description list and file stats."""
+    cask_installed = cask_installed or {}
+    cask_by_app = cask_by_app or {}
+    cask_by_token = cask_by_token or {}
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    counts = dict.fromkeys(SOURCES, 0)
+    missing: list[str] = []
+    produced: set[str] = set()
+    written = 0
+
+    for app in apps:
+        bundle_id = app["bundle_id"]
+        config = curated.get(bundle_id) or {}
+        if config.get("exclude"):
+            continue
+
+        store = None
+        store_fetched = False
+
+        def store_record():
+            nonlocal store, store_fetched
+            if not store_fetched:
+                store = appstore(bundle_id)
+                store_fetched = True
+            return store or {}
+
+        description = _text(config.get("description"))
+        source = "curated" if description else None
+        if not description:
+            description = first_line(store_record().get("description"))
+            source = "appstore" if description else None
+        if not description:
+            description = _text(cask_installed.get(app["file_name"]))
+            source = "cask-installed" if description else None
+        if not description:
+            description = _text(cask_by_app.get(app["file_name"]))
+            source = "cask-catalogue" if description else None
+        if not description:
+            for token in token_candidates(app["file_name"]):
+                description = _text(cask_by_token.get(token))
+                if description:
+                    source = "cask-token"
+                    break
+        if not description:
+            source = "none"
+            missing.append(f"{app['name']} ({bundle_id})")
+        counts[source] += 1
+
+        category = category_label(app.get("category_type"))
+        if not category:
+            category = _text(mdls(app["path"]))
+        if not category:
+            category = _text(store_record().get("primaryGenreName"))
+
+        note = note_text(
+            app["name"],
+            description,
+            category,
+            [p for p in config.get("phrases") or [] if isinstance(p, str)] if phrases else [],
+        )
+        file_name = f"{bundle_id}.md"
+        produced.add(file_name)
+        if write_if_changed(out_dir / file_name, note):
+            written += 1
+
+    removed = 0
+    for stale in out_dir.glob("*.md"):
+        if stale.name not in produced:
+            stale.unlink()
+            removed += 1
+
+    return {
+        "counts": counts,
+        "missing": missing,
+        "written": written,
+        "removed": removed,
+        "notes": len(produced),
+    }
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="Build app notes for the tinycast index.")
+    parser.add_argument("--no-phrases", action="store_true", help="leave out the search phrases line")
+    parser.add_argument("--out", default=DEFAULT_OUT, help=f"output directory (default {DEFAULT_OUT})")
+    args = parser.parse_args(argv)
+
+    apps = []
+    without_id = []
+    for path in discover_apps():
+        info = read_app(path)
+        if info["bundle_id"]:
+            apps.append(info)
+        else:
+            without_id.append(path.name)
+    if without_id:
+        warn(f"no CFBundleIdentifier ({len(without_id)}): " + ", ".join(sorted(without_id)))
+
+    curated_path = Path(__file__).resolve().parent / "curated.toml"
+    try:
+        curated = load_curated(curated_path)
+    except (tomllib.TOMLDecodeError, OSError) as exc:
+        warn(f"{curated_path}: {exc}")
+        return 2
+
+    cask_by_app, cask_by_token = cask_catalogue()
+    try:
+        result = build(
+            apps,
+            curated,
+            Path(args.out).expanduser(),
+            phrases=not args.no_phrases,
+            appstore=appstore_lookup,
+            cask_installed=installed_cask_descs(),
+            cask_by_app=cask_by_app,
+            cask_by_token=cask_by_token,
+            mdls=mdls_category,
+        )
+    except OSError as exc:
+        warn(f"cannot write notes: {exc}")
+        return 2
+
+    counts = result["counts"]
+    warn("sources: " + ", ".join(f"{name}={counts[name]}" for name in SOURCES))
+    warn(f"notes={result['notes']} written={result['written']} removed={result['removed']}")
+    if result["missing"]:
+        warn("no description: " + ", ".join(sorted(result["missing"])))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,216 @@
+"""Offline tests for the app note builder."""
+
+import plistlib
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import build  # noqa: E402  (needs the path above)
+
+
+def app(name="Parsec", bundle_id="com.parsec.app", category_type=None, file_name=None):
+    return {
+        "path": Path(f"/Applications/{file_name or name + '.app'}"),
+        "file_name": file_name or f"{name}.app",
+        "bundle_id": bundle_id,
+        "name": name,
+        "category_type": category_type,
+    }
+
+
+class BuildTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def run_build(self, apps, curated=None, **kwargs):
+        return build.build(apps, curated or {}, self.out, **kwargs)
+
+    def note(self, bundle_id="com.parsec.app"):
+        return (self.out / f"{bundle_id}.md").read_text()
+
+    def test_note_format_matches_contract(self):
+        curated = {"com.parsec.app": {"description": "Remote desktop.", "phrases": ["a", "b", "c", "d", "e"]}}
+        self.run_build([app(category_type="public.app-category.utilities")], curated)
+        self.assertEqual(
+            self.note(),
+            "# Parsec\nRemote desktop.\nCategory: Utilities\nSearch phrases: a; b; c; d; e\n",
+        )
+
+    def test_missing_values_drop_their_lines(self):
+        self.run_build([app()])
+        self.assertEqual(self.note(), "# Parsec\n")
+
+    def test_no_phrases_drops_the_phrases_line(self):
+        curated = {"com.parsec.app": {"description": "Remote desktop.", "phrases": ["a", "b", "c", "d", "e"]}}
+        self.run_build([app()], curated, phrases=False)
+        self.assertEqual(self.note(), "# Parsec\nRemote desktop.\n")
+
+    def test_source_order(self):
+        apps = [
+            app(name="One", bundle_id="one"),
+            app(name="Two", bundle_id="two"),
+            app(name="Three", bundle_id="three"),
+            app(name="Four", bundle_id="four"),
+            app(name="Five", bundle_id="five"),
+            app(name="Six", bundle_id="six"),
+        ]
+        store = {
+            "one": {"description": "store one"},
+            "two": {"description": "store two"},
+        }
+        result = self.run_build(
+            apps,
+            {"one": {"description": "curated one"}},
+            appstore=store.get,
+            cask_installed={"One.app": "installed one", "Two.app": "installed two", "Three.app": "installed three"},
+            cask_by_app={"One.app": "cat one", "Four.app": "cat four"},
+            cask_by_token={"one": "tok one", "five": "tok five", "six-app": "tok six"},
+        )
+        self.assertEqual(self.note("one").splitlines()[1], "curated one")
+        self.assertEqual(self.note("two").splitlines()[1], "store two")
+        self.assertEqual(self.note("three").splitlines()[1], "installed three")
+        self.assertEqual(self.note("four").splitlines()[1], "cat four")
+        self.assertEqual(self.note("five").splitlines()[1], "tok five")
+        self.assertEqual(self.note("six").splitlines()[1], "tok six")
+        self.assertEqual(
+            result["counts"],
+            {"curated": 1, "appstore": 1, "cask-installed": 1, "cask-catalogue": 1, "cask-token": 2, "none": 0},
+        )
+        self.assertEqual(result["missing"], [])
+
+    def test_appstore_description_uses_first_non_empty_line_collapsed(self):
+        store = {"com.parsec.app": {"description": "\n\n  Remote   desktop,\tdone well.  \n\nSecond paragraph.\n"}}
+        self.run_build([app()], appstore=store.get)
+        self.assertEqual(self.note().splitlines()[1], "Remote desktop, done well.")
+
+    def test_no_description_is_reported_not_fatal(self):
+        result = self.run_build([app()])
+        self.assertEqual(result["counts"]["none"], 1)
+        self.assertEqual(result["missing"], ["Parsec (com.parsec.app)"])
+        self.assertTrue((self.out / "com.parsec.app.md").exists())
+
+    def test_category_fallback_chain(self):
+        store = {"a": {"primaryGenreName": "Productivity"}, "b": {"primaryGenreName": "Games"}}
+        mdls = {Path("/Applications/B.app"): "Graphics & Design", Path("/Applications/C.app"): "Ignored"}
+        apps = [
+            app(name="A", bundle_id="a"),
+            app(name="B", bundle_id="b"),
+            app(name="C", bundle_id="c", category_type="public.app-category.developer-tools"),
+        ]
+        self.run_build(apps, appstore=store.get, mdls=mdls.get)
+        self.assertEqual(self.note("a").splitlines()[-1], "Category: Productivity")
+        self.assertEqual(self.note("b").splitlines()[-1], "Category: Graphics & Design")
+        self.assertEqual(self.note("c").splitlines()[-1], "Category: Developer Tools")
+
+    def test_exclude_skips_the_app_and_removes_its_note(self):
+        stale = self.out / "com.parsec.app.md"
+        stale.write_text("# Parsec\n")
+        result = self.run_build([app()], {"com.parsec.app": {"exclude": True}})
+        self.assertFalse(stale.exists())
+        self.assertEqual(result["notes"], 0)
+        self.assertEqual(sum(result["counts"].values()), 0)
+
+    def test_stale_notes_are_removed(self):
+        (self.out / "com.old.app.md").write_text("# Old\n")
+        (self.out / "keep.txt").write_text("not a note")
+        result = self.run_build([app()])
+        self.assertFalse((self.out / "com.old.app.md").exists())
+        self.assertTrue((self.out / "keep.txt").exists())
+        self.assertEqual(result["removed"], 1)
+
+    def test_unchanged_notes_are_not_rewritten(self):
+        self.run_build([app()])
+        note = self.out / "com.parsec.app.md"
+        before = note.stat().st_mtime_ns
+        result = self.run_build([app()])
+        self.assertEqual(result["written"], 0)
+        self.assertEqual(note.stat().st_mtime_ns, before)
+
+    def test_changed_note_is_rewritten(self):
+        self.run_build([app()])
+        result = self.run_build([app()], {"com.parsec.app": {"description": "New."}})
+        self.assertEqual(result["written"], 1)
+        self.assertEqual(self.note(), "# Parsec\nNew.\n")
+
+
+class PlistTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def fake_app(self, name, info):
+        bundle = self.root / name
+        (bundle / "Contents").mkdir(parents=True)
+        with open(bundle / "Contents" / "Info.plist", "wb") as handle:
+            plistlib.dump(info, handle)
+        return bundle
+
+    def test_display_name_wins_then_bundle_name_then_stem(self):
+        full = self.fake_app(
+            "Thing.app",
+            {
+                "CFBundleIdentifier": "com.x.thing",
+                "CFBundleDisplayName": "Thing Pro",
+                "CFBundleName": "Thing",
+                "LSApplicationCategoryType": "public.app-category.developer-tools",
+            },
+        )
+        named = self.fake_app("Other.app", {"CFBundleIdentifier": "com.x.other", "CFBundleName": "Other Name"})
+        bare = self.fake_app("Bare.app", {"CFBundleIdentifier": "com.x.bare"})
+        self.assertEqual(build.read_app(full)["name"], "Thing Pro")
+        self.assertEqual(build.read_app(full)["category_type"], "public.app-category.developer-tools")
+        self.assertEqual(build.read_app(named)["name"], "Other Name")
+        self.assertEqual(build.read_app(bare)["name"], "Bare")
+
+    def test_app_without_bundle_identifier_has_none(self):
+        bundle = self.fake_app("Helper.app", {"CFBundleName": "Helper"})
+        self.assertIsNone(build.read_app(bundle)["bundle_id"])
+
+    def test_unreadable_plist_is_survivable(self):
+        bundle = self.root / "Broken.app"
+        (bundle / "Contents").mkdir(parents=True)
+        (bundle / "Contents" / "Info.plist").write_bytes(b"not a plist")
+        info = build.read_app(bundle)
+        self.assertIsNone(info["bundle_id"])
+        self.assertEqual(info["name"], "Broken")
+
+
+class CaskTest(unittest.TestCase):
+    def test_index_casks_maps_app_names_and_tokens(self):
+        casks = [
+            {"token": "parsec", "desc": "Remote desktop", "artifacts": [{"app": ["Parsec.app"]}, {"zap": []}]},
+            {"token": "nodesc", "artifacts": [{"app": ["Nope.app"]}]},
+        ]
+        by_app, by_token = build.index_casks(casks)
+        self.assertEqual(by_app, {"Parsec.app": "Remote desktop"})
+        self.assertEqual(by_token, {"parsec": "Remote desktop"})
+
+    def test_token_candidates(self):
+        self.assertEqual(build.token_candidates("Visual Studio Code.app"), ("visual-studio-code", "visual-studio-code-app"))
+
+
+class CuratedTest(unittest.TestCase):
+    def test_missing_file_is_empty_and_bad_toml_raises(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(build.load_curated(root / "absent.toml"), {})
+            bad = root / "bad.toml"
+            bad.write_text("[apps\n")
+            with self.assertRaises(Exception):
+                build.load_curated(bad)
+
+    def test_unsure_is_ignored_for_output(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build.build([app()], {"com.parsec.app": {"description": "D.", "unsure": True}}, out)
+            self.assertEqual((out / "com.parsec.app.md").read_text(), "# Parsec\nD.\n")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Rebuild the app notes, then update and embed the tinycast index.
+set -euo pipefail
+
+# launchd runs this with a bare PATH.
+export PATH="/opt/homebrew/bin:/run/current-system/sw/bin:$PATH"
+
+repo="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$repo"
+
+python3 apps/build.py
+qmd --index tinycast update
+qmd --index tinycast embed
