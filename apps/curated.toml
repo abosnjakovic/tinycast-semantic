@@ -426,66 +426,86 @@ phrases = ["message friends overseas", "chat with family abroad", "send a voice 
 
 [shortcuts."Bulk Tag Notes"]
 description = "Adds the same tags to several notes at once."
+phrases = ["label many documents at once", "add the same keyword to several entries", "organise a batch of writing by topic", "apply categories to lots of pages", "mark a group of jottings with one label"]
 
 [shortcuts."Codictate Dictation"]
 description = "Starts offline dictation with Codictate and turns speech into text."
+phrases = ["turn my voice into text", "speak instead of typing", "offline speech to text", "transcribe what I say", "talk and have it written down"]
 
 [shortcuts."Create Note"]
 description = "Creates a new note."
+phrases = ["jot something down quickly", "start a new page of writing", "write down an idea before I forget", "capture a quick thought", "make a fresh memo"]
 
 [shortcuts."Find RoboVac."]
 description = "Makes the robot vacuum play a sound so you can find it."
+phrases = ["where is the vacuum hiding", "make the robot beep", "locate the floor robot", "the vacuum is stuck somewhere", "play a sound on the vacuum"]
 
 [shortcuts."Let RoboVac pause cleaning."]
 description = "Pauses the robot vacuum mid-clean."
+phrases = ["hold the vacuum for a moment", "stop the robot for now without sending it home", "the vacuum is too loud during a call", "halt the floor robot mid run", "freeze the vacuum where it is"]
 
 [shortcuts."Let RoboVac resume cleaning."]
 description = "Resumes a paused robot vacuum clean."
+phrases = ["carry on vacuuming", "continue where the robot stopped", "unpause the vacuum", "get the floor robot going again", "finish the vacuuming it started"]
 
 [shortcuts."Let RoboVac return to dock."]
 description = "Sends the robot vacuum back to its charging dock."
+phrases = ["send the vacuum home", "put the robot back on its charger", "the vacuum needs a recharge", "stop vacuuming and go back to base", "park the floor robot"]
 
 [shortcuts."Let RoboVac start cleaning."]
 description = "Starts the robot vacuum cleaning the house."
+phrases = ["vacuum the house now", "send the robot round the floors", "run the vacuum while I am out", "tidy up the floor dust", "begin a vacuum run"]
 
 [shortcuts."Navigate to home"]
 description = "Starts directions home in Maps."
+phrases = ["directions back to my place", "how do I get back to my house", "route me back to where I live", "drive back to my place", "fastest way back to my house"]
 
 [shortcuts."Ok Google"]
 description = "Starts a voice request to Google's assistant."
+phrases = ["ask the other voice assistant", "ask gemini a question", "voice search the web", "spoken web search", "talk to the android helper"]
 
 [shortcuts."Read Later"]
 description = "Saves the current page or link to read later."
+phrases = ["save this article for tonight", "bookmark a page to come back to", "keep a link for the weekend", "stash this story to finish afterwards", "queue an article for the commute"]
 
 [shortcuts."Share Availability"]
 description = "Shares your free times with someone."
+phrases = ["send someone my free times", "tell a friend when I am free", "which slots am I open this week", "offer meeting times from my calendar", "let someone know when I can meet"]
 unsure = true
 
 [shortcuts."Shazam shortcut"]
 description = "Listens to the music playing and names the song."
+phrases = ["what song is this", "name the music playing", "identify a tune in the room", "who sings this track", "recognise the song on the radio"]
 
 [shortcuts."Show driver licence"]
 description = "Shows the digital driver licence."
+phrases = ["prove my identity", "display my id card", "the police want my id", "photo id for the bottle shop", "my government id on the phone"]
 
 [shortcuts."Start Pomodoro"]
 description = "Starts a Pomodoro focus timer."
+phrases = ["focus for twenty five minutes", "begin a focus timer", "work sprint timer", "time a deep work session", "help me concentrate for a while"]
 
 [shortcuts."Start voice conversation with ChatGPT"]
 description = "Opens a spoken conversation with ChatGPT."
+phrases = ["talk out loud to the ai", "speak with openai's assistant", "have a spoken chat with an llm", "ask the ai a question by speaking", "hands free ai assistant"]
 
 [shortcuts."Tailbridge"]
 description = "Sends files or traffic to another device over Tailscale."
+phrases = ["send a file to my other computer", "move files between my devices over the vpn", "share something across my private network", "copy a file to the laptop over tailscale", "beam a document to another machine"]
 unsure = true
 
 [shortcuts."Take a Break"]
 description = "Starts a break from work, such as a timer or a reminder to step away."
+phrases = ["step away from the screen", "rest my eyes for a few minutes", "remind me to stretch", "pause work for a while", "time for a breather"]
 unsure = true
 
 [shortcuts."Tea Timer"]
 description = "Starts a timer for steeping tea."
+phrases = ["how long to steep a cuppa", "remind me when the brew is ready", "countdown for a hot drink", "do not let the cuppa stew", "steeping alarm"]
 
 [shortcuts."Text Last Image"]
 description = "Sends the most recent photo in a message."
+phrases = ["send my newest photo to someone", "message the picture I just took", "share the most recent snap", "send that screenshot by message", "forward my latest pic"]
 
 [shortcuts."What’s a shortcut?"]
 exclude = true
