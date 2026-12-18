@@ -236,6 +236,66 @@ class PlistTest(unittest.TestCase):
         self.assertEqual(info["name"], "Broken")
 
 
+class PaneTest(unittest.TestCase):
+    POINT = {"EXAppExtensionAttributes": {"EXExtensionPointIdentifier": "com.apple.Settings.extension.ui"}}
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def fake_appex(self, name, info, english=None):
+        contents = self.root / name / "Contents"
+        (contents / "Resources").mkdir(parents=True)
+        with open(contents / "Info.plist", "wb") as handle:
+            plistlib.dump(info, handle)
+        if english is not None:
+            with open(contents / "Resources" / "InfoPlist.loctable", "wb") as handle:
+                plistlib.dump({"en": english, "fr": {"CFBundleDisplayName": "Souris"}}, handle)
+        return self.root / name
+
+    def test_english_table_name_wins_then_display_name_then_bundle_name(self):
+        mouse = self.fake_appex(
+            "MouseExtension.appex",
+            {**self.POINT, "CFBundleIdentifier": "com.apple.Mouse-Settings.extension", "CFBundleName": "MouseExtension"},
+            english={"CFBundleDisplayName": "Mouse"},
+        )
+        legacy = self.fake_appex(
+            "Old.appex",
+            {
+                "NSExtension": {"NSExtensionPointIdentifier": "com.apple.Settings.extension.ui"},
+                "CFBundleIdentifier": "com.apple.old",
+                "CFBundleDisplayName": "Old Pane",
+                "CFBundleName": "OldExtension",
+            },
+        )
+        self.assertEqual(
+            build.read_pane(mouse), {"id": "com.apple.Mouse-Settings.extension", "key": "com.apple.Mouse-Settings.extension", "name": "Mouse"}
+        )
+        self.assertEqual(build.read_pane(legacy)["name"], "Old Pane")
+
+    def test_only_settings_panes_are_found_and_bad_xml_is_skipped(self):
+        self.fake_appex("Sound.appex", {**self.POINT, "CFBundleIdentifier": "com.apple.Sound-Settings.extension"})
+        self.fake_appex(
+            "Wallpaper.appex",
+            {"EXAppExtensionAttributes": {"EXExtensionPointIdentifier": "com.apple.wallpaper"}, "CFBundleIdentifier": "w"},
+        )
+        broken = self.root / "Broken.appex" / "Contents"
+        broken.mkdir(parents=True)
+        (broken / "Info.plist").write_bytes(b'<?xml version="1.0"?><plist><dict><key>a</key><string>a & b</string></dict></plist>')
+        self.assertEqual([p["id"] for p in build.discover_panes(self.root)], ["com.apple.Sound-Settings.extension"])
+
+    def test_curated_name_replaces_the_scanned_one_and_an_empty_scan_keeps_notes(self):
+        out = self.root / "settings"
+        pane = {"id": "com.apple.HeadphoneSettings", "key": "com.apple.HeadphoneSettings", "name": "HeadphoneSettingsExtension"}
+        curated = {"com.apple.HeadphoneSettings": {"name": "Headphones", "description": "AirPods and other headphones."}}
+        build.build_items([pane], curated, out)
+        note = out / "com.apple.HeadphoneSettings.md"
+        self.assertEqual(note.read_text(), "# Headphones\nAirPods and other headphones.\n")
+        self.assertIsNone(build.build_items(build.discover_panes(self.root / "missing"), curated, out))
+        self.assertTrue(note.exists())
+
+
 class CaskTest(unittest.TestCase):
     def test_index_casks_maps_app_names_and_tokens(self):
         casks = [

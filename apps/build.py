@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one Markdown note per installed app and per shortcut for the qmd `tinycast` index.
+"""Build one Markdown note per installed app, shortcut and System Settings pane for the qmd `tinycast` index.
 
 Standard library only. Network and subprocess lookups sit behind small
 functions so the tests can pass data in instead.
@@ -19,6 +19,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+from xml.parsers.expat import ExpatError
 
 APP_DIRS = (
     "/Applications",
@@ -29,6 +30,9 @@ APP_DIRS = (
 )
 DEFAULT_OUT = "~/.local/share/tinycast-semantic/apps"
 SHORTCUTS_OUT = "~/.local/share/tinycast-semantic/shortcuts"
+SETTINGS_OUT = "~/.local/share/tinycast-semantic/settings"
+SETTINGS_DIR = Path("/System/Library/ExtensionKit/Extensions")
+SETTINGS_POINT = "com.apple.Settings.extension.ui"
 SHORTCUTS = "/usr/bin/shortcuts"
 SHORTCUT_LINE = re.compile(r"(.+) \(([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})\)")
 CACHE_DIR = Path("~/.cache/tinycast-semantic").expanduser()
@@ -70,15 +74,20 @@ def _text(value) -> str | None:
     return value.strip() or None if isinstance(value, str) else None
 
 
+def read_plist(path: Path) -> dict:
+    """A plist file's top-level dict, or {} when it is missing, unreadable or not a dict."""
+    try:
+        with open(path, "rb") as handle:
+            data = plistlib.load(handle)
+    # macOS ships plists plistlib rejects as XML (`NeptuneOneWallpaper.appex`).
+    except (OSError, ValueError, ExpatError, plistlib.InvalidFileException):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
 def read_app(path: Path) -> dict:
     """Identity from Info.plist. `*UsageDescription` keys are never touched."""
-    try:
-        with open(path / "Contents" / "Info.plist", "rb") as handle:
-            info = plistlib.load(handle)
-    except (OSError, ValueError, plistlib.InvalidFileException):
-        info = {}
-    if not isinstance(info, dict):
-        info = {}
+    info = read_plist(path / "Contents" / "Info.plist")
     name = _text(info.get("CFBundleDisplayName")) or _text(info.get("CFBundleName")) or path.stem
     return {
         "path": path,
@@ -87,6 +96,40 @@ def read_app(path: Path) -> dict:
         "name": name,
         "category_type": _text(info.get("LSApplicationCategoryType")),
     }
+
+
+# --- System Settings panes ------------------------------------------------
+
+
+def read_pane(path: Path) -> dict | None:
+    """A System Settings pane's bundle ID and English name; None for any other extension."""
+    info = read_plist(path / "Contents" / "Info.plist")
+    attributes = info.get("EXAppExtensionAttributes")
+    legacy = info.get("NSExtension")
+    point = (attributes.get("EXExtensionPointIdentifier") if isinstance(attributes, dict) else None) or (
+        legacy.get("NSExtensionPointIdentifier") if isinstance(legacy, dict) else None
+    )
+    bundle_id = _text(info.get("CFBundleIdentifier"))
+    if point != SETTINGS_POINT or not bundle_id:
+        return None
+    # Some panes carry an internal name (`MouseExtension`); the English table holds the shown one.
+    english = read_plist(path / "Contents" / "Resources" / "InfoPlist.loctable").get("en")
+    english = english if isinstance(english, dict) else {}
+    name = (
+        _text(english.get("CFBundleDisplayName"))
+        or _text(info.get("CFBundleDisplayName"))
+        or _text(info.get("CFBundleName"))
+        or path.stem
+    )
+    return {"id": bundle_id, "key": bundle_id, "name": name}
+
+
+def discover_panes(base: Path = SETTINGS_DIR) -> list[dict]:
+    try:
+        entries = sorted(base.glob("*.appex"))
+    except OSError:
+        return []
+    return [pane for pane in map(read_pane, entries) if pane]
 
 
 def category_label(category_type: str | None) -> str | None:
@@ -404,34 +447,37 @@ def remove_stale(out_dir: Path, produced: set[str]) -> int:
     return removed
 
 
-def build_shortcuts(shortcuts, curated, out_dir: Path, *, phrases: bool = True) -> dict | None:
-    """Write one note per shortcut, named by its ID. Curated text is the only description.
+def build_items(items, curated, out_dir: Path, *, phrases: bool = True) -> dict | None:
+    """Write one note per item, named `<id>.md`, with no Category line.
 
-    Returns None and touches no file when the list is None or empty: that means
-    `shortcuts list` failed far more often than that every shortcut was deleted,
-    and deleting the notes would drop them from the index without an error.
+    Each item has `id`, `name`, `key` (its curated.toml key) and an optional
+    `description`; a curated `name` or `description` replaces the item's.
+
+    Returns None and touches no file when the list is None or empty: a failed or
+    empty scan is far likelier than every item having gone, and deleting the
+    notes would drop them from the index without an error.
     """
-    if not shortcuts:
+    if not items:
         return None
     out_dir.mkdir(parents=True, exist_ok=True)
     missing: list[str] = []
     no_phrases: list[str] = []
     produced: set[str] = set()
     written = 0
-    for shortcut in shortcuts:
-        name = shortcut["name"]
-        config = curated.get(name) or {}
+    for item in items:
+        config = curated.get(item["key"]) or {}
         if config.get("exclude"):
             continue
-        description = _text(config.get("description"))
+        name = _text(config.get("name")) or item["name"]
+        description = _text(config.get("description")) or _text(item.get("description"))
         if not description:
             missing.append(name)
-        shortcut_phrases = [p for p in config.get("phrases") or [] if isinstance(p, str)]
-        if not shortcut_phrases:
+        item_phrases = [p for p in config.get("phrases") or [] if isinstance(p, str)]
+        if not item_phrases:
             no_phrases.append(name)
-        file_name = f"{shortcut['id']}.md"
+        file_name = f"{item['id']}.md"
         produced.add(file_name)
-        note = note_text(name, description, None, shortcut_phrases if phrases else [])
+        note = note_text(name, description, None, item_phrases if phrases else [])
         if write_if_changed(out_dir / file_name, note):
             written += 1
     return {
@@ -443,8 +489,25 @@ def build_shortcuts(shortcuts, curated, out_dir: Path, *, phrases: bool = True) 
     }
 
 
+def build_shortcuts(shortcuts, curated, out_dir: Path, *, phrases: bool = True) -> dict | None:
+    """Shortcut notes are named by ID and curated by name. Curated text is the only description."""
+    items = [{"id": s["id"], "key": s["name"], "name": s["name"]} for s in shortcuts or []]
+    return build_items(items, curated, out_dir, phrases=phrases)
+
+
+def report(label: str, result: dict | None) -> None:
+    if result is None:
+        warn(f"{label}: none found; kept the existing {label} notes")
+        return
+    warn(f"{label}: notes={result['notes']} written={result['written']} removed={result['removed']}")
+    if result["missing"]:
+        warn(f"{label} with no description: " + ", ".join(sorted(result["missing"])))
+    if result["no_phrases"]:
+        warn(f"{label} with no phrases: " + ", ".join(sorted(result["no_phrases"])))
+
+
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Build app and shortcut notes for the tinycast index.")
+    parser = argparse.ArgumentParser(description="Build app, shortcut and pane notes for the tinycast index.")
     parser.add_argument("--no-phrases", action="store_true", help="leave out the search phrases line")
     parser.add_argument("--out", default=DEFAULT_OUT, help=f"output directory (default {DEFAULT_OUT})")
     args = parser.parse_args(argv)
@@ -464,6 +527,7 @@ def main(argv=None) -> int:
     try:
         curated = load_curated(curated_path)
         curated_shortcuts = load_curated(curated_path, "shortcuts")
+        curated_settings = load_curated(curated_path, "settings")
     except (tomllib.TOMLDecodeError, OSError) as exc:
         warn(f"{curated_path}: {exc}")
         return 2
@@ -493,24 +557,16 @@ def main(argv=None) -> int:
     if result["no_phrases"]:
         warn("no phrases: " + ", ".join(sorted(result["no_phrases"])))
 
+    phrases = not args.no_phrases
     try:
-        shortcuts = build_shortcuts(
-            list_shortcuts(),
-            curated_shortcuts,
-            Path(SHORTCUTS_OUT).expanduser(),
-            phrases=not args.no_phrases,
+        report(
+            "shortcuts",
+            build_shortcuts(list_shortcuts(), curated_shortcuts, Path(SHORTCUTS_OUT).expanduser(), phrases=phrases),
         )
+        report("settings", build_items(discover_panes(), curated_settings, Path(SETTINGS_OUT).expanduser(), phrases=phrases))
     except OSError as exc:
-        warn(f"cannot write shortcut notes: {exc}")
+        warn(f"cannot write notes: {exc}")
         return 2
-    if shortcuts is None:
-        warn("shortcuts: none listed; kept the existing shortcut notes")
-        return 0
-    warn(f"shortcuts: notes={shortcuts['notes']} written={shortcuts['written']} removed={shortcuts['removed']}")
-    if shortcuts["missing"]:
-        warn("shortcuts with no description: " + ", ".join(sorted(shortcuts["missing"])))
-    if shortcuts["no_phrases"]:
-        warn("shortcuts with no phrases: " + ", ".join(sorted(shortcuts["no_phrases"])))
     return 0
 
 
