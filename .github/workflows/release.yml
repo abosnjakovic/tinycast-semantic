@@ -1,0 +1,63 @@
+name: Release
+
+# Run from the Actions tab or `gh workflow run release.yml`: tests, picks the next
+# version, tags the commit and publishes the release.
+on:
+  workflow_dispatch:
+    inputs:
+      bump:
+        description: "auto: feat is minor, a breaking change is major, anything else is patch"
+        type: choice
+        options: [auto, patch, minor, major]
+        default: auto
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # First, so a run with nothing new stops before the slow steps.
+      - name: Pick the version
+        id: version
+        env:
+          BUMP: ${{ inputs.bump }}
+        run: |
+          python3 bin/next_version.py "$BUMP" > "$RUNNER_TEMP/release.txt"
+          echo "tag=$(head -n 1 "$RUNNER_TEMP/release.txt")" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+
+      - name: Test
+        run: |
+          python3 -m unittest apps/test_build.py bin/test_next_version.py
+          cd extension
+          bun install --frozen-lockfile
+          bun run test
+
+      # The build Tinycast's Install from GitHub runs, so a release that gets here installs.
+      - name: Build as Tinycast does
+        working-directory: extension
+        run: node_modules/.bin/ray build -e dist -o "$RUNNER_TEMP/build" --non-interactive
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.version.outputs.tag }}
+        run: |
+          {
+            tail -n +2 "$RUNNER_TEMP/release.txt"
+            echo
+            echo "Install in Tinycast: Settings, Extensions, Install from GitHub, then paste https://github.com/$GITHUB_REPOSITORY/tree/$TAG/extension"
+          } > "$RUNNER_TEMP/notes.md"
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "$TAG" --notes-file "$RUNNER_TEMP/notes.md"
