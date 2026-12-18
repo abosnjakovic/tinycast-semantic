@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one Markdown note per installed app, shortcut and System Settings pane for the qmd `tinycast` index.
+"""Build one Markdown note per installed app, shortcut, System Settings pane and Tinycast command for the qmd `tinycast` index.
 
 Standard library only. Network and subprocess lookups sit behind small
 functions so the tests can pass data in instead.
@@ -33,6 +33,9 @@ SHORTCUTS_OUT = "~/.local/share/tinycast-semantic/shortcuts"
 SETTINGS_OUT = "~/.local/share/tinycast-semantic/settings"
 SETTINGS_DIR = Path("/System/Library/ExtensionKit/Extensions")
 SETTINGS_POINT = "com.apple.Settings.extension.ui"
+COMMANDS_OUT = "~/.local/share/tinycast-semantic/commands"
+TINYCAST_EXTENSIONS = "~/Library/Application Support/com.abueammar.tinycast/extensions"
+OWN_EXTENSION = "tinycast-semantic"
 SHORTCUTS = "/usr/bin/shortcuts"
 SHORTCUT_LINE = re.compile(r"(.+) \(([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})\)")
 CACHE_DIR = Path("~/.cache/tinycast-semantic").expanduser()
@@ -130,6 +133,54 @@ def discover_panes(base: Path = SETTINGS_DIR) -> list[dict]:
     except OSError:
         return []
     return [pane for pane in map(read_pane, entries) if pane]
+
+
+# --- Tinycast commands ----------------------------------------------------
+
+
+def extension_commands(base: Path) -> list[dict] | None:
+    """One item per command of each installed Tinycast extension but this one; None without the folder."""
+    if not base.is_dir():
+        return None
+    items = []
+    for manifest_path in sorted(base.glob("*/package.json")):
+        try:
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except (OSError, ValueError) as exc:
+            warn(f"{manifest_path}: {exc}")
+            continue
+        extension = manifest.get("name") if isinstance(manifest, dict) else None
+        if not isinstance(extension, str) or extension == OWN_EXTENSION:
+            continue
+        for command in manifest.get("commands") or []:
+            command_name = _text(command.get("name")) if isinstance(command, dict) else None
+            if not command_name:
+                continue
+            item_id = f"extension.{extension}.{command_name}"
+            # The extension's own line often names what the command's leaves out, such as the app it drives.
+            parts = (_text(command.get("description")), _text(manifest.get("description")))
+            parts = (p if p[-1] in ".!?" else f"{p}." for p in parts if p)
+            items.append(
+                {
+                    "id": item_id,
+                    "key": item_id,
+                    "name": _text(command.get("title")) or command_name,
+                    "description": " ".join(dict.fromkeys(parts)) or None,
+                }
+            )
+    return items
+
+
+def tinycast_commands(curated: dict) -> list[dict]:
+    """Tinycast's own commands, which exist only as curated `command.<slug>` entries.
+
+    ponytail: hand-kept from Tinycast 0.19.1's CommandID.swift; a new Tinycast command needs a curated entry.
+    """
+    return [
+        {"id": key, "key": key, "name": _text(config.get("name")) or key}
+        for key, config in curated.items()
+        if key.startswith("command.")
+    ]
 
 
 def category_label(category_type: str | None) -> str | None:
@@ -507,7 +558,7 @@ def report(label: str, result: dict | None) -> None:
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Build app, shortcut and pane notes for the tinycast index.")
+    parser = argparse.ArgumentParser(description="Build app, shortcut, pane and command notes for the tinycast index.")
     parser.add_argument("--no-phrases", action="store_true", help="leave out the search phrases line")
     parser.add_argument("--out", default=DEFAULT_OUT, help=f"output directory (default {DEFAULT_OUT})")
     args = parser.parse_args(argv)
@@ -528,6 +579,7 @@ def main(argv=None) -> int:
         curated = load_curated(curated_path)
         curated_shortcuts = load_curated(curated_path, "shortcuts")
         curated_settings = load_curated(curated_path, "settings")
+        curated_commands = load_curated(curated_path, "commands")
     except (tomllib.TOMLDecodeError, OSError) as exc:
         warn(f"{curated_path}: {exc}")
         return 2
@@ -564,6 +616,12 @@ def main(argv=None) -> int:
             build_shortcuts(list_shortcuts(), curated_shortcuts, Path(SHORTCUTS_OUT).expanduser(), phrases=phrases),
         )
         report("settings", build_items(discover_panes(), curated_settings, Path(SETTINGS_OUT).expanduser(), phrases=phrases))
+        extensions = extension_commands(Path(TINYCAST_EXTENSIONS).expanduser())
+        if extensions is None:
+            warn("commands: no Tinycast extensions folder; kept the existing commands notes")
+        else:
+            commands = extensions + tinycast_commands(curated_commands)
+            report("commands", build_items(commands, curated_commands, Path(COMMANDS_OUT).expanduser(), phrases=phrases))
     except OSError as exc:
         warn(f"cannot write notes: {exc}")
         return 2

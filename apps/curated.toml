@@ -675,3 +675,142 @@ description = "Chooses the desktop picture, a solid colour, or a dynamic or aeri
 
 [settings."com.apple.wifi-settings-extension"]
 description = "Turns Wi-Fi on or off, joins networks, and manages known networks and personal hotspots."
+
+# Tinycast commands, keyed by command ID: `command.<slug>` for Tinycast's own,
+# `extension.<extension>.<command>` for an installed extension's. Tinycast's own
+# commands exist only here: the 33 that Tinycast 0.19.1 opens from a link without
+# asking (DeepLinkConsentPolicy.swift), named as in CommandID.swift and described
+# from Tinycast's docs. Sorted by name.
+
+[commands."command.about"]
+name = "About Tinycast"
+description = "Shows Tinycast's version and credits."
+
+[commands."command.ai-chat-window"]
+name = "AI Chat"
+description = "Chat with Apple Intelligence, Codex, Claude or another connected model in its own window."
+
+[commands."command.calculator-history"]
+name = "Calculator History"
+description = "Earlier calculations and unit, currency and time zone conversions answered in the launcher."
+
+[commands."command.check-for-updates"]
+name = "Check for Updates"
+description = "Checks whether a newer version of Tinycast is out."
+
+[commands."command.clipboard-history"]
+name = "Clipboard History"
+description = "Search the text, images, files and colours you copied, and paste them back where you were."
+
+[commands."command.create-custom-command"]
+name = "Create Custom Command"
+description = "Gives a shell command a name so it runs from the launcher or a global shortcut."
+
+[commands."command.create-event"]
+name = "Create Event"
+description = "Adds a new event to your calendar."
+
+[commands."command.create-note"]
+name = "Create Note"
+description = "Starts a new plain Markdown note in Tinycast's floating editor."
+
+[commands."command.create-quicklink"]
+name = "Create Quicklink"
+description = "Turns a URL, web search, file or deeplink into a command, with values you fill in when you open it."
+
+[commands."command.create-room"]
+name = "Create Room"
+description = "Groups a project's windows so you can switch to them together."
+
+[commands."command.create-snippet"]
+name = "Create Snippet"
+description = "Saves reusable Markdown text with placeholders and a keyword that expands it."
+
+[commands."command.create-window-layout"]
+name = "Create Window Layout"
+description = "Saves an arrangement of apps across your displays to restore with one shortcut."
+
+[commands."command.define"]
+name = "Define Word"
+description = "Looks up a word in the Mac's dictionaries and copies its definition."
+
+[commands."command.export-settings"]
+name = "Export Backup"
+description = "Saves Tinycast's whole setup to one file."
+
+[commands."command.export-quicklinks"]
+name = "Export Quicklinks"
+description = "Saves your quicklinks to a file."
+
+[commands."command.import-settings"]
+name = "Import Backup"
+description = "Restores Tinycast's setup from a backup file, choosing what to bring in."
+
+[commands."command.import-from-raycast"]
+name = "Import from Raycast"
+description = "Brings your setup over from a Raycast export."
+
+[commands."command.import-quicklinks"]
+name = "Import Quicklinks"
+description = "Adds quicklinks from a file."
+
+[commands."command.my-schedule"]
+name = "My Schedule"
+description = "Lists today's calendar events and meetings."
+
+[commands."command.ai-chat"]
+name = "Quick AI"
+description = "Asks an AI model a question in the palette and shows the answer there."
+
+[commands."command.search-custom-commands"]
+name = "Search Custom Commands"
+description = "Browses and runs the shell commands you have saved."
+
+[commands."command.search-emoji"]
+name = "Search Emoji & Symbols"
+description = "A searchable grid of every emoji and symbol, with skin tones and your most-used characters first."
+
+[commands."command.search-files"]
+name = "Search Files"
+description = "Finds files and folders as you type, from a private index on this Mac."
+
+[commands."command.search-menu-items"]
+name = "Search Menu Bar Items"
+description = "Searches the front app's menus and clicks the item you pick."
+
+[commands."command.search-notes"]
+name = "Search Notes"
+description = "Finds one of your Tinycast notes by its name or text."
+
+[commands."command.search-quicklinks"]
+name = "Search Quicklinks"
+description = "Browses and opens your saved quicklinks."
+
+[commands."command.search-snippets"]
+name = "Search Snippets"
+description = "Finds a saved text template and pastes it."
+
+[commands."command.show-notes"]
+name = "Show Notes"
+description = "Opens Tinycast's floating editor for your plain Markdown notes."
+
+[commands."command.support"]
+name = "Support Tinycast"
+description = "Ways to support Tinycast's development."
+unsure = true
+
+[commands."command.switch-room"]
+name = "Switch Room"
+description = "Brings a project's group of windows forward while everything else moves aside."
+
+[commands."command.switch-windows"]
+name = "Switch Windows"
+description = "Switches to any open window from a searchable list."
+
+[commands."command.switch-windows-backwards"]
+name = "Switch Windows Backwards"
+description = "The window switcher, stepping through open windows in reverse order."
+
+[commands."command.settings"]
+name = "Tinycast Settings"
+description = "Opens Tinycast's settings window."

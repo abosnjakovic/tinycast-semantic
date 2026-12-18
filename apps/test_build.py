@@ -1,5 +1,6 @@
 """Offline tests for the app note builder."""
 
+import json
 import plistlib
 import sys
 import tempfile
@@ -294,6 +295,56 @@ class PaneTest(unittest.TestCase):
         self.assertEqual(note.read_text(), "# Headphones\nAirPods and other headphones.\n")
         self.assertIsNone(build.build_items(build.discover_panes(self.root / "missing"), curated, out))
         self.assertTrue(note.exists())
+
+
+class CommandTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def manifest(self, folder, manifest):
+        (self.root / folder).mkdir()
+        (self.root / folder / "package.json").write_text(json.dumps(manifest))
+
+    def test_each_extension_command_but_this_one_with_both_descriptions(self):
+        self.manifest(
+            "brave-fuzzy",
+            {
+                "name": "brave-fuzzy",
+                "description": "Unified search for Brave Browser tabs.",
+                "commands": [{"name": "brave-search", "title": "Brave Fuzzy", "description": "Search tabs and history"}],
+            },
+        )
+        self.manifest("tinycast-semantic", {"name": "tinycast-semantic", "commands": [{"name": "semantic-search"}]})
+        self.manifest("plain", {"name": "plain", "commands": [{"name": "go"}, {"title": "No name"}]})
+        (self.root / "broken").mkdir()
+        (self.root / "broken" / "package.json").write_text("{")
+        self.assertEqual(
+            build.extension_commands(self.root),
+            [
+                {
+                    "id": "extension.brave-fuzzy.brave-search",
+                    "key": "extension.brave-fuzzy.brave-search",
+                    "name": "Brave Fuzzy",
+                    "description": "Search tabs and history. Unified search for Brave Browser tabs.",
+                },
+                {"id": "extension.plain.go", "key": "extension.plain.go", "name": "go", "description": None},
+            ],
+        )
+
+    def test_missing_extensions_folder_is_none(self):
+        self.assertIsNone(build.extension_commands(self.root / "missing"))
+
+    def test_tinycast_commands_come_from_curated_command_entries_only(self):
+        curated = {
+            "command.clipboard-history": {"name": "Clipboard History", "description": "Copied items."},
+            "extension.brave-fuzzy.brave-search": {"phrases": ["a"]},
+        }
+        items = build.tinycast_commands(curated)
+        self.assertEqual(items, [{"id": "command.clipboard-history", "key": "command.clipboard-history", "name": "Clipboard History"}])
+        build.build_items(items, curated, self.root / "commands")
+        self.assertEqual((self.root / "commands" / "command.clipboard-history.md").read_text(), "# Clipboard History\nCopied items.\n")
 
 
 class CaskTest(unittest.TestCase):
