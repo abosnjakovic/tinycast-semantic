@@ -1,0 +1,126 @@
+{
+  "description": "Shortcut intent queries, blind to curated phrases",
+  "version": 1,
+  "queries": [
+    {
+      "id": "bulk-tag",
+      "query": "label a bunch of markdown files in one go",
+      "expected": [
+        "shortcuts/991051A9-3457-4936-ADA8-934DABD30ED5.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "codictate",
+      "query": "type by talking without the internet",
+      "expected": [
+        "shortcuts/1837D233-3224-4E75-909C-4E1D54B19252.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "robovac-find",
+      "query": "the hoover is lost somewhere, get it to beep",
+      "expected": [
+        "shortcuts/6108B6EB-E944-4359-A622-7C99F25FBE47.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "robovac-pause",
+      "query": "quiet the hoover while I'm on a call",
+      "expected": [
+        "shortcuts/6770A232-F9D1-4B3B-B4CD-5C2380596CEF.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "robovac-resume",
+      "query": "tell the hoover to carry on where it left off",
+      "expected": [
+        "shortcuts/F4730B0D-E734-423D-8591-72AF468979F4.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "robovac-dock",
+      "query": "put the hoover away so it can juice up",
+      "expected": [
+        "shortcuts/4C673121-4D82-4DF2-8F51-9EFCE3B20631.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "robovac-go",
+      "query": "the floors are filthy, send the hoover out",
+      "expected": [
+        "shortcuts/06C9843C-8B1A-4D29-A704-22E37622C874.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "drive-home",
+      "query": "guide me back to the house",
+      "expected": [
+        "shortcuts/5671104C-6218-47E0-B15F-6A637FD0AA59.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "stash-article",
+      "query": "stash this article for tonight",
+      "expected": [
+        "shortcuts/2A00F562-A355-4AC9-A68E-A876EFFDDEB8.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "name-track",
+      "query": "what track is on the radio right now",
+      "expected": [
+        "shortcuts/EB10FF57-C74B-49FC-B106-E8001A70F80E.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "licence",
+      "query": "prove I can legally be behind the wheel",
+      "expected": [
+        "shortcuts/A08546F6-DEC7-440E-84BB-2FC86AD1609F.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "deep-work",
+      "query": "25 minutes of deep work then a rest",
+      "expected": [
+        "shortcuts/19C34BDC-7622-48AC-8102-FAA4C448882D.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "llm-talk",
+      "query": "have a hands-free chat with the LLM",
+      "expected": [
+        "shortcuts/274B4283-C021-42B5-91DB-DD87B571A2D0.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "brew-ready",
+      "query": "let me know when the brew is ready",
+      "expected": [
+        "shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "send-photo",
+      "query": "fire off the screenshot I just took to someone",
+      "expected": [
+        "shortcuts/FBA5A8BE-7EBB-42E7-B488-6A80EC37BB9A.md"
+      ],
+      "k": 5
+    }
+  ]
+}
