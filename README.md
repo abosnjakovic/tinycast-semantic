@@ -38,6 +38,8 @@ cd extension && bun install && bun run build && bun run test
 
 Install the command by copying `extension/package.json`, `extension/semantic-search.js` and `extension/assets/` to `~/.config/raycast/extensions/tinycast-semantic/`, then importing that folder in Tinycast.
 
+The import makes a copy in `~/Library/Application Support/com.abueammar.tinycast/extensions/tinycast-semantic/`, and Tinycast runs that copy. After each build, import the folder again or copy the same three items there; changing the first folder alone does nothing.
+
 ## Evaluation
 
 ```sh
