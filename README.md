@@ -1,25 +1,33 @@
 # tinycast-semantic
 
-Search the Obsidian vault and the installed apps from Tinycast by describing what you want. The Tinycast command sends what you type to a local [qmd](https://github.com/tobi/qmd) service and lists the matching notes and apps in qmd's ranking order. Each query is a typed `lex:` and `vec:` pair with reranking off, so qmd's 300 MB embedding model is the only model that runs. `CONTRACT.md` holds the shared formats.
+Search the Obsidian vault, the installed apps and your shortcuts from Tinycast by describing what you want. The Tinycast command sends what you type to a local [qmd](https://github.com/tobi/qmd) service and lists the matching notes, apps and shortcuts in qmd's ranking order. Each query is a typed `lex:` and `vec:` pair with reranking off, so qmd's 300 MB embedding model is the only model that runs. `CONTRACT.md` holds the shared formats.
 
 ## Layout
 
-- `apps/build.py` writes one note per app to `~/.local/share/tinycast-semantic/apps/<bundle id>.md`: name, description, category and search phrases. Descriptions come from `apps/curated.toml`, the App Store, then Homebrew.
-- `apps/curated.toml` holds hand-written descriptions, five search phrases per app, and exclusions.
-- `bin/reindex` rebuilds the app notes, then runs `qmd --index tinycast update` and `embed`.
+- `apps/build.py` writes one note per app to `~/.local/share/tinycast-semantic/apps/<bundle id>.md`: name, description, category and search phrases. Descriptions come from `apps/curated.toml`, the App Store, then Homebrew. It also writes one note per shortcut to `~/.local/share/tinycast-semantic/shortcuts/<id>.md`, from `shortcuts list --show-identifiers`. If that command fails or lists nothing, the existing shortcut notes stay as they are. The log names every app and shortcut with no description or no phrases.
+- `apps/curated.toml` holds hand-written descriptions, five search phrases per app or shortcut, and exclusions. Shortcuts get no description from anywhere else. `unsure = true` marks a guess you still need to check.
+- `bin/reindex` rebuilds the app and shortcut notes, then runs `qmd --index tinycast update` and `embed`.
 - `extension/` is the Tinycast command (Raycast API).
 - `eval/` scores retrieval against the running service.
 
 ## Index and services
 
-The qmd index is `tinycast` (`~/.config/qmd/tinycast.yml`, `~/.cache/qmd/tinycast.sqlite`), kept apart from qmd's default index. Its `vault` collection skips the wiki's index, log and tag pages and the Excalidraw plugin scripts. qmd has no command for `ignore`, so that list lives in the YAML.
+The qmd index is `tinycast` (`~/.config/qmd/tinycast.yml`, `~/.cache/qmd/tinycast.sqlite`), kept apart from qmd's default index. It has three collections: `vault`, `apps` and `shortcuts`. The `vault` collection skips the wiki's index, log and tag pages, the Excalidraw plugin scripts and the Excalidraw drawings (`**/*.excalidraw.md`), whose indexed text is only element IDs. qmd has no command for `ignore`, so that list lives in the YAML.
 
 Two launchd agents live in `~/stow/launchd/Library/LaunchAgents/`:
 
 - `io.adimension.qmd-tinycast` serves `qmd --index tinycast mcp --http --port 8182 --host 127.0.0.1`. qmd's default `localhost` binds `::1` only. Log: `/tmp/qmd-tinycast.log`.
 - `io.adimension.tinycast-reindex` runs `bin/reindex` hourly and when `/Applications` changes. Log: `/tmp/tinycast-reindex.log`.
 
-Restart the service with `launchctl kickstart -k gui/$(id -u)/io.adimension.qmd-tinycast`.
+Restart the service with `launchctl kickstart -k gui/$(id -u)/io.adimension.qmd-tinycast`. To rebuild the index now, run `launchctl kickstart gui/$(id -u)/io.adimension.tinycast-reindex` rather than `bin/reindex`: a shell without Full Disk Access cannot read the iCloud vault.
+
+## The command
+
+- Opening the command sends one search straight away, so the embedder is loaded before you finish typing. qmd unloads it after 5 idle minutes.
+- The dropdown in the search bar picks All, Apps, Notes or Shortcuts. It asks Tinycast to keep the last choice (`storeValue`).
+- The preview pane shows the matching part of the note. Show Preview or Hide Preview in the action panel turns it on and off.
+- Enter on a shortcut runs `shortcuts run <id>` in the background. Open in Shortcuts shows it in the Shortcuts app.
+- Each result you open adds a line to `~/.cache/tinycast-semantic/queries.jsonl` with the query, the collections, the result's ID and its rank. A query whose pick sat low in the list, or that you searched again, is a candidate for the eval fixtures.
 
 ## Development
 
@@ -35,6 +43,7 @@ Install the command by copying `extension/package.json`, `extension/semantic-sea
 ```sh
 node eval/score.ts eval/apps.json --min 0.8
 node eval/score.ts eval/vault.json --min 0.7
+node eval/score.ts eval/shortcuts.json --min 0.8
 ```
 
-Each query runs three ways (keyword only, meaning only, both), and a query hits when an expected file is in the top 5. A run passes when the combined search reaches `--min` and beats keyword-only. Queries that share a stemmed word with their target count as lexical, and are reported apart from the pass rate. Do not run `qmd query`, `vsearch` or `bench` against this index: they load the 1.1 GB query-expansion model and the 640 MB reranker.
+Each query runs three ways (keyword only, meaning only, both), and a query hits when an expected file is in the top 5. A run passes when the combined search reaches `--min` and beats keyword-only. Queries that share a stemmed word with their target count as lexical, and are reported apart from the pass rate. The vault eval reads each note's heading through `qmd get`, so it runs from a shell without Full Disk Access. Do not run `qmd query`, `vsearch` or `bench` against this index: they load the 1.1 GB query-expansion model and the 640 MB reranker.
