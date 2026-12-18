@@ -1,18 +1,21 @@
 # Contract C1
 
-Shared decisions for the app-note builder (`apps/`), the curated app text (`apps/curated.toml`) and the Tinycast extension (`extension/`). Change this file only through the plan.
+Shared decisions for the note builder (`apps/`), the curated app and shortcut text (`apps/curated.toml`) and the Tinycast extension (`extension/`). Change this file only through the plan.
 
 ## Paths and names
 
 - App notes: `~/.local/share/tinycast-semantic/apps/<bundle id>.md`. The file name is the bundle ID exactly, case kept.
+- Shortcut notes: `~/.local/share/tinycast-semantic/shortcuts/<id>.md`. The ID is the UUID that `shortcuts list --show-identifiers` prints.
 - Vault root: `/Users/adam/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian`.
-- qmd index `tinycast` (every qmd command passes `--index tinycast`), collections `vault` and `apps`, HTTP on `127.0.0.1:8182`.
+- qmd index `tinycast` (every qmd command passes `--index tinycast`), collections `vault`, `apps` and `shortcuts`, HTTP on `127.0.0.1:8182`.
 - Caches: `~/.cache/tinycast-semantic/`.
+- Query log: `~/.cache/tinycast-semantic/queries.jsonl`. Each opened result appends one JSON line: `{"at": "<ISO 8601>", "query": "<text>", "collections": [...], "picked": "<result ID>", "rank": <1-based>}`.
+- Result IDs: `apps/<bundle id>.md`, `shortcuts/<id>.md` and `vault/<path relative to the vault root>`. The eval fixtures and the query log both use them.
 - No step runs `qmd query`, `qmd vsearch` or `qmd bench`: they load the 1.1 GB expansion model or the 640 MB reranker. Only the embedder (`embeddinggemma-300M`) is approved.
 
-## App note format
+## Note format
 
-No frontmatter. Leave out a line that has no value. `build.py --no-phrases` leaves out the phrases line.
+No frontmatter. Leave out a line that has no value. `build.py --no-phrases` leaves out the phrases line. Shortcut notes use the same format with no Category line; the heading is the shortcut's name.
 
 ```md
 # Parsec
@@ -39,7 +42,15 @@ exclude = true
 - `exclude = true` drops a helper app from the index.
 - `unsure = true` marks an app whose purpose could not be confirmed; the user settles it.
 
-## Description sources, first match wins
+Shortcuts sit under `[shortcuts."<name>"]`, keyed by the name `shortcuts list` prints, with the same keys and rules. No phrase contains the shortcut's name. Curated text is the only description source for shortcuts.
+
+```toml
+[shortcuts."Tea Timer"]
+description = "Starts a timer for a cup of tea."
+phrases = ["...", "...", "...", "...", "..."]
+```
+
+## App description sources, first match wins
 
 1. `curated.toml`.
 2. The first paragraph of the App Store description (`https://itunes.apple.com/lookup?bundleId=<id>&country=au&entity=macSoftware`).
@@ -56,8 +67,10 @@ App folders: `/Applications`, `/Applications/Utilities`, `/System/Applications`,
 
 ```json
 {"searches": [{"type": "lex", "query": "<text>"}, {"type": "vec", "query": "<text>"}],
- "collections": ["vault", "apps"], "limit": 20, "rerank": false}
+ "collections": ["vault", "apps", "shortcuts"], "limit": 20, "rerank": false}
 ```
+
+`collections` holds one or more of `vault`, `apps` and `shortcuts`; all three by default. The search bar dropdown picks All, Apps, Notes or Shortcuts.
 
 Response: `{"results": [{docid, file, title, score, context, line, snippet}]}`.
 
@@ -68,3 +81,4 @@ Response: `{"results": [{docid, file, title, score, context, line, snippet}]}`.
 
 - App: `open -b <bundle id>`.
 - Note: `obsidian://open?path=<percent-encoded absolute path>`.
+- Shortcut: Enter runs `shortcuts run <id>` in the background. A second action runs `shortcuts view <name>`, which opens it in the Shortcuts app. No test or check runs a real shortcut; tests check the arguments only.
