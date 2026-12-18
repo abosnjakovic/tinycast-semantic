@@ -158,6 +158,10 @@ phrases = ["make an indie game", "2d and 3d game development", "open source game
 description = "Plots 2D and 3D graphs of mathematical equations and functions."
 phrases = ["plot a mathematical equation", "draw a 3d surface from a formula", "visualise a function curve", "chart an algebraic expression", "see what a sine wave looks like"]
 
+[apps."com.nousresearch.hermes-bundled"]
+description = "Desktop app for Nous Research's self-improving AI assistant, with memory, skills and tools outside the terminal."
+phrases = ["chat with an ai that remembers me", "assistant that learns new skills over time", "run an autonomous ai helper on the Mac", "open source ai assistant with memory", "let an ai use tools and do tasks for me"]
+
 [apps."com.apple.Home"]
 phrases = ["turn off the lights", "control smart plugs", "set the thermostat", "check a doorbell camera", "run a scene before bed"]
 
@@ -335,8 +339,11 @@ phrases = ["ask the assistant a question", "voice commands for the Mac", "set a 
 
 [apps."com.apple.campo"]
 description = "Apple's assistant app for asking questions and controlling the Mac."
-unsure = true
 phrases = ["ask an ai assistant something", "chat with the built in helper", "speak a request to the computer", "get answers without typing", "voice powered questions on the Mac"]
+
+[apps."ai.inco.splash"]
+description = "Desktop app for Inco AI's open-source inference engine: downloads open-weight language models and serves one locally on Apple silicon."
+phrases = ["run a language model locally", "chat with an llm offline", "download an open weight model", "local inference on apple silicon", "point a coding tool at a model on this Mac"]
 
 [apps."com.valvesoftware.steam"]
 description = "Valve's store and launcher for buying, downloading and playing PC games."
@@ -385,6 +392,9 @@ phrases = ["learn what my Mac can do", "how to use this computer", "discover hid
 
 [apps."com.apple.TV"]
 phrases = ["watch a movie", "stream a show", "rent a film", "catch up on a series", "play a purchased video"]
+
+[apps."org.upscayl.Upscayl"]
+phrases = ["make a small photo bigger", "enlarge a low resolution image", "sharpen a blurry picture with ai", "increase image resolution", "enhance an old photo"]
 
 [apps."net.televator.Vimari"]
 phrases = ["keyboard shortcuts for the browser", "vim style web navigation", "scroll a page without the mouse", "follow links by typing letters", "browse without touching the trackpad"]
