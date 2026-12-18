@@ -284,7 +284,7 @@ def build(
     cask_by_token=None,
     mdls=lambda path: None,
 ) -> dict:
-    """Write the notes. Returns counts, the no-description list and file stats."""
+    """Write the notes. Returns counts, the no-description and no-phrases lists and file stats."""
     cask_installed = cask_installed or {}
     cask_by_app = cask_by_app or {}
     cask_by_token = cask_by_token or {}
@@ -292,6 +292,7 @@ def build(
 
     counts = dict.fromkeys(SOURCES, 0)
     missing: list[str] = []
+    no_phrases: list[str] = []
     produced: set[str] = set()
     written = 0
 
@@ -339,12 +340,10 @@ def build(
         if not category:
             category = _text(store_record().get("primaryGenreName"))
 
-        note = note_text(
-            app["name"],
-            description,
-            category,
-            [p for p in config.get("phrases") or [] if isinstance(p, str)] if phrases else [],
-        )
+        app_phrases = [p for p in config.get("phrases") or [] if isinstance(p, str)]
+        if not app_phrases:
+            no_phrases.append(f"{app['name']} ({bundle_id})")
+        note = note_text(app["name"], description, category, app_phrases if phrases else [])
         file_name = f"{bundle_id}.md"
         produced.add(file_name)
         if write_if_changed(out_dir / file_name, note):
@@ -359,6 +358,7 @@ def build(
     return {
         "counts": counts,
         "missing": missing,
+        "no_phrases": no_phrases,
         "written": written,
         "removed": removed,
         "notes": len(produced),
@@ -411,6 +411,8 @@ def main(argv=None) -> int:
     warn(f"notes={result['notes']} written={result['written']} removed={result['removed']}")
     if result["missing"]:
         warn("no description: " + ", ".join(sorted(result["missing"])))
+    if result["no_phrases"]:
+        warn("no phrases: " + ", ".join(sorted(result["no_phrases"])))
     return 0
 
 

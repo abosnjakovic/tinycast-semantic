@@ -94,6 +94,11 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(result["missing"], ["Parsec (com.parsec.app)"])
         self.assertTrue((self.out / "com.parsec.app.md").exists())
 
+    def test_apps_without_curated_phrases_are_listed(self):
+        curated = {"with": {"phrases": ["a", "b", "c", "d", "e"]}, "without": {"description": "D."}}
+        result = self.run_build([app(name="With", bundle_id="with"), app(name="Without", bundle_id="without")], curated)
+        self.assertEqual(result["no_phrases"], ["Without (without)"])
+
     def test_category_fallback_chain(self):
         store = {"a": {"primaryGenreName": "Productivity"}, "b": {"primaryGenreName": "Games"}}
         mdls = {Path("/Applications/B.app"): "Graphics & Design", Path("/Applications/C.app"): "Ignored"}
