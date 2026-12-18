@@ -32,7 +32,8 @@
       "expected": [
         "shortcuts/6770A232-F9D1-4B3B-B4CD-5C2380596CEF.md"
       ],
-      "k": 5
+      "k": 5,
+      "excluded": "contaminated: main's E1 prompt gave 'quiet the robot while I'm on a call' as its example, and main then wrote the phrase 'the vacuum is too loud during a call'"
     },
     {
       "id": "robovac-resume",
