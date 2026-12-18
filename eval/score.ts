@@ -40,14 +40,14 @@ function vaultHeading(rel: string): string {
 }
 
 // A query is lexical when it shares a stemmed content word with its target: an
-// app or shortcut note outside the phrases line (descriptions written after the
-// fixtures could leak words), or a note's file name and first heading.
+// app, shortcut, pane or command note outside the phrases line (descriptions
+// written after the fixtures could leak words), or a note's file name and first heading.
 function lexicalOverlap(q: Query): string[] {
   const words = stems(q.query);
   const shared = new Set<string>();
   for (const e of q.expected) {
     let text: string;
-    if (e.startsWith("apps/") || e.startsWith("shortcuts/")) {
+    if (!e.startsWith("vault/")) {
       const note = readFileSync(join(NOTES_DIR, e), "utf8");
       text = note.split("\n").filter((l) => !l.startsWith("Search phrases:")).join(" ");
     } else {

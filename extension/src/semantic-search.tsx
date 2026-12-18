@@ -9,10 +9,12 @@ import {
   COLLECTIONS,
   QMD_URL,
   buildRequest,
+  commandLink,
   noteDescription,
   parseResults,
   resultId,
   runShortcutArgs,
+  settingsPaneUrl,
   type Collection,
   type Result,
 } from "./qmd.ts";
@@ -23,10 +25,15 @@ const FILTERS: Record<string, readonly Collection[]> = {
   apps: ["apps"],
   vault: ["vault"],
   shortcuts: ["shortcuts"],
+  settings: ["settings"],
+  commands: ["commands"],
 };
 
+const SYSTEM_SETTINGS_APP = "/System/Applications/System Settings.app";
+const TINYCAST_APP = "/Applications/Tinycast.app";
+
 const CACHE_DIR = join(homedir(), ".cache/tinycast-semantic");
-// App and shortcut notes; their resultId paths are relative to this.
+// App, shortcut, pane and command notes; their resultId paths are relative to this.
 const NOTES_ROOT = join(homedir(), ".local/share/tinycast-semantic");
 
 // qmd's snippet is the lines round the best match, so for an app or a shortcut it
@@ -137,6 +144,8 @@ export default function Command() {
           <List.Dropdown.Item title="Apps" value="apps" />
           <List.Dropdown.Item title="Notes" value="vault" />
           <List.Dropdown.Item title="Shortcuts" value="shortcuts" />
+          <List.Dropdown.Item title="Settings" value="settings" />
+          <List.Dropdown.Item title="Commands" value="commands" />
         </List.Dropdown>
       }
     >
@@ -218,6 +227,56 @@ export default function Command() {
                           showToast({ style: Toast.Style.Failure, title: "Could not open shortcut", message: item.title });
                         }
                       });
+                    }}
+                  />
+                  {togglePreview}
+                </ActionPanel>
+              }
+            />
+          ) : item.kind === "setting" ? (
+            <List.Item
+              key={`setting:${item.bundleId}`}
+              icon={{ fileIcon: SYSTEM_SETTINGS_APP }}
+              title={item.title}
+              subtitle={item.snippet}
+              detail={<List.Item.Detail markdown={item.preview} />}
+              accessories={[{ text: "Setting" }]}
+              actions={
+                <ActionPanel>
+                  <Action
+                    title="Open Settings Pane"
+                    icon={Icon.Gear}
+                    onAction={() => {
+                      logOpen(shown.current, item, i + 1);
+                      open(settingsPaneUrl(item.bundleId)).catch(() =>
+                        showToast({ style: Toast.Style.Failure, title: "Could not open pane", message: item.title }),
+                      );
+                    }}
+                  />
+                  {togglePreview}
+                </ActionPanel>
+              }
+            />
+          ) : item.kind === "command" ? (
+            <List.Item
+              key={`command:${item.id}`}
+              icon={{ fileIcon: TINYCAST_APP }}
+              title={item.title}
+              subtitle={item.snippet}
+              detail={<List.Item.Detail markdown={item.preview} />}
+              accessories={[{ text: "Command" }]}
+              actions={
+                <ActionPanel>
+                  <Action
+                    title="Run Command"
+                    icon={Icon.Play}
+                    onAction={() => {
+                      logOpen(shown.current, item, i + 1);
+                      const { url, viaOpen } = commandLink(item.id);
+                      const failed = () =>
+                        showToast({ style: Toast.Style.Failure, title: "Could not run command", message: item.title });
+                      if (viaOpen) execFile("/usr/bin/open", [url], (error) => error && failed());
+                      else open(url).catch(failed);
                     }}
                   />
                   {togglePreview}

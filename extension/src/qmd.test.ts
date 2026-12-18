@@ -1,6 +1,15 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRequest, noteDescription, parseResults, resultId, runShortcutArgs, VAULT_ROOT } from "./qmd.ts";
+import {
+  buildRequest,
+  commandLink,
+  noteDescription,
+  parseResults,
+  resultId,
+  runShortcutArgs,
+  settingsPaneUrl,
+  VAULT_ROOT,
+} from "./qmd.ts";
 
 // Shaped like a real qmd response: addLineNumbers(snippet, line) over extractSnippet output.
 const snippet =
@@ -12,7 +21,7 @@ test("buildRequest matches the agreed body and searches every collection by defa
       { type: "lex", query: "quiet place to write" },
       { type: "vec", query: "quiet place to write" },
     ],
-    collections: ["vault", "apps", "shortcuts"],
+    collections: ["vault", "apps", "shortcuts", "settings", "commands"],
     limit: 20,
     rerank: false,
   });
@@ -85,14 +94,39 @@ test("resultId round-trips qmd files to C1 result IDs", () => {
     results: [
       { file: "qmd://apps/com.parsec.app.md", title: "Parsec", snippet },
       { file: "qmd://shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md", title: "Tea Timer", snippet },
+      { file: "qmd://settings/com.apple.Displays-Settings.extension.md", title: "Displays", snippet },
+      { file: "qmd://commands/extension.brave-fuzzy.brave-search.md", title: "Brave Fuzzy", snippet },
       { file: "qmd://vault/Daily%20Notes/2026-01-02%20Plan%20%26%20review.md", title: "Plan", snippet },
     ],
   });
   assert.deepEqual(items.map(resultId), [
     "apps/com.parsec.app.md",
     "shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md",
+    "settings/com.apple.Displays-Settings.extension.md",
+    "commands/extension.brave-fuzzy.brave-search.md",
     "vault/Daily Notes/2026-01-02 Plan & review.md",
   ]);
+});
+
+// A wrong link opens the wrong thing or nothing. Tinycast's own commands must go
+// through /usr/bin/open: the extension API's open() only reopens the launcher for them.
+test("each pane and command result builds its own link", () => {
+  const [pane, extension, own] = parseResults({
+    results: [
+      { file: "qmd://settings/com.apple.Displays-Settings.extension.md", title: "Displays", snippet },
+      { file: "qmd://commands/extension.pick-your-wallpaper.set-as-wallpaper.md", title: "Set as Wallpaper", snippet },
+      { file: "qmd://commands/command.clipboard-history.md", title: "Clipboard History", snippet },
+    ],
+  });
+  assert.equal(pane.kind === "setting" && settingsPaneUrl(pane.bundleId), "x-apple.systempreferences:com.apple.Displays-Settings.extension");
+  assert.deepEqual(extension.kind === "command" && commandLink(extension.id), {
+    url: "tinycast://extensions/pick-your-wallpaper/set-as-wallpaper",
+    viaOpen: false,
+  });
+  assert.deepEqual(own.kind === "command" && commandLink(own.id), {
+    url: "tinycast://command/clipboard-history",
+    viaOpen: true,
+  });
 });
 
 // The subtitle must never show the Category or phrases line as if it were the
