@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "tinycast-semantic",
   "title": "Semantic Search",
-  "description": "Search your Obsidian vault and installed apps by meaning, through a local qmd index.",
+  "description": "Search your Obsidian vault, installed apps and shortcuts by meaning, through a local qmd index.",
   "icon": "command-icon.png",
   "author": "adam",
   "categories": [
@@ -13,8 +13,8 @@
     {
       "name": "semantic-search",
       "title": "Semantic Search",
-      "subtitle": "Vault and Apps",
-      "description": "Describe what you are after and open the matching note or app",
+      "subtitle": "Vault, Apps and Shortcuts",
+      "description": "Describe what you are after and open the matching note or app, or run the shortcut",
       "mode": "view"
     }
   ],
