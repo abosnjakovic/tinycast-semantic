@@ -2,6 +2,7 @@
 // and parser. Each query runs three ways (lex only, vec only, both); a query hits
 // when any expected file is in the top k. Usage:
 //   node eval/score.ts eval/apps.json --min 0.8 [--json]
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { basename, join, relative } from "node:path";
@@ -27,6 +28,17 @@ const stems = (s: string) =>
       .map((t) => (t.length > 3 && t.endsWith("s") && !t.endsWith("ss") ? t.slice(0, -1) : t).slice(0, 5)),
   );
 
+// A vault note's first heading, read from the index: the iCloud folder itself is
+// closed to shells without Full Disk Access. `qmd get` numbers each line `N: `.
+function vaultHeading(rel: string): string {
+  const out = execFileSync("qmd", ["--index", "tinycast", "get", `qmd://vault/${rel}`], { encoding: "utf8" });
+  for (const line of out.split("\n")) {
+    const m = /^\d+: (# .*)$/.exec(line);
+    if (m) return m[1];
+  }
+  return "";
+}
+
 // A query is lexical when it shares a stemmed content word with its target: an
 // app note outside the phrases line (descriptions written after the fixtures
 // could leak words), or a note's file name and first heading.
@@ -40,8 +52,7 @@ function lexicalOverlap(q: Query): string[] {
       text = note.split("\n").filter((l) => !l.startsWith("Search phrases:")).join(" ");
     } else {
       const rel = e.slice("vault/".length);
-      const heading = readFileSync(join(VAULT_ROOT, rel), "utf8").split("\n").find((l) => l.startsWith("# ")) ?? "";
-      text = `${basename(rel, ".md")} ${heading}`;
+      text = `${basename(rel, ".md")} ${vaultHeading(rel)}`;
     }
     for (const t of stems(text)) if (words.has(t)) shared.add(t);
   }
