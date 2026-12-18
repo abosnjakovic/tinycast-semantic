@@ -29,14 +29,38 @@ Restart the service with `launchctl kickstart -k gui/$(id -u)/io.adimension.qmd-
 - Enter on a shortcut runs `shortcuts run <id>` in the background. Open in Shortcuts shows it in the Shortcuts app.
 - Each result you open adds a line to `~/.cache/tinycast-semantic/queries.jsonl` with the query, the collections, the result's ID and its rank. A query whose pick sat low in the list, or that you searched again, is a candidate for the eval fixtures.
 
+## Install
+
+The command needs the qmd service from [Index and services](#index-and-services) on `127.0.0.1:8182`. It opens notes under `VAULT_ROOT` in `extension/src/qmd.ts`, which points at one person's iCloud vault; to use your own, change that line in a fork and install from the fork.
+
+### Tinycast
+
+In Tinycast's settings, open Extensions and choose Install from GitHub. Paste `https://github.com/abosnjakovic/tinycast-semantic/tree/main/extension`, or replace `main` with a release tag such as `v0.1.0`. Tinycast downloads that folder, runs your package manager and `ray build`, and keeps only the build, so it needs Node and one of pnpm, npm, Yarn or Bun. To update, install it again: the new build replaces the old one.
+
+### Raycast
+
+Raycast runs an extension from outside its store in development mode:
+
+```sh
+git clone https://github.com/abosnjakovic/tinycast-semantic.git
+cd tinycast-semantic/extension
+npm install && npx ray develop
+```
+
+Once Semantic Search appears in Raycast, stop `ray develop` with Ctrl-C. The command stays installed. After pulling changes, run `npx ray develop` again.
+
+## Releases
+
+Open the Actions tab on GitHub, pick Release and choose Run workflow, or run `gh workflow run release.yml`. With the bump left at `auto`, the commits since the last release decide the version: a `feat` makes a minor release, a breaking change (`feat!:` or a `BREAKING CHANGE:` footer) a major one, and anything else a patch. Pick patch, minor or major to override that. The workflow runs the tests and builds the extension the way Tinycast does. Then it tags the commit and publishes a release that lists the commits and the Tinycast install link for that tag. With no new commits since the last release, it stops. `bin/next_version.py` picks the version.
+
 ## Development
 
 ```sh
-python3 -m unittest apps/test_build.py
+python3 -m unittest apps/test_build.py bin/test_next_version.py
 cd extension && bun install && bun run build && bun run test
 ```
 
-Install the command by copying `extension/package.json`, `extension/semantic-search.js` and `extension/assets/` to `~/.config/raycast/extensions/tinycast-semantic/`, then importing that folder in Tinycast.
+To try a local build in Tinycast, copy `extension/package.json`, `extension/semantic-search.js` and `extension/assets/` to `~/.config/raycast/extensions/tinycast-semantic/`, then use Import from Raycast in Tinycast's Extensions settings.
 
 The import makes a copy in `~/Library/Application Support/com.abueammar.tinycast/extensions/tinycast-semantic/`, and Tinycast runs that copy. After each build, import the folder again or copy the same three items there; changing the first folder alone does nothing.
 
