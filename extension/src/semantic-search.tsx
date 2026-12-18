@@ -1,7 +1,15 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Action, ActionPanel, Icon, List, Toast, open, showToast } from "@raycast/api";
 import { execFile } from "child_process";
 import { QMD_URL, buildRequest, parseResults, type Result } from "./qmd.ts";
+
+function post(text: string) {
+  return fetch(QMD_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(buildRequest(text)),
+  });
+}
 
 export default function Command() {
   const [items, setItems] = useState<Result[]>([]);
@@ -9,6 +17,11 @@ export default function Command() {
   const [isDown, setIsDown] = useState(false);
   // Only the newest query may write state: a slow earlier reply must not win.
   const latest = useRef(0);
+
+  // qmd unloads the embedder after 5 idle minutes; reload it while the user types.
+  useEffect(() => {
+    post("warm up").catch(() => {});
+  }, []);
 
   async function search(text: string) {
     const seq = ++latest.current;
@@ -20,11 +33,7 @@ export default function Command() {
     }
     setIsLoading(true);
     try {
-      const response = await fetch(QMD_URL, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(buildRequest(text)),
-      });
+      const response = await post(text);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const json = await response.json();
       if (seq !== latest.current) return;
