@@ -1,5 +1,5 @@
 /**
- * Talking to the local qmd service (index `tinycast`, collections `vault` and `apps`).
+ * Talking to the local qmd service (index `tinycast`, collections `vault`, `apps` and `shortcuts`).
  * No Raycast or React imports: this module runs under plain node for the tests.
  */
 
@@ -12,13 +12,16 @@ export type Result =
   | { kind: "app"; bundleId: string; title: string; snippet: string; preview: string }
   | { kind: "note"; path: string; title: string; snippet: string; preview: string };
 
-export function buildRequest(text: string) {
+export const COLLECTIONS = ["vault", "apps", "shortcuts"] as const;
+export type Collection = (typeof COLLECTIONS)[number];
+
+export function buildRequest(text: string, collections: readonly Collection[] = COLLECTIONS) {
   return {
     searches: [
       { type: "lex", query: text },
       { type: "vec", query: text },
     ],
-    collections: ["vault", "apps"],
+    collections: [...collections],
     limit: 20,
     rerank: false,
   };

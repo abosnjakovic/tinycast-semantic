@@ -1,13 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Action, ActionPanel, Icon, List, Toast, getApplications, open, showToast } from "@raycast/api";
 import { execFile } from "child_process";
-import { QMD_URL, buildRequest, parseResults, type Result } from "./qmd.ts";
+import { COLLECTIONS, QMD_URL, buildRequest, parseResults, type Collection, type Result } from "./qmd.ts";
 
-function post(text: string) {
+// The search bar dropdown: value -> collections searched.
+const FILTERS: Record<string, readonly Collection[]> = {
+  all: COLLECTIONS,
+  apps: ["apps"],
+  vault: ["vault"],
+  shortcuts: ["shortcuts"],
+};
+
+function post(text: string, collections?: readonly Collection[]) {
   return fetch(QMD_URL, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(buildRequest(text)),
+    body: JSON.stringify(buildRequest(text, collections)),
   });
 }
 
@@ -19,6 +27,8 @@ export default function Command() {
   const latest = useRef(0);
   const [appPaths, setAppPaths] = useState(new Map<string, string>());
   const [showPreview, setShowPreview] = useState(true);
+  const [filter, setFilter] = useState("all");
+  const query = useRef("");
 
   // On open: reload the embedder, which qmd unloads after 5 idle minutes, while the
   // user types; and map bundle IDs to app paths for the icons.
@@ -29,7 +39,8 @@ export default function Command() {
       .catch(() => {});
   }, []);
 
-  async function search(text: string) {
+  async function search(text: string, picked = filter) {
+    query.current = text;
     const seq = ++latest.current;
     if (text.trim().length < 3) {
       setItems([]);
@@ -39,7 +50,7 @@ export default function Command() {
     }
     setIsLoading(true);
     try {
-      const response = await post(text);
+      const response = await post(text, FILTERS[picked]);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const json = await response.json();
       if (seq !== latest.current) return;
@@ -67,8 +78,23 @@ export default function Command() {
       isLoading={isLoading}
       isShowingDetail={showPreview}
       throttle
-      onSearchTextChange={search}
+      onSearchTextChange={(text) => search(text)}
       searchBarPlaceholder="Describe what you are after"
+      searchBarAccessory={
+        <List.Dropdown
+          tooltip="Search in"
+          storeValue
+          onChange={(value) => {
+            setFilter(value);
+            search(query.current, value);
+          }}
+        >
+          <List.Dropdown.Item title="All" value="all" />
+          <List.Dropdown.Item title="Apps" value="apps" />
+          <List.Dropdown.Item title="Notes" value="vault" />
+          <List.Dropdown.Item title="Shortcuts" value="shortcuts" />
+        </List.Dropdown>
+      }
     >
       {isDown && (
         <List.EmptyView

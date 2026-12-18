@@ -6,16 +6,20 @@ import { buildRequest, parseResults, VAULT_ROOT } from "./qmd.ts";
 const snippet =
   "12: @@ -11,4 @@ (10 before, 3 after)\n13: \n14: Remote desktop for games and work.\n15: Category: Utilities";
 
-test("buildRequest matches the agreed body", () => {
+test("buildRequest matches the agreed body and searches every collection by default", () => {
   assert.deepEqual(buildRequest("quiet place to write"), {
     searches: [
       { type: "lex", query: "quiet place to write" },
       { type: "vec", query: "quiet place to write" },
     ],
-    collections: ["vault", "apps"],
+    collections: ["vault", "apps", "shortcuts"],
     limit: 20,
     rerank: false,
   });
+});
+
+test("buildRequest searches only the picked collection", () => {
+  assert.deepEqual(buildRequest("quiet place to write", ["apps"]).collections, ["apps"]);
 });
 
 test("parses both collections, decodes paths and drops unknown ones", () => {
