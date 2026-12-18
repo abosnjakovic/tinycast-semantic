@@ -509,3 +509,169 @@ phrases = ["send my newest photo to someone", "message the picture I just took",
 
 [shortcuts."What’s a shortcut?"]
 exclude = true
+
+# System Settings panes, keyed by the pane's bundle ID, sorted by pane name.
+# Curated text is the only description; `name` replaces a scanned internal name.
+
+[settings."com.apple.SystemProfiler.AboutExtension"]
+description = "Shows the Mac's model, chip, memory, serial number and macOS version, with a link to the full system report."
+
+[settings."com.apple.Accessibility-Settings.extension"]
+description = "Vision, hearing, motor and speech aids such as VoiceOver, Zoom, display contrast, captions, Voice Control and pointer control."
+
+[settings."com.apple.AirDrop-Handoff-Settings.extension"]
+description = "AirDrop visibility, Handoff between Apple devices and AirPlay Receiver."
+
+[settings."com.apple.Appearance-Settings.extension"]
+description = "Light or dark mode, accent and highlight colours, sidebar icon size and when scroll bars show."
+
+[settings."com.apple.systempreferences.AppleIDSettings"]
+description = "Your Apple Account: name, sign-in and security, payment, iCloud storage and syncing, Media & Purchases and the devices signed in."
+
+[settings."com.apple.Coverage-Settings.extension"]
+description = "Shows the warranty and AppleCare coverage for this Mac and the other devices on your account."
+
+[settings."com.apple.SecurityImprovements-Settings.extension"]
+description = "Installs Apple's smaller security fixes in the background between full macOS updates."
+unsure = true
+
+[settings."com.apple.Battery-Settings.extension"]
+name = "Battery"
+description = "Battery level and health, Low Power Mode, charging and what the Mac does on battery or the power adapter."
+
+[settings."com.apple.BluetoothSettings"]
+description = "Turns Bluetooth on or off and pairs, connects or forgets wireless keyboards, mice, headphones and speakers."
+
+[settings."com.apple.CD-DVD-Settings.extension"]
+description = "What happens when you insert a blank disc, a music CD, a picture CD or a video DVD."
+
+[settings."com.apple.ClassKit-Settings.extension"]
+description = "Lets schoolwork apps share your progress on assigned activities with teachers through Schoolwork."
+unsure = true
+
+[settings."com.apple.Classroom-Settings.extension"]
+description = "Settings for Apple's Classroom app, which lets a teacher see and guide students' devices during a class."
+unsure = true
+
+[settings."com.apple.Date-Time-Settings.extension"]
+description = "Sets the date, time and time zone, automatically or by hand, and the 24-hour clock."
+
+[settings."com.apple.Desktop-Settings.extension"]
+description = "Dock size, position and magnification, Stage Manager, desktop widgets, window tiling, Mission Control and Hot Corners."
+
+[settings."com.apple.Profiles-Settings.extension"]
+description = "Configuration profiles and mobile device management (MDM) enrolment installed on this Mac."
+
+[settings."com.apple.Displays-Settings.extension"]
+description = "Screen resolution, brightness, True Tone, Night Shift, refresh rate and arranging more than one display."
+
+[settings."com.apple.Family-Settings.extension"]
+description = "Family Sharing: members, shared purchases and subscriptions, Screen Time for children and location sharing."
+
+[settings."com.apple.Focus-Settings.extension"]
+description = "Do Not Disturb and other Focus modes that silence notifications, with their schedules and allowed people and apps."
+
+[settings."com.apple.FollowUpSettings.FollowUpSettingsExtension"]
+description = "Lists setup steps and account items that macOS still wants you to finish."
+unsure = true
+
+[settings."com.apple.Game-Center-Settings.extension"]
+description = "Your Game Center profile, friends and nearby players for games."
+
+[settings."com.apple.Game-Controller-Settings.extension"]
+description = "Pairs and customises game controllers, including remapping their buttons for each game."
+
+[settings."com.apple.systempreferences.GeneralSettings"]
+description = "Groups the Mac's general settings, from its software and storage to sharing, startup and resetting it."
+
+[settings."com.apple.HeadphoneSettings"]
+name = "Headphones"
+description = "Settings for connected AirPods and Beats headphones: noise control, spatial audio, ear detection and button controls."
+
+[settings."com.apple.Home.PrivacySettingsExtension"]
+description = "Which apps may use your Home accessories and their data."
+unsure = true
+
+[settings."com.apple.Internet-Accounts-Settings.extension"]
+description = "Adds and manages mail, contacts, calendar and notes accounts such as Google, Microsoft Exchange and Yahoo."
+
+[settings."com.apple.Keyboard-Settings.extension"]
+description = "Key repeat, keyboard backlight, keyboard shortcuts, input sources, text replacements and dictation."
+
+[settings."com.apple.Localization-Settings.extension"]
+description = "Preferred languages, region, number, date and temperature formats, and a language for each app."
+
+[settings."com.apple.Lock-Screen-Settings.extension"]
+description = "When the screen saver starts and the display turns off, when a password is required and what the login window shows."
+
+[settings."com.apple.LoginItems-Settings.extension"]
+description = "Apps that open at login, and the background items and extensions allowed to run."
+
+[settings."com.apple.ControlCenter-Settings.extension"]
+description = "Which controls appear in the menu bar and Control Centre, and when the menu bar hides."
+
+[settings."com.apple.Mouse-Settings.extension"]
+description = "Tracking speed, scroll direction, secondary click and gestures for a mouse."
+
+[settings."com.apple.Network-Settings.extension"]
+description = "Wi-Fi, Ethernet and firewall status, and each connection's IP address, DNS and proxy details."
+
+[settings."com.apple.Notifications-Settings.extension"]
+description = "Which apps can show alerts, banners and badges, with notification previews and sounds."
+
+[settings."com.apple.Print-Scan-Settings.extension"]
+description = "Adds and removes printers and scanners, and sets the default printer and paper size."
+
+[settings."com.apple.settings.PrivacySecurity.extension"]
+description = "Which apps can use location, camera, microphone, files and other data, plus FileVault, the firewall and which apps may open."
+
+[settings."com.apple.Screen-Time-Settings.extension"]
+description = "App and website usage reports, downtime, app limits and content restrictions."
+
+[settings."com.apple.Sharing-Settings.extension"]
+description = "File sharing, screen sharing, remote login, media and printer sharing, and the Mac's network name."
+
+[settings."com.apple.Siri-Settings.extension"]
+description = "Siri's voice, language and listening settings, and Siri suggestions in apps."
+
+[settings."com.apple.Software-Update-Settings.extension"]
+description = "Checks for and installs macOS updates, with automatic update options."
+
+[settings."com.apple.Sound-Settings.extension"]
+description = "Output and input devices, volume, alert sounds and the startup sound."
+
+[settings."com.apple.Spotlight-Settings.extension"]
+description = "Which categories Spotlight searches and which folders it leaves out."
+
+[settings."com.apple.Startup-Disk-Settings.extension"]
+description = "Chooses the disk or volume the Mac starts up from."
+
+[settings."com.apple.settings.Storage"]
+description = "Shows what is using disk space, with recommendations to free it up."
+
+[settings."com.apple.Time-Machine-Settings.extension"]
+description = "Backs up the Mac to an external disk or a network volume, and chooses what to leave out."
+
+[settings."com.apple.Touch-ID-Settings.extension"]
+description = "Adds fingerprints, chooses what Touch ID unlocks, and changes the login password."
+
+[settings."com.apple.Trackpad-Settings.extension"]
+description = "Tracking speed, tap to click, scroll direction and multi-finger gestures."
+
+[settings."com.apple.Transfer-Reset-Settings.extension"]
+description = "Moves data from another Mac with Migration Assistant, or erases this Mac."
+
+[settings."com.apple.Users-Groups-Settings.extension"]
+description = "Adds, removes and edits user accounts, the guest user and automatic login."
+
+[settings."com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension"]
+description = "Adds and connects VPN configurations."
+
+[settings."com.apple.WalletSettingsExtension"]
+description = "Cards for Apple Pay, their billing and shipping details, and Apple Pay in Safari."
+
+[settings."com.apple.Wallpaper-Settings.extension"]
+description = "Chooses the desktop picture, a solid colour, or a dynamic or aerial wallpaper."
+
+[settings."com.apple.wifi-settings-extension"]
+description = "Turns Wi-Fi on or off, joins networks, and manages known networks and personal hotspots."
