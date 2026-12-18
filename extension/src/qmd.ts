@@ -7,7 +7,8 @@ export const QMD_URL = "http://127.0.0.1:8182/query";
 export const VAULT_ROOT =
   "/Users/adam/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian";
 
-// `snippet` is the first line of qmd's snippet, `preview` all of it.
+// `snippet` is the first line of qmd's snippet, `preview` all of it. The command
+// swaps an app's or shortcut's `snippet` for its description (`noteDescription`).
 export type Result =
   | { kind: "app"; bundleId: string; title: string; snippet: string; preview: string }
   | { kind: "note"; path: string; title: string; snippet: string; preview: string }
@@ -18,6 +19,15 @@ export function resultId(item: Result): string {
   if (item.kind === "app") return `apps/${item.bundleId}.md`;
   if (item.kind === "shortcut") return `shortcuts/${item.id}.md`;
   return `vault/${item.path.slice(VAULT_ROOT.length + 1)}`;
+}
+
+/**
+ * Line 2 of an app or shortcut note (C1 note format), or "" when the note has no
+ * description and line 2 is already its Category or Search phrases line.
+ */
+export function noteDescription(note: string): string {
+  const line = note.split("\n")[1] ?? "";
+  return /^(Category|Search phrases): /.test(line) ? "" : line.trim();
 }
 
 /** Arguments for `shortcuts`: Enter runs a shortcut by its ID, which a rename cannot break. */

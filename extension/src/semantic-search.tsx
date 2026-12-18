@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Action, ActionPanel, Icon, List, Toast, getApplications, open, showToast } from "@raycast/api";
 import { execFile } from "child_process";
+import { readFileSync } from "fs";
 import { appendFile, mkdir } from "fs/promises";
 import { homedir } from "os";
 import { join } from "path";
@@ -8,6 +9,7 @@ import {
   COLLECTIONS,
   QMD_URL,
   buildRequest,
+  noteDescription,
   parseResults,
   resultId,
   runShortcutArgs,
@@ -24,6 +26,21 @@ const FILTERS: Record<string, readonly Collection[]> = {
 };
 
 const CACHE_DIR = join(homedir(), ".cache/tinycast-semantic");
+// App and shortcut notes; their resultId paths are relative to this.
+const NOTES_ROOT = join(homedir(), ".local/share/tinycast-semantic");
+
+// qmd's snippet is the lines round the best match, so for an app or a shortcut it
+// is often the heading or the search phrases. Their notes are small local files:
+// read the description instead.
+function withDescription(item: Result): Result {
+  if (item.kind === "note") return item;
+  try {
+    const description = noteDescription(readFileSync(join(NOTES_ROOT, resultId(item)), "utf8"));
+    return description ? { ...item, snippet: description } : item;
+  } catch {
+    return item;
+  }
+}
 
 // The query and collections behind the results on screen.
 type Shown = { query: string; collections: readonly Collection[] };
@@ -80,7 +97,7 @@ export default function Command() {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const json = await response.json();
       if (seq !== latest.current) return;
-      setItems(parseResults(json));
+      setItems(parseResults(json).map(withDescription));
       shown.current = { query: text, collections: FILTERS[picked] ?? COLLECTIONS };
       setIsDown(false);
     } catch {

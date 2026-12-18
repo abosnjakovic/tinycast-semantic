@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRequest, parseResults, resultId, runShortcutArgs, VAULT_ROOT } from "./qmd.ts";
+import { buildRequest, noteDescription, parseResults, resultId, runShortcutArgs, VAULT_ROOT } from "./qmd.ts";
 
 // Shaped like a real qmd response: addLineNumbers(snippet, line) over extractSnippet output.
 const snippet =
@@ -93,6 +93,18 @@ test("resultId round-trips qmd files to C1 result IDs", () => {
     "shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md",
     "vault/Daily Notes/2026-01-02 Plan & review.md",
   ]);
+});
+
+// The subtitle must never show the Category or phrases line as if it were the
+// description; build.py omits the description line when it has none.
+test("noteDescription reads line 2 only when it is a description", () => {
+  assert.equal(
+    noteDescription("# Splash\nRuns a language model locally.\nCategory: Developer Tools\nSearch phrases: a; b\n"),
+    "Runs a language model locally.",
+  );
+  assert.equal(noteDescription("# Odd\nCategory: Utilities\nSearch phrases: a\n"), "");
+  assert.equal(noteDescription("# Tea Timer\nSearch phrases: a; b\n"), "");
+  assert.equal(noteDescription("# Bare\n"), "");
 });
 
 test("empty or malformed responses give no items", () => {
