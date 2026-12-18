@@ -7,9 +7,10 @@ export const QMD_URL = "http://127.0.0.1:8182/query";
 export const VAULT_ROOT =
   "/Users/adam/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian";
 
+// `snippet` is the first line of qmd's snippet, `preview` all of it.
 export type Result =
-  | { kind: "app"; bundleId: string; title: string; snippet: string }
-  | { kind: "note"; path: string; title: string; snippet: string };
+  | { kind: "app"; bundleId: string; title: string; snippet: string; preview: string }
+  | { kind: "note"; path: string; title: string; snippet: string; preview: string };
 
 export function buildRequest(text: string) {
   return {
@@ -24,12 +25,11 @@ export function buildRequest(text: string) {
 }
 
 /** qmd snippets read `12: @@ -11,4 @@ (10 before, 3 after)` then numbered body lines. */
-function firstSnippetLine(snippet: unknown): string {
-  for (const line of String(snippet ?? "").split("\n")) {
-    const text = line.replace(/^\s*\d+:\s?/, "").trim();
-    if (text && !text.startsWith("@@")) return text;
-  }
-  return "";
+function snippetBody(snippet: unknown): string[] {
+  return String(snippet ?? "")
+    .split("\n")
+    .map((line) => line.replace(/^\s*\d+: ?/, ""))
+    .filter((line) => !/^@@ -\d+(,\d+)? @@/.test(line));
 }
 
 export function parseResults(json: unknown): Result[] {
@@ -44,13 +44,15 @@ export function parseResults(json: unknown): Result[] {
     const [, collection, encoded] = match;
     const path = encoded.split("/").map(decodeURIComponent).join("/");
     const title = String(result?.title ?? "");
-    const snippet = firstSnippetLine(result?.snippet);
+    const body = snippetBody(result?.snippet);
+    const snippet = body.map((line) => line.trim()).find(Boolean) ?? "";
+    const preview = body.join("\n").trim();
 
     if (collection === "apps") {
       const name = path.split("/").pop() ?? path;
-      items.push({ kind: "app", bundleId: name.replace(/\.md$/, ""), title, snippet });
+      items.push({ kind: "app", bundleId: name.replace(/\.md$/, ""), title, snippet, preview });
     } else if (collection === "vault") {
-      items.push({ kind: "note", path: `${VAULT_ROOT}/${path}`, title, snippet });
+      items.push({ kind: "note", path: `${VAULT_ROOT}/${path}`, title, snippet, preview });
     }
   }
   return items;

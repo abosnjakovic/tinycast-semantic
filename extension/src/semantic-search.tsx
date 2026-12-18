@@ -18,6 +18,7 @@ export default function Command() {
   // Only the newest query may write state: a slow earlier reply must not win.
   const latest = useRef(0);
   const [appPaths, setAppPaths] = useState(new Map<string, string>());
+  const [showPreview, setShowPreview] = useState(true);
 
   // On open: reload the embedder, which qmd unloads after 5 idle minutes, while the
   // user types; and map bundle IDs to app paths for the icons.
@@ -53,9 +54,18 @@ export default function Command() {
     }
   }
 
+  const togglePreview = (
+    <Action
+      title={showPreview ? "Hide Preview" : "Show Preview"}
+      icon={Icon.Sidebar}
+      onAction={() => setShowPreview((shown) => !shown)}
+    />
+  );
+
   return (
     <List
       isLoading={isLoading}
+      isShowingDetail={showPreview}
       throttle
       onSearchTextChange={search}
       searchBarPlaceholder="Describe what you are after"
@@ -77,6 +87,7 @@ export default function Command() {
               icon={appPaths.has(item.bundleId) ? { fileIcon: appPaths.get(item.bundleId)! } : Icon.AppWindow}
               title={item.title}
               subtitle={item.snippet}
+              detail={<List.Item.Detail markdown={item.preview} />}
               accessories={[{ text: "App" }]}
               actions={
                 <ActionPanel>
@@ -96,6 +107,7 @@ export default function Command() {
                     }
                   />
                   <Action.CopyToClipboard title="Copy Bundle ID" content={item.bundleId} />
+                  {togglePreview}
                 </ActionPanel>
               }
             />
@@ -105,6 +117,7 @@ export default function Command() {
               icon={Icon.Document}
               title={item.title}
               subtitle={item.snippet}
+              detail={<List.Item.Detail markdown={item.preview} />}
               accessories={[{ text: "Note" }]}
               actions={
                 <ActionPanel>
@@ -115,6 +128,7 @@ export default function Command() {
                   />
                   <Action.ShowInFinder path={item.path} />
                   <Action.CopyToClipboard title="Copy Path" content={item.path} />
+                  {togglePreview}
                 </ActionPanel>
               }
             />

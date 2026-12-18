@@ -38,12 +38,14 @@ test("parses both collections, decodes paths and drops unknown ones", () => {
       bundleId: "com.parsec.app",
       title: "Parsec",
       snippet: "Remote desktop for games and work.",
+      preview: "Remote desktop for games and work.\nCategory: Utilities",
     },
     {
       kind: "note",
       path: `${VAULT_ROOT}/Daily Notes/2026-01-02 Plan & review.md`,
       title: "2026-01-02 Plan & review",
       snippet: "Ship the launcher.",
+      preview: "Ship the launcher.",
     },
   ]);
 });
@@ -52,6 +54,23 @@ test("empty or malformed responses give no items", () => {
   assert.deepEqual(parseResults({ results: [] }), []);
   assert.deepEqual(parseResults({}), []);
   assert.deepEqual(parseResults(null), []);
+});
+
+// A real vault snippet: the body keeps its blank line, its indent and its own
+// `@@` text; only the line numbers and the header go.
+test("preview is the whole snippet body without line numbers or the header", () => {
+  const [item] = parseResults({
+    results: [
+      {
+        file: "qmd://vault/raw-sources/herbs-in-water-year-round.md",
+        title: "Herbs",
+        snippet:
+          "8: @@ -7,4 @@ (6 before, 288 after)\n9: ---\n10: https://gardeningsoul.com/herbs\n11: \n12: # 12 Herbs\n13:   @@ kept @@",
+      },
+    ],
+  });
+  assert.equal(item.snippet, "---");
+  assert.equal(item.preview, "---\nhttps://gardeningsoul.com/herbs\n\n# 12 Herbs\n  @@ kept @@");
 });
 
 test("snippet cleanup keeps the first meaningful line only", () => {
