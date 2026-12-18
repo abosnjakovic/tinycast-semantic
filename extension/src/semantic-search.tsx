@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Action, ActionPanel, Icon, List, Toast, open, showToast } from "@raycast/api";
+import { Action, ActionPanel, Icon, List, Toast, getApplications, open, showToast } from "@raycast/api";
 import { execFile } from "child_process";
 import { QMD_URL, buildRequest, parseResults, type Result } from "./qmd.ts";
 
@@ -17,10 +17,15 @@ export default function Command() {
   const [isDown, setIsDown] = useState(false);
   // Only the newest query may write state: a slow earlier reply must not win.
   const latest = useRef(0);
+  const [appPaths, setAppPaths] = useState(new Map<string, string>());
 
-  // qmd unloads the embedder after 5 idle minutes; reload it while the user types.
+  // On open: reload the embedder, which qmd unloads after 5 idle minutes, while the
+  // user types; and map bundle IDs to app paths for the icons.
   useEffect(() => {
     post("warm up").catch(() => {});
+    getApplications()
+      .then((apps) => setAppPaths(new Map(apps.flatMap((a) => (a.bundleId ? [[a.bundleId, a.path]] : [])))))
+      .catch(() => {});
   }, []);
 
   async function search(text: string) {
@@ -69,7 +74,7 @@ export default function Command() {
           item.kind === "app" ? (
             <List.Item
               key={`app:${item.bundleId}`}
-              icon={Icon.AppWindow}
+              icon={appPaths.has(item.bundleId) ? { fileIcon: appPaths.get(item.bundleId)! } : Icon.AppWindow}
               title={item.title}
               subtitle={item.snippet}
               accessories={[{ text: "App" }]}
