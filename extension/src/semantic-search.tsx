@@ -181,10 +181,11 @@ export default function Command() {
                     icon={Icon.Play}
                     onAction={() => {
                       logOpen(shown.current, item, i + 1);
-                      execFile("shortcuts", runShortcutArgs(item.id), (error) =>
+                      // The toast carries `shortcuts`' own reason, so a failure is not read as a bug here.
+                      execFile("shortcuts", runShortcutArgs(item.id), (error, _stdout, stderr) =>
                         showToast(
                           error
-                            ? { style: Toast.Style.Failure, title: "Shortcut failed", message: item.title }
+                            ? { style: Toast.Style.Failure, title: `${item.title} failed`, message: stderr.trim() || error.message }
                             : { style: Toast.Style.Success, title: "Ran shortcut", message: item.title },
                         ),
                       );
