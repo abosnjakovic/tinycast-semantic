@@ -1,7 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Action, ActionPanel, Icon, List, Toast, getApplications, open, showToast } from "@raycast/api";
 import { execFile } from "child_process";
-import { COLLECTIONS, QMD_URL, buildRequest, parseResults, type Collection, type Result } from "./qmd.ts";
+import {
+  COLLECTIONS,
+  QMD_URL,
+  buildRequest,
+  parseResults,
+  runShortcutArgs,
+  type Collection,
+  type Result,
+} from "./qmd.ts";
 
 // The search bar dropdown: value -> collections searched.
 const FILTERS: Record<string, readonly Collection[]> = {
@@ -133,6 +141,45 @@ export default function Command() {
                     }
                   />
                   <Action.CopyToClipboard title="Copy Bundle ID" content={item.bundleId} />
+                  {togglePreview}
+                </ActionPanel>
+              }
+            />
+          ) : item.kind === "shortcut" ? (
+            <List.Item
+              key={`shortcut:${item.id}`}
+              icon={Icon.Bolt}
+              title={item.title}
+              subtitle={item.snippet}
+              detail={<List.Item.Detail markdown={item.preview} />}
+              accessories={[{ text: "Shortcut" }]}
+              actions={
+                <ActionPanel>
+                  {/* Runs in the background, so Tinycast stays in front. */}
+                  <Action
+                    title="Run Shortcut"
+                    icon={Icon.Play}
+                    onAction={() =>
+                      execFile("shortcuts", runShortcutArgs(item.id), (error) =>
+                        showToast(
+                          error
+                            ? { style: Toast.Style.Failure, title: "Shortcut failed", message: item.title }
+                            : { style: Toast.Style.Success, title: "Ran shortcut", message: item.title },
+                        ),
+                      )
+                    }
+                  />
+                  <Action
+                    title="Open in Shortcuts"
+                    icon={Icon.Bolt}
+                    onAction={() =>
+                      execFile("shortcuts", ["view", item.title], (error) => {
+                        if (error) {
+                          showToast({ style: Toast.Style.Failure, title: "Could not open shortcut", message: item.title });
+                        }
+                      })
+                    }
+                  />
                   {togglePreview}
                 </ActionPanel>
               }

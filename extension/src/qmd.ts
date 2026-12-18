@@ -10,7 +10,13 @@ export const VAULT_ROOT =
 // `snippet` is the first line of qmd's snippet, `preview` all of it.
 export type Result =
   | { kind: "app"; bundleId: string; title: string; snippet: string; preview: string }
-  | { kind: "note"; path: string; title: string; snippet: string; preview: string };
+  | { kind: "note"; path: string; title: string; snippet: string; preview: string }
+  | { kind: "shortcut"; id: string; title: string; snippet: string; preview: string };
+
+/** Arguments for `shortcuts`: Enter runs a shortcut by its ID, which a rename cannot break. */
+export function runShortcutArgs(id: string): string[] {
+  return ["run", id];
+}
 
 export const COLLECTIONS = ["vault", "apps", "shortcuts"] as const;
 export type Collection = (typeof COLLECTIONS)[number];
@@ -54,6 +60,8 @@ export function parseResults(json: unknown): Result[] {
     if (collection === "apps") {
       const name = path.split("/").pop() ?? path;
       items.push({ kind: "app", bundleId: name.replace(/\.md$/, ""), title, snippet, preview });
+    } else if (collection === "shortcuts") {
+      items.push({ kind: "shortcut", id: path.replace(/\.md$/, ""), title, snippet, preview });
     } else if (collection === "vault") {
       items.push({ kind: "note", path: `${VAULT_ROOT}/${path}`, title, snippet, preview });
     }

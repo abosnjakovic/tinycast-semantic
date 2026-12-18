@@ -143,6 +143,56 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(self.note(), "# Parsec\nNew.\n")
 
 
+class ShortcutTest(unittest.TestCase):
+    TEA = "3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.out = Path(self.tmp.name)
+        self.addCleanup(self.tmp.cleanup)
+
+    def test_parse_keeps_dots_question_marks_and_curly_quotes_in_names(self):
+        text = (
+            "Let RoboVac return to dock. (4C673121-4D82-4DF2-8F51-9EFCE3B20631)\n"
+            "What\u2019s a shortcut? (2B3C339F-62E6-4923-9201-C5EB6EBF799C)\n"
+            "Tea (Green) Timer (3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C)\n"
+            "No identifier here\n"
+        )
+        self.assertEqual(
+            build.parse_shortcuts(text),
+            [
+                {"name": "Let RoboVac return to dock.", "id": "4C673121-4D82-4DF2-8F51-9EFCE3B20631"},
+                {"name": "What\u2019s a shortcut?", "id": "2B3C339F-62E6-4923-9201-C5EB6EBF799C"},
+                {"name": "Tea (Green) Timer", "id": self.TEA},
+            ],
+        )
+
+    def test_note_is_named_by_id_and_has_no_category(self):
+        curated = {"Tea Timer": {"description": "Times a cup of tea.", "phrases": ["a", "b", "c", "d", "e"]}}
+        result = build.build_shortcuts([{"name": "Tea Timer", "id": self.TEA}], curated, self.out)
+        self.assertEqual(
+            (self.out / f"{self.TEA}.md").read_text(),
+            "# Tea Timer\nTimes a cup of tea.\nSearch phrases: a; b; c; d; e\n",
+        )
+        self.assertEqual((result["missing"], result["no_phrases"]), ([], []))
+
+    def test_failed_or_empty_list_deletes_no_notes(self):
+        kept = self.out / f"{self.TEA}.md"
+        kept.write_text("# Tea Timer\n")
+        for listed in (None, []):
+            self.assertIsNone(build.build_shortcuts(listed, {}, self.out))
+            self.assertTrue(kept.exists())
+
+    def test_stale_and_excluded_notes_go_and_gaps_are_listed(self):
+        (self.out / "OLD.md").write_text("# Old\n")
+        (self.out / "SAMPLE.md").write_text("# Sample\n")
+        listed = [{"name": "Tea Timer", "id": self.TEA}, {"name": "Sample", "id": "SAMPLE"}]
+        result = build.build_shortcuts(listed, {"Sample": {"exclude": True}}, self.out)
+        self.assertEqual(sorted(p.name for p in self.out.glob("*.md")), [f"{self.TEA}.md"])
+        self.assertEqual(result["removed"], 2)
+        self.assertEqual((result["missing"], result["no_phrases"]), (["Tea Timer"], ["Tea Timer"]))
+
+
 class PlistTest(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

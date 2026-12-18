@@ -420,3 +420,72 @@ phrases = ["build an ios app", "develop for apple platforms", "run the iphone si
 
 [apps."net.whatsapp.WhatsApp"]
 phrases = ["message friends overseas", "chat with family abroad", "send a voice note to a group", "free calls over the internet", "reply to a group thread"]
+
+# Shortcuts, keyed by the name `shortcuts list` prints, sorted by name. The
+# description is the only one a shortcut gets; unsure ones are guesses from the name.
+
+[shortcuts."Bulk Tag Notes"]
+description = "Adds the same tags to several notes at once."
+
+[shortcuts."Codictate Dictation"]
+description = "Starts offline dictation with Codictate and turns speech into text."
+
+[shortcuts."Create Note"]
+description = "Creates a new note."
+
+[shortcuts."Find RoboVac."]
+description = "Makes the robot vacuum play a sound so you can find it."
+
+[shortcuts."Let RoboVac pause cleaning."]
+description = "Pauses the robot vacuum mid-clean."
+
+[shortcuts."Let RoboVac resume cleaning."]
+description = "Resumes a paused robot vacuum clean."
+
+[shortcuts."Let RoboVac return to dock."]
+description = "Sends the robot vacuum back to its charging dock."
+
+[shortcuts."Let RoboVac start cleaning."]
+description = "Starts the robot vacuum cleaning the house."
+
+[shortcuts."Navigate to home"]
+description = "Starts directions home in Maps."
+
+[shortcuts."Ok Google"]
+description = "Starts a voice request to Google's assistant."
+
+[shortcuts."Read Later"]
+description = "Saves the current page or link to read later."
+
+[shortcuts."Share Availability"]
+description = "Shares your free times with someone."
+unsure = true
+
+[shortcuts."Shazam shortcut"]
+description = "Listens to the music playing and names the song."
+
+[shortcuts."Show driver licence"]
+description = "Shows the digital driver licence."
+
+[shortcuts."Start Pomodoro"]
+description = "Starts a Pomodoro focus timer."
+
+[shortcuts."Start voice conversation with ChatGPT"]
+description = "Opens a spoken conversation with ChatGPT."
+
+[shortcuts."Tailbridge"]
+description = "Sends files or traffic to another device over Tailscale."
+unsure = true
+
+[shortcuts."Take a Break"]
+description = "Starts a break from work, such as a timer or a reminder to step away."
+unsure = true
+
+[shortcuts."Tea Timer"]
+description = "Starts a timer for steeping tea."
+
+[shortcuts."Text Last Image"]
+description = "Sends the most recent photo in a message."
+
+[shortcuts."What’s a shortcut?"]
+exclude = true

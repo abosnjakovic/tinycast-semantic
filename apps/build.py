@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one Markdown note per installed app for the qmd `tinycast` index.
+"""Build one Markdown note per installed app and per shortcut for the qmd `tinycast` index.
 
 Standard library only. Network and subprocess lookups sit behind small
 functions so the tests can pass data in instead.
@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import json
 import plistlib
+import re
 import subprocess
 import sys
 import time
@@ -27,6 +28,9 @@ APP_DIRS = (
     "~/Applications",
 )
 DEFAULT_OUT = "~/.local/share/tinycast-semantic/apps"
+SHORTCUTS_OUT = "~/.local/share/tinycast-semantic/shortcuts"
+SHORTCUTS = "/usr/bin/shortcuts"
+SHORTCUT_LINE = re.compile(r"(.+) \(([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})\)")
 CACHE_DIR = Path("~/.cache/tinycast-semantic").expanduser()
 CASK_API = "https://formulae.brew.sh/api/cask.json"
 LOOKUP_URL = "https://itunes.apple.com/lookup?bundleId={}&country=au&entity=macSoftware"
@@ -222,14 +226,45 @@ def cask_catalogue() -> tuple[dict, dict]:
 # --- curated --------------------------------------------------------------
 
 
-def load_curated(path: Path) -> dict:
+def load_curated(path: Path, section: str = "apps") -> dict:
     try:
         with open(path, "rb") as handle:
             data = tomllib.load(handle)
     except FileNotFoundError:
         return {}
-    apps = data.get("apps") or {}
-    return {k: v for k, v in apps.items() if isinstance(v, dict)}
+    entries = data.get(section) or {}
+    return {k: v for k, v in entries.items() if isinstance(v, dict)}
+
+
+# --- shortcuts ------------------------------------------------------------
+
+
+def parse_shortcuts(text: str) -> list[dict]:
+    """`Name (UUID)` lines, as `shortcuts list --show-identifiers` prints them."""
+    found = []
+    for line in text.splitlines():
+        match = SHORTCUT_LINE.fullmatch(line)
+        if match:
+            found.append({"name": match[1], "id": match[2]})
+    return found
+
+
+def list_shortcuts() -> list[dict] | None:
+    """The user's shortcuts, or None when `shortcuts list` fails."""
+    try:
+        done = subprocess.run(
+            [SHORTCUTS, "list", "--show-identifiers"],
+            capture_output=True,
+            text=True,
+            timeout=60,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        warn(f"shortcuts list failed ({exc})")
+        return None
+    if done.returncode != 0:
+        warn(f"shortcuts list exited {done.returncode}: {done.stderr.strip()}")
+        return None
+    return parse_shortcuts(done.stdout)
 
 
 # --- notes ----------------------------------------------------------------
@@ -349,24 +384,67 @@ def build(
         if write_if_changed(out_dir / file_name, note):
             written += 1
 
-    removed = 0
-    for stale in out_dir.glob("*.md"):
-        if stale.name not in produced:
-            stale.unlink()
-            removed += 1
-
     return {
         "counts": counts,
         "missing": missing,
         "no_phrases": no_phrases,
         "written": written,
-        "removed": removed,
+        "removed": remove_stale(out_dir, produced),
+        "notes": len(produced),
+    }
+
+
+def remove_stale(out_dir: Path, produced: set[str]) -> int:
+    """Delete the notes this run did not write."""
+    removed = 0
+    for stale in out_dir.glob("*.md"):
+        if stale.name not in produced:
+            stale.unlink()
+            removed += 1
+    return removed
+
+
+def build_shortcuts(shortcuts, curated, out_dir: Path, *, phrases: bool = True) -> dict | None:
+    """Write one note per shortcut, named by its ID. Curated text is the only description.
+
+    Returns None and touches no file when the list is None or empty: that means
+    `shortcuts list` failed far more often than that every shortcut was deleted,
+    and deleting the notes would drop them from the index without an error.
+    """
+    if not shortcuts:
+        return None
+    out_dir.mkdir(parents=True, exist_ok=True)
+    missing: list[str] = []
+    no_phrases: list[str] = []
+    produced: set[str] = set()
+    written = 0
+    for shortcut in shortcuts:
+        name = shortcut["name"]
+        config = curated.get(name) or {}
+        if config.get("exclude"):
+            continue
+        description = _text(config.get("description"))
+        if not description:
+            missing.append(name)
+        shortcut_phrases = [p for p in config.get("phrases") or [] if isinstance(p, str)]
+        if not shortcut_phrases:
+            no_phrases.append(name)
+        file_name = f"{shortcut['id']}.md"
+        produced.add(file_name)
+        note = note_text(name, description, None, shortcut_phrases if phrases else [])
+        if write_if_changed(out_dir / file_name, note):
+            written += 1
+    return {
+        "missing": missing,
+        "no_phrases": no_phrases,
+        "written": written,
+        "removed": remove_stale(out_dir, produced),
         "notes": len(produced),
     }
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="Build app notes for the tinycast index.")
+    parser = argparse.ArgumentParser(description="Build app and shortcut notes for the tinycast index.")
     parser.add_argument("--no-phrases", action="store_true", help="leave out the search phrases line")
     parser.add_argument("--out", default=DEFAULT_OUT, help=f"output directory (default {DEFAULT_OUT})")
     args = parser.parse_args(argv)
@@ -385,6 +463,7 @@ def main(argv=None) -> int:
     curated_path = Path(__file__).resolve().parent / "curated.toml"
     try:
         curated = load_curated(curated_path)
+        curated_shortcuts = load_curated(curated_path, "shortcuts")
     except (tomllib.TOMLDecodeError, OSError) as exc:
         warn(f"{curated_path}: {exc}")
         return 2
@@ -413,6 +492,25 @@ def main(argv=None) -> int:
         warn("no description: " + ", ".join(sorted(result["missing"])))
     if result["no_phrases"]:
         warn("no phrases: " + ", ".join(sorted(result["no_phrases"])))
+
+    try:
+        shortcuts = build_shortcuts(
+            list_shortcuts(),
+            curated_shortcuts,
+            Path(SHORTCUTS_OUT).expanduser(),
+            phrases=not args.no_phrases,
+        )
+    except OSError as exc:
+        warn(f"cannot write shortcut notes: {exc}")
+        return 2
+    if shortcuts is None:
+        warn("shortcuts: none listed; kept the existing shortcut notes")
+        return 0
+    warn(f"shortcuts: notes={shortcuts['notes']} written={shortcuts['written']} removed={shortcuts['removed']}")
+    if shortcuts["missing"]:
+        warn("shortcuts with no description: " + ", ".join(sorted(shortcuts["missing"])))
+    if shortcuts["no_phrases"]:
+        warn("shortcuts with no phrases: " + ", ".join(sorted(shortcuts["no_phrases"])))
     return 0
 
 

@@ -12,7 +12,7 @@ import { QMD_URL, VAULT_ROOT, buildRequest, parseResults, type Result } from "..
 type Query = { id: string; query: string; expected: string[]; k: number; excluded?: string };
 type Mode = "lex" | "vec" | "hybrid";
 const MODES: Mode[] = ["lex", "vec", "hybrid"];
-const APPS_DIR = join(homedir(), ".local/share/tinycast-semantic/apps");
+const NOTES_DIR = join(homedir(), ".local/share/tinycast-semantic");
 
 // Stop words as in the check that wrote the fixtures. qmd's keyword index stems
 // words (FTS5 `porter unicode61`), so words are compared by a rough stem: a plural
@@ -40,15 +40,15 @@ function vaultHeading(rel: string): string {
 }
 
 // A query is lexical when it shares a stemmed content word with its target: an
-// app note outside the phrases line (descriptions written after the fixtures
-// could leak words), or a note's file name and first heading.
+// app or shortcut note outside the phrases line (descriptions written after the
+// fixtures could leak words), or a note's file name and first heading.
 function lexicalOverlap(q: Query): string[] {
   const words = stems(q.query);
   const shared = new Set<string>();
   for (const e of q.expected) {
     let text: string;
-    if (e.startsWith("apps/")) {
-      const note = readFileSync(join(APPS_DIR, e.slice("apps/".length)), "utf8");
+    if (e.startsWith("apps/") || e.startsWith("shortcuts/")) {
+      const note = readFileSync(join(NOTES_DIR, e), "utf8");
       text = note.split("\n").filter((l) => !l.startsWith("Search phrases:")).join(" ");
     } else {
       const rel = e.slice("vault/".length);
@@ -67,7 +67,11 @@ async function search(text: string, mode: Mode): Promise<{ ids: string[]; ms: nu
   const ms = performance.now() - start;
   if (!res.ok) throw new Error(`qmd ${res.status}: ${await res.text()}`);
   const ids = parseResults(await res.json()).map((item: Result) =>
-    item.kind === "app" ? `apps/${item.bundleId}.md` : `vault/${relative(VAULT_ROOT, item.path)}`,
+    item.kind === "app"
+      ? `apps/${item.bundleId}.md`
+      : item.kind === "shortcut"
+        ? `shortcuts/${item.id}.md`
+        : `vault/${relative(VAULT_ROOT, item.path)}`,
   );
   return { ids, ms };
 }

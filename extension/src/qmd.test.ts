@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRequest, parseResults, VAULT_ROOT } from "./qmd.ts";
+import { buildRequest, parseResults, runShortcutArgs, VAULT_ROOT } from "./qmd.ts";
 
 // Shaped like a real qmd response: addLineNumbers(snippet, line) over extractSnippet output.
 const snippet =
@@ -51,6 +51,30 @@ test("parses both collections, decodes paths and drops unknown ones", () => {
       snippet: "Ship the launcher.",
       preview: "Ship the launcher.",
     },
+  ]);
+});
+
+// Enter must pass the note's ID to `shortcuts run` as one argument, never the name.
+test("parses shortcut results and runs them by ID", () => {
+  const [item] = parseResults({
+    results: [
+      {
+        file: "qmd://shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md",
+        title: "Tea Timer",
+        snippet: "1: @@ -1,2 @@ (0 before, 1 after)\n2: # Tea Timer\n3: Starts a timer for steeping tea.",
+      },
+    ],
+  });
+  assert.deepEqual(item, {
+    kind: "shortcut",
+    id: "3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C",
+    title: "Tea Timer",
+    snippet: "# Tea Timer",
+    preview: "# Tea Timer\nStarts a timer for steeping tea.",
+  });
+  assert.deepEqual(runShortcutArgs(item.kind === "shortcut" ? item.id : ""), [
+    "run",
+    "3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C",
   ]);
 });
 
