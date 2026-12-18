@@ -1,0 +1,126 @@
+{
+  "description": "System Settings pane intent queries, blind to curated phrases",
+  "version": 1,
+  "queries": [
+    {
+      "id": "machine-specs",
+      "query": "what are the specs of my laptop, ram and cpu",
+      "expected": [
+        "settings/com.apple.SystemProfiler.AboutExtension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "aids-for-poor-eyesight",
+      "query": "help someone who cannot see the screen use the mac",
+      "expected": [
+        "settings/com.apple.Accessibility-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "beam-file-nearby",
+      "query": "beam a file to a mate's iphone sitting nearby",
+      "expected": [
+        "settings/com.apple.AirDrop-Handoff-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "black-not-white",
+      "query": "make everything black instead of white",
+      "expected": [
+        "settings/com.apple.Appearance-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "goes-flat-fast",
+      "query": "laptop goes flat far too fast",
+      "expected": [
+        "settings/com.apple.Battery-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "earbuds-wont-hook-up",
+      "query": "my earbuds refuse to hook up to the laptop",
+      "expected": [
+        "settings/com.apple.BluetoothSettings.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "still-on-perth",
+      "query": "my laptop thinks it is still in perth after moving east",
+      "expected": [
+        "settings/com.apple.Date-Time-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "too-small-second-monitor",
+      "query": "everything looks too small on my second monitor",
+      "expected": [
+        "settings/com.apple.Displays-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "stop-being-bothered",
+      "query": "stop being bothered by alerts while i work in the evening",
+      "expected": [
+        "settings/com.apple.Focus-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "glowing-buttons",
+      "query": "make the glowing buttons under my fingers brighter",
+      "expected": [
+        "settings/com.apple.Keyboard-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "number-identifying-laptop",
+      "query": "what number identifies my laptop on the home router",
+      "expected": [
+        "settings/com.apple.Network-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "office-laser-device",
+      "query": "connect the office laser device so documents come out on a4",
+      "expected": [
+        "settings/com.apple.Print-Scan-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "latest-os-release",
+      "query": "move to the latest release of the operating system",
+      "expected": [
+        "settings/com.apple.Software-Update-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "copy-files-to-drive",
+      "query": "keep a copy of my files on a plugged in drive automatically",
+      "expected": [
+        "settings/com.apple.Time-Machine-Settings.extension.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "ssd-nearly-full",
+      "query": "find out why my ssd is nearly full",
+      "expected": [
+        "settings/com.apple.settings.Storage.md"
+      ],
+      "k": 5
+    }
+  ]
+}

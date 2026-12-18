@@ -1,0 +1,126 @@
+{
+  "description": "Tinycast command intent queries, blind to curated phrases",
+  "version": 1,
+  "queries": [
+    {
+      "id": "site-already-loaded",
+      "query": "jump straight to a site i already have loaded somewhere",
+      "expected": [
+        "commands/extension.brave-fuzzy.brave-search.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "browse-images-for-backdrop",
+      "query": "browse through a directory of images for a new desktop background",
+      "expected": [
+        "commands/extension.pick-your-wallpaper.choose-wallpaper.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "highlighted-photo-as-backdrop",
+      "query": "make the photo i have highlighted the new backdrop behind my windows",
+      "expected": [
+        "commands/extension.pick-your-wallpaper.set-as-wallpaper.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "login-secret-for-website",
+      "query": "grab the login secret for a website so i can sign in",
+      "expected": [
+        "commands/extension.ratapw.passwords.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "something-i-cut-earlier",
+      "query": "find something i cut a while ago and put it in this field",
+      "expected": [
+        "commands/command.clipboard-history.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "boilerplate-reply",
+      "query": "store a boilerplate reply i type often as a shortcut",
+      "expected": [
+        "commands/command.create-snippet.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "little-smiley-face",
+      "query": "find a little smiley face picture to drop in a message",
+      "expected": [
+        "commands/command.search-emoji.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "where-is-that-pdf",
+      "query": "where did i put that pdf about the lease",
+      "expected": [
+        "commands/command.search-files.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "bring-app-to-front",
+      "query": "bring a different app to the front without the dock",
+      "expected": [
+        "commands/command.switch-windows.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "remember-editor-placement",
+      "query": "remember where i like my editor and terminal placed on both monitors",
+      "expected": [
+        "commands/command.create-window-layout.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "free-this-afternoon",
+      "query": "am i free this afternoon or have i got something booked",
+      "expected": [
+        "commands/command.my-schedule.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "what-does-term-mean",
+      "query": "what does this term actually mean",
+      "expected": [
+        "commands/command.define.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "buried-dropdown",
+      "query": "run a command buried in the dropdowns at the top of the screen",
+      "expected": [
+        "commands/command.search-menu-items.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "thing-i-jotted-down",
+      "query": "where is that thing i jotted down last week",
+      "expected": [
+        "commands/command.search-notes.md"
+      ],
+      "k": 5
+    },
+    {
+      "id": "handy-link-with-a-blank",
+      "query": "save a handy link i can fire at a site, typing the bit that changes",
+      "expected": [
+        "commands/command.create-quicklink.md"
+      ],
+      "k": 5
+    }
+  ]
+}
