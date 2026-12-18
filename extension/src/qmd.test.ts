@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { buildRequest, parseResults, runShortcutArgs, VAULT_ROOT } from "./qmd.ts";
+import { buildRequest, parseResults, resultId, runShortcutArgs, VAULT_ROOT } from "./qmd.ts";
 
 // Shaped like a real qmd response: addLineNumbers(snippet, line) over extractSnippet output.
 const snippet =
@@ -75,6 +75,23 @@ test("parses shortcut results and runs them by ID", () => {
   assert.deepEqual(runShortcutArgs(item.kind === "shortcut" ? item.id : ""), [
     "run",
     "3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C",
+  ]);
+});
+
+// The eval fixtures and the query log hold these IDs; a drift here makes every
+// eval query miss without an error.
+test("resultId round-trips qmd files to C1 result IDs", () => {
+  const items = parseResults({
+    results: [
+      { file: "qmd://apps/com.parsec.app.md", title: "Parsec", snippet },
+      { file: "qmd://shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md", title: "Tea Timer", snippet },
+      { file: "qmd://vault/Daily%20Notes/2026-01-02%20Plan%20%26%20review.md", title: "Plan", snippet },
+    ],
+  });
+  assert.deepEqual(items.map(resultId), [
+    "apps/com.parsec.app.md",
+    "shortcuts/3193AFB1-19C7-4D63-ACE5-7DFD87B8E14C.md",
+    "vault/Daily Notes/2026-01-02 Plan & review.md",
   ]);
 });
 

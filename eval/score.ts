@@ -5,8 +5,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { homedir } from "node:os";
-import { basename, join, relative } from "node:path";
-import { QMD_URL, VAULT_ROOT, buildRequest, parseResults, type Result } from "../extension/src/qmd.ts";
+import { basename, join } from "node:path";
+import { QMD_URL, buildRequest, parseResults, resultId } from "../extension/src/qmd.ts";
 
 // `excluded` names why a query is known to be compromised; it is run but not scored.
 type Query = { id: string; query: string; expected: string[]; k: number; excluded?: string };
@@ -66,13 +66,7 @@ async function search(text: string, mode: Mode): Promise<{ ids: string[]; ms: nu
   const res = await fetch(QMD_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const ms = performance.now() - start;
   if (!res.ok) throw new Error(`qmd ${res.status}: ${await res.text()}`);
-  const ids = parseResults(await res.json()).map((item: Result) =>
-    item.kind === "app"
-      ? `apps/${item.bundleId}.md`
-      : item.kind === "shortcut"
-        ? `shortcuts/${item.id}.md`
-        : `vault/${relative(VAULT_ROOT, item.path)}`,
-  );
+  const ids = parseResults(await res.json()).map(resultId);
   return { ids, ms };
 }
 

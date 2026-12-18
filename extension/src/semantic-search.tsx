@@ -1,11 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Action, ActionPanel, Icon, List, Toast, getApplications, open, showToast } from "@raycast/api";
 import { execFile } from "child_process";
+import { appendFile, mkdir } from "fs/promises";
+import { homedir } from "os";
+import { join } from "path";
 import {
   COLLECTIONS,
   QMD_URL,
   buildRequest,
   parseResults,
+  resultId,
   runShortcutArgs,
   type Collection,
   type Result,
@@ -18,6 +22,19 @@ const FILTERS: Record<string, readonly Collection[]> = {
   vault: ["vault"],
   shortcuts: ["shortcuts"],
 };
+
+const CACHE_DIR = join(homedir(), ".cache/tinycast-semantic");
+
+// The query and collections behind the results on screen.
+type Shown = { query: string; collections: readonly Collection[] };
+
+// The C1 query log: one JSON line per opened result, to grow the eval from real misses.
+function logOpen(shown: Shown, item: Result, rank: number) {
+  const line = JSON.stringify({ at: new Date().toISOString(), ...shown, picked: resultId(item), rank });
+  mkdir(CACHE_DIR, { recursive: true })
+    .then(() => appendFile(join(CACHE_DIR, "queries.jsonl"), `${line}\n`))
+    .catch(() => {});
+}
 
 function post(text: string, collections?: readonly Collection[]) {
   return fetch(QMD_URL, {
@@ -37,6 +54,7 @@ export default function Command() {
   const [showPreview, setShowPreview] = useState(true);
   const [filter, setFilter] = useState("all");
   const query = useRef("");
+  const shown = useRef<Shown>({ query: "", collections: COLLECTIONS });
 
   // On open: reload the embedder, which qmd unloads after 5 idle minutes, while the
   // user types; and map bundle IDs to app paths for the icons.
@@ -63,6 +81,7 @@ export default function Command() {
       const json = await response.json();
       if (seq !== latest.current) return;
       setItems(parseResults(json));
+      shown.current = { query: text, collections: FILTERS[picked] ?? COLLECTIONS };
       setIsDown(false);
     } catch {
       if (seq !== latest.current) return;
@@ -114,7 +133,7 @@ export default function Command() {
       {/* One list in qmd's ranking, the order eval/score.ts measures; the icon and
           accessory mark the kind. */}
       {!isDown &&
-        items.map((item) =>
+        items.map((item, i) =>
           item.kind === "app" ? (
             <List.Item
               key={`app:${item.bundleId}`}
@@ -128,7 +147,8 @@ export default function Command() {
                   <Action
                     title="Open App"
                     icon={Icon.AppWindow}
-                    onAction={() =>
+                    onAction={() => {
+                      logOpen(shown.current, item, i + 1);
                       execFile("open", ["-b", item.bundleId], (error) => {
                         if (error) {
                           showToast({
@@ -137,8 +157,8 @@ export default function Command() {
                             message: item.bundleId,
                           });
                         }
-                      })
-                    }
+                      });
+                    }}
                   />
                   <Action.CopyToClipboard title="Copy Bundle ID" content={item.bundleId} />
                   {togglePreview}
@@ -159,26 +179,28 @@ export default function Command() {
                   <Action
                     title="Run Shortcut"
                     icon={Icon.Play}
-                    onAction={() =>
+                    onAction={() => {
+                      logOpen(shown.current, item, i + 1);
                       execFile("shortcuts", runShortcutArgs(item.id), (error) =>
                         showToast(
                           error
                             ? { style: Toast.Style.Failure, title: "Shortcut failed", message: item.title }
                             : { style: Toast.Style.Success, title: "Ran shortcut", message: item.title },
                         ),
-                      )
-                    }
+                      );
+                    }}
                   />
                   <Action
                     title="Open in Shortcuts"
                     icon={Icon.Bolt}
-                    onAction={() =>
+                    onAction={() => {
+                      logOpen(shown.current, item, i + 1);
                       execFile("shortcuts", ["view", item.title], (error) => {
                         if (error) {
                           showToast({ style: Toast.Style.Failure, title: "Could not open shortcut", message: item.title });
                         }
-                      })
-                    }
+                      });
+                    }}
                   />
                   {togglePreview}
                 </ActionPanel>
@@ -197,7 +219,10 @@ export default function Command() {
                   <Action
                     title="Open in Obsidian"
                     icon={Icon.Document}
-                    onAction={() => open(`obsidian://open?path=${encodeURIComponent(item.path)}`)}
+                    onAction={() => {
+                      logOpen(shown.current, item, i + 1);
+                      open(`obsidian://open?path=${encodeURIComponent(item.path)}`);
+                    }}
                   />
                   <Action.ShowInFinder path={item.path} />
                   <Action.CopyToClipboard title="Copy Path" content={item.path} />

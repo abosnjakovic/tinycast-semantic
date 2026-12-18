@@ -13,6 +13,13 @@ export type Result =
   | { kind: "note"; path: string; title: string; snippet: string; preview: string }
   | { kind: "shortcut"; id: string; title: string; snippet: string; preview: string };
 
+/** The C1 result ID, as the eval fixtures and the query log name a result. */
+export function resultId(item: Result): string {
+  if (item.kind === "app") return `apps/${item.bundleId}.md`;
+  if (item.kind === "shortcut") return `shortcuts/${item.id}.md`;
+  return `vault/${item.path.slice(VAULT_ROOT.length + 1)}`;
+}
+
 /** Arguments for `shortcuts`: Enter runs a shortcut by its ID, which a rename cannot break. */
 export function runShortcutArgs(id: string): string[] {
   return ["run", id];
