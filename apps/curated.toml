@@ -515,166 +515,218 @@ exclude = true
 
 [settings."com.apple.SystemProfiler.AboutExtension"]
 description = "Shows the Mac's model, chip, memory, serial number and macOS version, with a link to the full system report."
+phrases = ["what model is this mac", "how much ram do I have", "find the serial number", "which macos version am I on", "check what chip is inside"]
 
 [settings."com.apple.Accessibility-Settings.extension"]
 description = "Vision, hearing, motor and speech aids such as VoiceOver, Zoom, display contrast, captions, Voice Control and pointer control."
+phrases = ["make the pointer easier to see", "turn on the screen reader", "magnify part of the screen", "increase contrast for low vision", "control the computer with my voice"]
 
 [settings."com.apple.AirDrop-Handoff-Settings.extension"]
 description = "AirDrop visibility, Handoff between Apple devices and AirPlay Receiver."
+phrases = ["let nearby iphones send me files", "pick up on the mac what I started on my phone", "use the mac as a speaker for my phone", "who can send things to this mac wirelessly", "hand off work between devices"]
 
 [settings."com.apple.Appearance-Settings.extension"]
 description = "Light or dark mode, accent and highlight colours, sidebar icon size and when scroll bars show."
+phrases = ["switch to dark mode", "change the highlight colour", "make sidebar icons bigger", "always show scroll bars", "light theme in the daytime"]
 
 [settings."com.apple.systempreferences.AppleIDSettings"]
 description = "Your Apple Account: name, sign-in and security, payment, iCloud storage and syncing, Media & Purchases and the devices signed in."
+phrases = ["sign out of icloud", "change my icloud password", "see which devices are signed in with my id", "manage my storage plan", "update my payment card for purchases"]
 
 [settings."com.apple.Coverage-Settings.extension"]
 description = "Shows the warranty and AppleCare coverage for this Mac and the other devices on your account."
+phrases = ["is this laptop still covered", "check my repair coverage", "when does my protection plan expire", "can I get it fixed for free", "hardware cover for my devices"]
 
 [settings."com.apple.SecurityImprovements-Settings.extension"]
 description = "Installs Apple's smaller security fixes in the background between full macOS updates."
+phrases = ["automatic patches between updates", "small fixes installed quietly", "rapid response updates", "patch vulnerabilities without a full upgrade", "install urgent fixes automatically"]
 unsure = true
 
 [settings."com.apple.Battery-Settings.extension"]
 name = "Battery"
 description = "Battery level and health, Low Power Mode, charging and what the Mac does on battery or the power adapter."
+phrases = ["turn on low power mode", "stop charging at 80 percent", "check the health of my laptop cell", "how long until it needs a charge", "what drains power when unplugged"]
 
 [settings."com.apple.BluetoothSettings"]
 description = "Turns Bluetooth on or off and pairs, connects or forgets wireless keyboards, mice, headphones and speakers."
+phrases = ["pair my wireless headphones", "connect a keyboard without a cable", "forget a paired speaker", "my mouse won't connect", "turn off wireless accessories"]
 
 [settings."com.apple.CD-DVD-Settings.extension"]
 description = "What happens when you insert a blank disc, a music CD, a picture CD or a video DVD."
+phrases = ["what happens when I insert a disc", "open the music app when a disc goes in", "burn a blank disc", "play a movie disc automatically", "optical drive behaviour"]
 
 [settings."com.apple.ClassKit-Settings.extension"]
 description = "Lets schoolwork apps share your progress on assigned activities with teachers through Schoolwork."
+phrases = ["share schoolwork results with my teacher", "homework app reporting", "school activity tracking", "assignment completion for teachers", "student data sharing for lessons"]
 unsure = true
 
 [settings."com.apple.Classroom-Settings.extension"]
 description = "Settings for Apple's Classroom app, which lets a teacher see and guide students' devices during a class."
+phrases = ["let the teacher see my screen in lessons", "school device supervision", "teacher guiding student macs", "join a lesson session", "student mac controlled by a teacher"]
 unsure = true
 
 [settings."com.apple.Date-Time-Settings.extension"]
 description = "Sets the date, time and time zone, automatically or by hand, and the 24-hour clock."
+phrases = ["change the clock to 24 hour", "the clock is wrong", "set the clock by hand", "update my zone when travelling", "show the day of the week in the clock"]
 
 [settings."com.apple.Desktop-Settings.extension"]
 description = "Dock size, position and magnification, Stage Manager, desktop widgets, window tiling, Mission Control and Hot Corners."
+phrases = ["make the app bar smaller", "hide the bar of apps at the bottom", "turn off stage manager", "set up hot corners", "stop windows snapping to the edges"]
 
 [settings."com.apple.Profiles-Settings.extension"]
 description = "Configuration profiles and mobile device management (MDM) enrolment installed on this Mac."
+phrases = ["remove a work profile", "is my mac controlled by my employer", "see installed configuration profiles", "mdm enrolment", "school or company control of this mac"]
 
 [settings."com.apple.Displays-Settings.extension"]
 description = "Screen resolution, brightness, True Tone, Night Shift, refresh rate and arranging more than one display."
+phrases = ["make the screen dimmer", "change the resolution", "turn on night shift", "arrange two monitors", "stop the warm colour tint"]
 
 [settings."com.apple.Family-Settings.extension"]
 description = "Family Sharing: members, shared purchases and subscriptions, Screen Time for children and location sharing."
+phrases = ["add my kids to sharing", "share purchases with my partner", "set limits for my children", "share subscriptions with the household", "see where my kids are"]
 
 [settings."com.apple.Focus-Settings.extension"]
 description = "Do Not Disturb and other Focus modes that silence notifications, with their schedules and allowed people and apps."
+phrases = ["turn on do not disturb", "silence notifications while working", "schedule quiet hours", "let calls from my partner through", "mute alerts at night"]
 
 [settings."com.apple.FollowUpSettings.FollowUpSettingsExtension"]
 description = "Lists setup steps and account items that macOS still wants you to finish."
+phrases = ["finish setting up my mac", "pending account tasks", "red badge in settings to finish", "setup reminders", "things macos wants me to complete"]
 unsure = true
 
 [settings."com.apple.Game-Center-Settings.extension"]
 description = "Your Game Center profile, friends and nearby players for games."
+phrases = ["change my gaming nickname", "add gaming friends", "turn off the gaming profile", "invite nearby players", "leaderboards and achievements"]
 
 [settings."com.apple.Game-Controller-Settings.extension"]
 description = "Pairs and customises game controllers, including remapping their buttons for each game."
+phrases = ["pair a playstation gamepad", "remap xbox pad buttons", "joystick setup", "customise my gamepad per title", "connect a dualsense"]
 
 [settings."com.apple.systempreferences.GeneralSettings"]
 description = "Groups the Mac's general settings, from its software and storage to sharing, startup and resetting it."
+phrases = ["main settings overview", "where are the basic mac settings", "the overview page for software and storage", "top-level settings hub", "start of the settings for this mac"]
 
 [settings."com.apple.HeadphoneSettings"]
 name = "Headphones"
 description = "Settings for connected AirPods and Beats headphones: noise control, spatial audio, ear detection and button controls."
+phrases = ["turn on noise cancelling for airpods", "spatial audio for my earbuds", "change what squeezing the airpods stem does", "ear detection on or off", "beats settings"]
 
 [settings."com.apple.Home.PrivacySettingsExtension"]
 description = "Which apps may use your Home accessories and their data."
+phrases = ["which apps can control my smart lights", "smart house accessories access for apps", "smart accessory privacy", "let an app see my thermostat", "permission for connected house devices"]
 unsure = true
 
 [settings."com.apple.Internet-Accounts-Settings.extension"]
 description = "Adds and manages mail, contacts, calendar and notes accounts such as Google, Microsoft Exchange and Yahoo."
+phrases = ["add my gmail", "sync outlook calendar", "connect exchange mail", "add a work email login", "sign in to yahoo mail"]
 
 [settings."com.apple.Keyboard-Settings.extension"]
 description = "Key repeat, keyboard backlight, keyboard shortcuts, input sources, text replacements and dictation."
+phrases = ["make keys repeat faster", "add a text shortcut that expands", "change the input language", "turn on the key backlight", "set up dictation"]
 
 [settings."com.apple.Localization-Settings.extension"]
 description = "Preferred languages, region, number, date and temperature formats, and a language for each app."
+phrases = ["change temperature to celsius", "use the australian date format", "set the first day of the week", "show the mac in french", "change the number format"]
 
 [settings."com.apple.Lock-Screen-Settings.extension"]
 description = "When the screen saver starts and the display turns off, when a password is required and what the login window shows."
+phrases = ["require password after sleep", "turn the monitor off sooner", "start the idle animation after five minutes", "show a message on the login window", "how long before it asks for my password"]
 
 [settings."com.apple.LoginItems-Settings.extension"]
 description = "Apps that open at login, and the background items and extensions allowed to run."
+phrases = ["stop apps opening at startup", "what launches when I sign in", "allow background helpers", "remove an app from startup", "disable a background extension"]
 
 [settings."com.apple.ControlCenter-Settings.extension"]
 description = "Which controls appear in the menu bar and Control Centre, and when the menu bar hides."
+phrases = ["hide the wifi icon at the top", "show battery percentage at the top of the screen", "add the sound control to control centre", "auto-hide the top strip", "clock options at the top right"]
 
 [settings."com.apple.Mouse-Settings.extension"]
 description = "Tracking speed, scroll direction, secondary click and gestures for a mouse."
+phrases = ["reverse the scroll direction for my magic pointer", "change pointer speed", "set up right click", "natural scrolling off", "swipe between pages with one finger"]
 
 [settings."com.apple.Network-Settings.extension"]
 description = "Wi-Fi, Ethernet and firewall status, and each connection's IP address, DNS and proxy details."
+phrases = ["see my ip address", "change dns servers", "set up a proxy", "ethernet not connecting", "turn on the firewall"]
 
 [settings."com.apple.Notifications-Settings.extension"]
 description = "Which apps can show alerts, banners and badges, with notification previews and sounds."
+phrases = ["stop an app showing banners", "hide message previews", "turn off alert sounds for an app", "badges on app icons", "too many popups from apps"]
 
 [settings."com.apple.Print-Scan-Settings.extension"]
 description = "Adds and removes printers and scanners, and sets the default printer and paper size."
+phrases = ["add the office copier", "set the default paper size to a4", "remove an old inkjet", "the laserjet isn't showing up", "set up an all-in-one for documents"]
 
 [settings."com.apple.settings.PrivacySecurity.extension"]
 description = "Which apps can use location, camera, microphone, files and other data, plus FileVault, the firewall and which apps may open."
+phrases = ["which apps can use my camera", "allow an app from an unknown developer", "turn on filevault", "location access for apps", "give an app full disk access"]
 
 [settings."com.apple.Screen-Time-Settings.extension"]
 description = "App and website usage reports, downtime, app limits and content restrictions."
+phrases = ["see how long I spend on apps", "set downtime at night", "limit social media use", "block adult websites", "weekly usage report"]
 
 [settings."com.apple.Sharing-Settings.extension"]
 description = "File sharing, screen sharing, remote login, media and printer sharing, and the Mac's network name."
+phrases = ["turn on remote login for ssh", "change the computer's network name", "let others open my folders over wifi", "allow remote control from another mac", "serve my media library to other devices"]
 
 [settings."com.apple.Siri-Settings.extension"]
 description = "Siri's voice, language and listening settings, and Siri suggestions in apps."
+phrases = ["change the voice assistant's voice", "turn off hey listening", "voice assistant language", "stop the assistant from listening", "ask the assistant with a keyboard shortcut"]
 
 [settings."com.apple.Software-Update-Settings.extension"]
 description = "Checks for and installs macOS updates, with automatic update options."
+phrases = ["install the latest macos", "is there a new version of the os", "turn on automatic upgrades", "install security patches", "upgrade to the new macos"]
 
 [settings."com.apple.Sound-Settings.extension"]
 description = "Output and input devices, volume, alert sounds and the startup sound."
+phrases = ["change the alert beep", "pick which speakers to use", "microphone input level", "turn off the startup chime", "my output volume is too quiet"]
 
 [settings."com.apple.Spotlight-Settings.extension"]
 description = "Which categories Spotlight searches and which folders it leaves out."
+phrases = ["stop searching my email in system search", "exclude a folder from search", "hide web suggestions in search", "what categories show in command space", "keep a drive out of search results"]
 
 [settings."com.apple.Startup-Disk-Settings.extension"]
 description = "Chooses the disk or volume the Mac starts up from."
+phrases = ["boot from an external drive", "choose which volume the mac boots", "restart into another os", "pick the boot volume", "boot from a usb installer"]
 
 [settings."com.apple.settings.Storage"]
 description = "Shows what is using disk space, with recommendations to free it up."
+phrases = ["free up space", "what is taking up my drive", "my drive is full", "empty the trash automatically", "find large files to delete"]
 
 [settings."com.apple.Time-Machine-Settings.extension"]
 description = "Backs up the Mac to an external disk or a network volume, and chooses what to leave out."
+phrases = ["back up to an external drive", "restore files from a backup", "exclude a folder from backups", "how often do backups run", "back up to my nas"]
 
 [settings."com.apple.Touch-ID-Settings.extension"]
 description = "Adds fingerprints, chooses what Touch ID unlocks, and changes the login password."
+phrases = ["add another fingerprint", "use my finger to unlock", "change how I sign in to the mac", "fingerprint for apple pay", "remove a saved fingerprint"]
 
 [settings."com.apple.Trackpad-Settings.extension"]
 description = "Tracking speed, tap to click, scroll direction and multi-finger gestures."
+phrases = ["turn on tap to click", "change three finger swipe", "reverse scrolling on the laptop pad", "force click settings", "make the cursor move faster on the touch surface"]
 
 [settings."com.apple.Transfer-Reset-Settings.extension"]
 description = "Moves data from another Mac with Migration Assistant, or erases this Mac."
+phrases = ["erase this mac before selling it", "move my data from my old mac", "factory wipe", "migration assistant", "start fresh with a clean mac"]
 
 [settings."com.apple.Users-Groups-Settings.extension"]
 description = "Adds, removes and edits user accounts, the guest user and automatic login."
+phrases = ["add another login for my partner", "turn on the guest login", "make someone an admin", "log in automatically without a password", "delete an old person's login"]
 
 [settings."com.apple.NetworkExtensionSettingsUI.NESettingsUIExtension"]
 description = "Adds and connects VPN configurations."
+phrases = ["connect to the work tunnel", "add a private network config", "connect to my office remotely", "wireguard profile", "turn on the encrypted tunnel"]
 
 [settings."com.apple.WalletSettingsExtension"]
 description = "Cards for Apple Pay, their billing and shipping details, and Apple Pay in Safari."
+phrases = ["default card for online checkout", "change my billing address for checkout", "add a credit card to the mac", "contactless purchases with my fingerprint", "shipping details for quick checkout"]
 
 [settings."com.apple.Wallpaper-Settings.extension"]
 description = "Chooses the desktop picture, a solid colour, or a dynamic or aerial wallpaper."
+phrases = ["change the background picture", "use a photo as my desktop picture", "set a solid colour background", "rotate pictures behind my windows", "aerial video background"]
 
 [settings."com.apple.wifi-settings-extension"]
 description = "Turns Wi-Fi on or off, joins networks, and manages known networks and personal hotspots."
+phrases = ["join a wireless network", "forget a saved hotspot", "connect to my phone's hotspot", "show known networks", "turn off wireless internet"]
 
 # Tinycast commands, keyed by command ID: `command.<slug>` for Tinycast's own,
 # `extension.<extension>.<command>` for an installed extension's. Tinycast's own
@@ -685,132 +737,177 @@ description = "Turns Wi-Fi on or off, joins networks, and manages known networks
 [commands."command.about"]
 name = "About Tinycast"
 description = "Shows Tinycast's version and credits."
+phrases = ["which version of the launcher do I have", "launcher credits", "launcher version number", "who made this launcher", "what build is installed"]
 
 [commands."command.ai-chat-window"]
 name = "AI Chat"
 description = "Chat with Apple Intelligence, Codex, Claude or another connected model in its own window."
+phrases = ["talk to claude in a window", "ask codex a longer question", "conversation with a model", "open the assistant window", "keep a running conversation with a language model"]
 
 [commands."command.calculator-history"]
 name = "Calculator History"
 description = "Earlier calculations and unit, currency and time zone conversions answered in the launcher."
+phrases = ["my earlier sums", "previous conversions I worked out", "find a currency conversion from before", "past maths answers", "what did I work out earlier"]
 
 [commands."command.check-for-updates"]
 name = "Check for Updates"
 description = "Checks whether a newer version of Tinycast is out."
+phrases = ["is there a newer launcher version", "upgrade the launcher", "get the latest release of the launcher", "new version available", "install the newest build"]
 
 [commands."command.clipboard-history"]
 name = "Clipboard History"
 description = "Search the text, images, files and colours you copied, and paste them back where you were."
+phrases = ["paste something I copied earlier", "find text I copied yesterday", "recent copies", "get back an image I copied", "previously copied links"]
 
 [commands."command.create-custom-command"]
 name = "Create Custom Command"
 description = "Gives a shell command a name so it runs from the launcher or a global shortcut."
+phrases = ["save a shell script as a launcher action", "run a terminal one-liner from the launcher", "make my own action", "add a script with a hotkey", "turn a cli call into a shortcut"]
 
 [commands."command.create-event"]
 name = "Create Event"
 description = "Adds a new event to your calendar."
+phrases = ["add a meeting to my calendar", "schedule an appointment", "put lunch on the calendar", "book something in for tomorrow", "new calendar entry"]
 
 [commands."command.create-note"]
 name = "Create Note"
 description = "Starts a new plain Markdown note in Tinycast's floating editor."
+phrases = ["jot something down", "start a new markdown file", "quick scratchpad", "write down an idea", "new text memo"]
 
 [commands."command.create-quicklink"]
 name = "Create Quicklink"
 description = "Turns a URL, web search, file or deeplink into a command, with values you fill in when you open it."
+phrases = ["save a url as a launcher shortcut", "make a search template for a website", "bookmark a site in the launcher", "open a folder with one keyword", "link with a placeholder for search terms"]
 
 [commands."command.create-room"]
 name = "Create Room"
 description = "Groups a project's windows so you can switch to them together."
+phrases = ["group a project's windows", "set up a workspace for a project", "save a set of windows together", "new project workspace", "bundle apps for one task"]
 
 [commands."command.create-snippet"]
 name = "Create Snippet"
 description = "Saves reusable Markdown text with placeholders and a keyword that expands it."
+phrases = ["save a text template", "add a text expansion keyword", "reusable email reply", "type a keyword to insert text", "store boilerplate text"]
 
 [commands."command.create-window-layout"]
 name = "Create Window Layout"
 description = "Saves an arrangement of apps across your displays to restore with one shortcut."
+phrases = ["save where my apps sit on each monitor", "remember my app arrangement", "store a monitor arrangement", "save positions of open apps", "save my workspace arrangement for two screens"]
 
 [commands."command.define"]
 name = "Define Word"
 description = "Looks up a word in the Mac's dictionaries and copies its definition."
+phrases = ["look up a meaning in the dictionary", "what does this term mean", "dictionary lookup", "meaning of a term", "check what a term means"]
 
 [commands."command.export-settings"]
 name = "Export Backup"
 description = "Saves Tinycast's whole setup to one file."
+phrases = ["save my launcher setup to a file", "move my launcher config to a new mac", "archive all my launcher settings", "keep a copy of my setup", "save everything before reinstalling"]
 
 [commands."command.export-quicklinks"]
 name = "Export Quicklinks"
 description = "Saves your quicklinks to a file."
+phrases = ["save my saved links to a file", "share my url shortcuts", "dump my links to json", "move my links to another mac", "copy all my saved websites out"]
 
 [commands."command.import-settings"]
 name = "Import Backup"
 description = "Restores Tinycast's setup from a backup file, choosing what to bring in."
+phrases = ["restore my launcher setup from a file", "load my settings on a new mac", "bring back my old config", "recover my setup after reinstalling", "load a saved settings file"]
 
 [commands."command.import-from-raycast"]
 name = "Import from Raycast"
 description = "Brings your setup over from a Raycast export."
+phrases = ["move from my old launcher", "bring my settings over from another launcher", "switch launchers and keep my snippets", "migrate from the old spotlight replacement", "load an export from another launcher"]
 
 [commands."command.import-quicklinks"]
 name = "Import Quicklinks"
 description = "Adds quicklinks from a file."
+phrases = ["load saved links from a file", "add links from json", "bring in my url shortcuts", "restore my links", "add a list of web shortcuts"]
 
 [commands."command.my-schedule"]
 name = "My Schedule"
 description = "Lists today's calendar events and meetings."
+phrases = ["what meetings do I have today", "today's calendar", "what's on today", "my agenda", "when is my next appointment"]
 
 [commands."command.ai-chat"]
 name = "Quick AI"
 description = "Asks an AI model a question in the palette and shows the answer there."
+phrases = ["ask a model a fast question", "get an answer from claude in the launcher", "one-off question to an llm", "ask gpt something", "ask the assistant without opening a window"]
 
 [commands."command.search-custom-commands"]
 name = "Search Custom Commands"
 description = "Browses and runs the shell commands you have saved."
+phrases = ["find a shell script I saved", "list my own launcher actions", "run one of my saved scripts", "browse my terminal one-liners", "find my saved cli actions"]
 
 [commands."command.search-emoji"]
 name = "Search Emoji & Symbols"
 description = "A searchable grid of every emoji and symbol, with skin tones and your most-used characters first."
+phrases = ["insert a smiley", "type a thumbs up", "find a special character", "arrow or tick character", "copy a heart face"]
 
 [commands."command.search-files"]
 name = "Search Files"
 description = "Finds files and folders as you type, from a private index on this Mac."
+phrases = ["find a document by name", "where did I save that pdf", "locate a folder", "find a download", "look for a spreadsheet on my drive"]
 
 [commands."command.search-menu-items"]
 name = "Search Menu Bar Items"
 description = "Searches the front app's menus and clicks the item you pick."
+phrases = ["click an app option by typing its name", "find a buried app action", "run an app's action without the pointer", "trigger an app action from the keyboard", "find where an option lives in the front app"]
 
 [commands."command.search-notes"]
 name = "Search Notes"
 description = "Finds one of your Tinycast notes by its name or text."
+phrases = ["find my scratchpad text", "look through my markdown jottings", "find something I jotted down", "find a memo by its text", "open an old jotting"]
 
 [commands."command.search-quicklinks"]
 name = "Search Quicklinks"
 description = "Browses and opens your saved quicklinks."
+phrases = ["open a saved url shortcut", "browse my web shortcuts", "find a bookmark in the launcher", "list my saved links", "open one of my keyword links"]
 
 [commands."command.search-snippets"]
 name = "Search Snippets"
 description = "Finds a saved text template and pastes it."
+phrases = ["paste a saved template", "find my canned reply", "insert boilerplate text", "use a saved text expansion", "find my email signature text"]
 
 [commands."command.show-notes"]
 name = "Show Notes"
 description = "Opens Tinycast's floating editor for your plain Markdown notes."
+phrases = ["open my scratchpad", "open the floating markdown editor", "bring up my jottings", "open the notepad", "see my memos"]
 
 [commands."command.support"]
 name = "Support Tinycast"
 description = "Ways to support Tinycast's development."
+phrases = ["donate to the launcher developer", "sponsor the launcher", "help fund the app", "tip the developer", "pay for the launcher"]
 unsure = true
 
 [commands."command.switch-room"]
 name = "Switch Room"
 description = "Brings a project's group of windows forward while everything else moves aside."
+phrases = ["go to my project workspace", "change to another project's apps", "jump between project setups", "bring up a project's apps", "move to the apps for another task"]
 
 [commands."command.switch-windows"]
 name = "Switch Windows"
 description = "Switches to any open window from a searchable list."
+phrases = ["jump to an open app", "go to another open document", "alt tab between apps", "list every open app to jump to", "bring an open app to the front"]
 
 [commands."command.switch-windows-backwards"]
 name = "Switch Windows Backwards"
 description = "The window switcher, stepping through open windows in reverse order."
+phrases = ["alt tab in reverse", "go back to the previous open app", "cycle open apps the other way", "reverse app cycling", "step back through open apps"]
 
 [commands."command.settings"]
 name = "Tinycast Settings"
 description = "Opens Tinycast's settings window."
+phrases = ["open the launcher preferences", "change the launcher hotkey", "launcher options", "configure the launcher", "launcher preferences window"]
+
+[commands."extension.brave-fuzzy.brave-search"]
+phrases = ["find an open browser tab", "search my browsing history", "jump to a tab I have open", "look up a page I visited", "web search from the launcher"]
+
+[commands."extension.pick-your-wallpaper.choose-wallpaper"]
+phrases = ["pick a background from a folder", "browse pictures for my desktop background", "change my background from my photos folder", "set a new desktop picture from a folder", "preview backgrounds before using one"]
+
+[commands."extension.pick-your-wallpaper.set-as-wallpaper"]
+phrases = ["make the selected picture my background", "use this image as my desktop", "apply the highlighted photo as background", "turn this photo into my desktop picture", "background from the file selected in finder"]
+
+[commands."extension.ratapw.passwords"]
+phrases = ["copy my login for a website", "get the one-time code for a site", "copy my github login", "look up the username for a site", "two-factor code for a website"]
