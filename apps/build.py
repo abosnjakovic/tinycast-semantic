@@ -34,6 +34,7 @@ SETTINGS_OUT = "~/.local/share/tinycast-semantic/settings"
 SETTINGS_DIR = Path("/System/Library/ExtensionKit/Extensions")
 SETTINGS_POINT = "com.apple.Settings.extension.ui"
 COMMANDS_OUT = "~/.local/share/tinycast-semantic/commands"
+TINYCAST_APP = Path("/Applications/Tinycast.app")
 TINYCAST_EXTENSIONS = "~/Library/Application Support/com.abueammar.tinycast/extensions"
 OWN_EXTENSION = "tinycast-semantic"
 SWITCHBLADE_OUT = "~/.local/share/tinycast-semantic/switchblade"
@@ -564,6 +565,19 @@ def build_items(items, curated, out_dir: Path, *, phrases: bool = True) -> dict 
     }
 
 
+def build_commands(app: Path, extensions_dir: Path, curated, out_dir: Path, *, phrases: bool = True) -> dict | None:
+    """Notes for Tinycast's commands. Without Tinycast they all go: nothing else can run them.
+
+    Uninstalling the app leaves its extensions folder behind, so the folder cannot answer this.
+    """
+    if not app.exists():
+        return {"missing": [], "no_phrases": [], "written": 0, "removed": remove_stale(out_dir, set()), "notes": 0}
+    extensions = extension_commands(extensions_dir)
+    if extensions is None:
+        return None
+    return build_items(extensions + tinycast_commands(curated), curated, out_dir, phrases=phrases)
+
+
 def build_shortcuts(shortcuts, curated, out_dir: Path, *, phrases: bool = True) -> dict | None:
     """Shortcut notes are named by ID and curated by name. Curated text is the only description."""
     items = [{"id": s["id"], "key": s["name"], "name": s["name"]} for s in shortcuts or []]
@@ -641,12 +655,8 @@ def main(argv=None) -> int:
             build_shortcuts(list_shortcuts(), curated_shortcuts, Path(SHORTCUTS_OUT).expanduser(), phrases=phrases),
         )
         report("settings", build_items(discover_panes(), curated_settings, Path(SETTINGS_OUT).expanduser(), phrases=phrases))
-        extensions = extension_commands(Path(TINYCAST_EXTENSIONS).expanduser())
-        if extensions is None:
-            warn("commands: no Tinycast extensions folder; kept the existing commands notes")
-        else:
-            commands = extensions + tinycast_commands(curated_commands)
-            report("commands", build_items(commands, curated_commands, Path(COMMANDS_OUT).expanduser(), phrases=phrases))
+        extensions_dir, commands_out = Path(TINYCAST_EXTENSIONS).expanduser(), Path(COMMANDS_OUT).expanduser()
+        report("commands", build_commands(TINYCAST_APP, extensions_dir, curated_commands, commands_out, phrases=phrases))
         report(
             "switchblade",
             build_items(list_switchblade(), curated_switchblade, Path(SWITCHBLADE_OUT).expanduser(), phrases=phrases),

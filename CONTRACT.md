@@ -7,7 +7,7 @@ Shared decisions for the note builder (`apps/`), the curated app and shortcut te
 - App notes: `~/.local/share/tinycast-semantic/apps/<bundle id>.md`. The file name is the bundle ID exactly, case kept.
 - Shortcut notes: `~/.local/share/tinycast-semantic/shortcuts/<id>.md`. The ID is the UUID that `shortcuts list --show-identifiers` prints.
 - Settings pane notes: `~/.local/share/tinycast-semantic/settings/<bundle id>.md`, one per `.appex` in `/System/Library/ExtensionKit/Extensions` whose extension point is `com.apple.Settings.extension.ui`.
-- Command notes: `~/.local/share/tinycast-semantic/commands/<id>.md`. An extension command's ID is `extension.<extension name>.<command name>`, from the `package.json` files under `~/Library/Application Support/com.abueammar.tinycast/extensions/`. A Tinycast command's ID is `command.<slug>`, its `tinycast://command/<slug>` link.
+- Command notes: `~/.local/share/tinycast-semantic/commands/<id>.md`. An extension command's ID is `extension.<extension name>.<command name>`, from the `package.json` files under `~/Library/Application Support/com.abueammar.tinycast/extensions/`. A Tinycast command's ID is `command.<slug>`, its `tinycast://command/<slug>` link. Without `/Applications/Tinycast.app`, `build.py` deletes these notes.
 - Switchblade command notes: `~/.local/share/tinycast-semantic/switchblade/<id>.md`. The ID is the one `switchblade commands` prints; commands with the `deny` policy are left out.
 - Vault root: `/Users/adam/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian`.
 - qmd index `tinycast` (every qmd command passes `--index tinycast`), collections `vault`, `apps`, `shortcuts`, `settings`, `commands` and `switchblade`, HTTP on `127.0.0.1:8182`.

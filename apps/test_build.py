@@ -336,6 +336,20 @@ class CommandTest(unittest.TestCase):
     def test_missing_extensions_folder_is_none(self):
         self.assertIsNone(build.extension_commands(self.root / "missing"))
 
+    def test_command_notes_go_when_tinycast_is_uninstalled_but_its_folder_stays(self):
+        app, out = self.root / "Tinycast.app", self.root / "commands"
+        self.manifest("plain", {"name": "plain", "commands": [{"name": "go"}]})
+        curated = {"command.about": {"name": "About"}}
+        app.mkdir()
+        build.build_commands(app, self.root, curated, out)
+        self.assertEqual({p.name for p in out.iterdir()}, {"extension.plain.go.md", "command.about.md"})
+        # An unreadable extensions folder keeps the notes; only a missing app removes them.
+        self.assertIsNone(build.build_commands(app, self.root / "missing", curated, out))
+        self.assertEqual(len(list(out.iterdir())), 2)
+        app.rmdir()
+        self.assertEqual(build.build_commands(app, self.root, curated, out)["removed"], 2)
+        self.assertEqual(list(out.iterdir()), [])
+
     def test_tinycast_commands_come_from_curated_command_entries_only(self):
         curated = {
             "command.clipboard-history": {"name": "Clipboard History", "description": "Copied items."},
