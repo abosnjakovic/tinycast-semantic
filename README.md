@@ -75,12 +75,12 @@ Load the `io.adimension.switchblade-semantic` agent, or run `node switchblade/se
 
 ```sh
 git clone https://github.com/anomalyco/switchblade.git && cd switchblade
-./scripts/bootstrap.sh
+SWITCHBLADE_CODESIGN_ID=none ./scripts/bootstrap.sh
 BLOOD_WASM_LD=/path/to/wasm-ld sh scripts/build-plugin.sh ~/Repositories/tinycast-semantic/switchblade/plugin
 switchblade ext install ~/Repositories/tinycast-semantic/switchblade/plugin
 ```
 
-The linker has to come from LLVM 23. `brew install lld` has one, and so does a recent Rust toolchain, at `lib/rustlib/aarch64-apple-darwin/bin/gcc-ld/wasm-ld`. Switchblade picks up a new build the next time its panel opens.
+Setting `SWITCHBLADE_CODESIGN_ID` stops the bootstrap script from adding a signing certificate to your login keychain, which plugins don't need. The linker has to come from LLVM 23. `brew install lld` has one, and so does a recent Rust toolchain, at `lib/rustlib/aarch64-apple-darwin/bin/gcc-ld/wasm-ld`. Switchblade picks up a new build the next time its panel opens.
 
 ## Releases
 
