@@ -92,6 +92,9 @@ type Run = (file: string, args: string[], done: (error: Error | null, stdout: st
 export function helper({ run = execFile as Run, qmdUrl = QMD_URL, notes = NOTES, log = LOG } = {}) {
   const server = createServer(async (req, res) => {
     const send = (code: number, body: object = {}) => {
+      // Refusals are logged too. The query text is left out: launchd keeps this log in /tmp.
+      const [path, query] = req.url!.split("?");
+      console.log(new Date().toISOString(), req.method, path, JSON.stringify(new URLSearchParams(query).get("in") ?? ""), code);
       res.writeHead(code, { "Content-Type": "application/json" });
       res.end(JSON.stringify(body));
     };
