@@ -347,6 +347,23 @@ class CommandTest(unittest.TestCase):
         self.assertEqual((self.root / "commands" / "command.clipboard-history.md").read_text(), "# Clipboard History\nCopied items.\n")
 
 
+class SwitchbladeTest(unittest.TestCase):
+    def test_commands_its_links_refuse_are_left_out(self):
+        text = json.dumps(
+            {
+                "ok": True,
+                "data": {
+                    "views": [{"id": "emoji"}],
+                    "commands": [
+                        {"id": "lock_screen", "slug": "cmd:lock_screen", "title": "Lock Screen", "policy": "stage"},
+                        {"id": "quit-all-apps", "slug": "cmd:quit-all-apps", "title": "Quit All Apps", "policy": "deny"},
+                    ],
+                },
+            }
+        )
+        self.assertEqual(build.parse_switchblade(text), [{"id": "lock_screen", "key": "lock_screen", "name": "Lock Screen"}])
+
+
 class CaskTest(unittest.TestCase):
     def test_index_casks_maps_app_names_and_tokens(self):
         casks = [

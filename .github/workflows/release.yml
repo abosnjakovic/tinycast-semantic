@@ -41,6 +41,7 @@ jobs:
       - name: Test
         run: |
           python3 -m unittest apps/test_build.py bin/test_next_version.py
+          node --test switchblade/serve.test.ts
           cd extension
           bun install --frozen-lockfile
           bun run test
