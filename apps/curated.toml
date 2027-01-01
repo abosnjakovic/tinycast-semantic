@@ -911,3 +911,500 @@ phrases = ["make the selected picture my background", "use this image as my desk
 
 [commands."extension.ratapw.passwords"]
 phrases = ["copy my login for a website", "get the one-time code for a site", "copy my github login", "look up the username for a site", "two-factor code for a website"]
+
+# Switchblade's own commands, keyed by the ID in `switchblade commands`.
+[switchblade."clipboard"]
+description = "Searches the text and images you copied earlier."
+phrases = ["get back something I copied before", "list of things I copied", "find an image I copied", "paste an older copy", "what did I copy this morning"]
+
+[switchblade."emoji"]
+description = "Searches emoji and copies the one you pick."
+phrases = ["find a smiley face", "copy a heart symbol", "insert a thumbs up", "little picture for a message", "look up the crying laughing face"]
+
+[switchblade."camera"]
+description = "Shows a live preview from your webcam and takes a photo."
+phrases = ["take a selfie", "check how I look before a call", "use my mac as a mirror", "snap a picture of myself", "test my webcam"]
+
+[switchblade."processes"]
+description = "Lists what is running on your Mac and which programs are listening on network ports."
+phrases = ["what is using port 3000", "kill a frozen program", "force something to stop running", "which program is hogging the cpu", "find what is running in the background"]
+
+[switchblade."weather"]
+description = "Shows current conditions and a seven-day forecast."
+phrases = ["will it rain today", "how hot is it outside", "do I need an umbrella", "forecast for the week", "temperature tomorrow"]
+
+[switchblade."schedule"]
+description = "Lists your upcoming calendar events and meetings."
+phrases = ["what meetings do I have today", "what is on my calendar", "when is my next appointment", "what am I doing tomorrow", "show my agenda"]
+
+[switchblade."search_files"]
+description = "Browses and searches the files and folders on your Mac by name."
+phrases = ["find a document by name", "where did I save that pdf", "locate a folder", "look for a spreadsheet on my mac", "open a file when I only remember part of its name"]
+
+[switchblade."chat"]
+description = "Asks an AI assistant a question and shows a quick answer, without changing anything on your Mac."
+phrases = ["ask a chatbot a question", "get a quick answer from an assistant", "question for a language model", "talk to an llm", "have a bot explain something"]
+
+[switchblade."dictionary"]
+description = "Looks up a word's definition, synonyms and origin."
+phrases = ["what does this word mean", "find another word for happy", "look up a definition", "where does this word come from", "synonyms for a word"]
+
+[switchblade."timers"]
+description = "Sets countdowns, alarms and reminders, and runs a stopwatch."
+phrases = ["remind me in ten minutes", "count down 25 minutes for a pomodoro", "set an alarm", "time how long something takes", "stopwatch for my workout"]
+
+[switchblade."tabs"]
+description = "Searches the tabs open in your browser and switches to one."
+phrases = ["find a web page I already have open", "jump to an open website", "too many pages open in chrome", "switch to the youtube page in safari", "which sites do I have open"]
+
+[switchblade."windows"]
+description = "Searches the open windows of every app and switches to one."
+phrases = ["jump to another open app", "find a window I lost", "go to a different window", "list everything I have open", "bring a buried window to the front"]
+
+[switchblade."storage"]
+description = "Shows which folders and files take up space on your disk."
+phrases = ["what is taking up space on my mac", "my disk is full", "find the biggest files", "how much free space is left", "see which folders are huge"]
+
+[switchblade."media_play_pause"]
+description = "Plays or pauses whatever is on in Music, Spotify or the browser."
+phrases = ["stop the music for a moment", "resume the song", "pause spotify", "start the music again", "pause the video in my browser"]
+
+[switchblade."media_next"]
+description = "Skips to the next song."
+phrases = ["skip this song", "go forward a song", "I don't like this song", "play the one after this", "jump ahead in the playlist"]
+
+[switchblade."media_prev"]
+description = "Goes back to the previous song."
+phrases = ["go back a song", "play the last song again", "return to the song before this", "hear the earlier song", "step back in the playlist"]
+
+[switchblade."media_copy"]
+description = "Copies the title and artist of the song that is playing."
+phrases = ["what song is this", "copy the name of this song", "share the song I am listening to", "get the artist and title as text", "paste the current song to a friend"]
+
+[switchblade."pick_color"]
+description = "Samples the colour of any point on the screen."
+phrases = ["get the hex code of something on screen", "eyedropper", "what shade is this pixel", "grab a colour from a website", "find the rgb value of a colour"]
+
+[switchblade."glass_settings"]
+description = "Adjusts the opacity, backdrop, rim and frost of Switchblade's glass look."
+phrases = ["make the launcher more see-through", "change how blurry the launcher background is", "launcher is too transparent", "adjust the frosted look", "tweak the launcher's opacity"]
+
+[switchblade."widgets"]
+description = "Chooses the small info panels on Switchblade's first screen, including a stock or crypto price."
+phrases = ["show a stock price in the launcher", "follow the bitcoin price", "change what shows on the launcher's first screen", "add a live info strip", "remove panels from the launcher home"]
+
+[switchblade."sleep_displays"]
+description = "Turns off your monitors while the Mac stays on."
+phrases = ["turn off my monitors", "make the screen go black", "switch the screen off but leave the mac running", "power down the monitor", "blank the screen"]
+
+[switchblade."lock_screen"]
+description = "Locks your Mac so it needs your password to get back in."
+phrases = ["secure my mac while I step away", "require a password to get back in", "stop people using my computer", "leaving my desk for a minute", "lock the computer"]
+
+[switchblade."screen_saver"]
+description = "Starts the macOS screen saver now."
+phrases = ["show the moving wallpaper animation", "play the idle animation", "start the screensaver now", "show the aerial videos on my screen", "display something pretty while I am away"]
+
+[switchblade."dark_mode"]
+description = "Switches macOS between its light and dark appearance."
+phrases = ["make everything black instead of white", "screen is too bright at night", "switch to the light theme", "change the system appearance", "turn on the night theme"]
+
+[switchblade."empty_trash"]
+description = "Permanently deletes everything in the Trash; it cannot be undone."
+phrases = ["permanently delete files I threw away", "clear out the bin", "get rid of deleted files for good", "free up space from deleted files", "erase everything in the rubbish"]
+
+[switchblade."reindex_files"]
+description = "Rescans your apps and rebuilds the file search index."
+phrases = ["file search is missing a file", "new files do not show up in search", "rebuild the search index", "search results are out of date", "rescan my disk for the launcher"]
+
+[switchblade."reload_apps"]
+description = "Rescans the applications installed on your Mac."
+phrases = ["an app I just installed is not showing up", "refresh the list of apps", "launcher cannot find my new app", "look for newly installed programs", "removed app still appears in the launcher"]
+
+[switchblade."reset_all_ranking"]
+description = "Permanently clears the usage and search history Switchblade uses to order its results."
+phrases = ["forget what I usually open", "clear the launcher's search history", "results are in the wrong order", "start fresh with launcher suggestions", "wipe what the launcher has learned about me"]
+
+[switchblade."unhide_items"]
+description = "Brings back every app, command, setting and file you hid from Switchblade."
+phrases = ["bring back things I hid from the launcher", "I hid a command by mistake", "show results I removed from search", "undo hiding an app in the launcher", "make everything searchable again"]
+
+[switchblade."audio"]
+description = "Chooses your speakers and microphone, and sets how loud they are."
+phrases = ["send sound to my headphones", "choose which speakers to use", "change which microphone is used", "sound is coming out of the wrong device", "sound controls"]
+
+[switchblade."bluetooth"]
+description = "Connects and disconnects paired wireless devices."
+phrases = ["connect my airpods", "pair up with my wireless headphones", "disconnect my wireless mouse", "hook up my earbuds", "wireless keyboard is not connected"]
+
+[switchblade."audio_mute"]
+description = "Turns all of the Mac's sound off or back on."
+phrases = ["silence my mac", "turn the sound off", "make the computer quiet right now", "turn the sound back on", "stop all noise from the speakers"]
+
+[switchblade."audio_vol_up"]
+description = "Makes the Mac 10% louder."
+phrases = ["make it louder", "I can't hear this", "turn the sound up", "boost the speakers a bit", "raise the sound level"]
+
+[switchblade."audio_vol_down"]
+description = "Makes the Mac 10% quieter."
+phrases = ["make it quieter", "this is too loud", "turn the sound down", "soften the speakers a bit", "lower the sound level"]
+
+[switchblade."audio_next_output"]
+description = "Switches sound to the next speakers or headphones in the list."
+phrases = ["swap from speakers to headphones", "play sound somewhere else", "cycle through my speakers", "change where sound comes out", "flip to the other speakers"]
+
+[switchblade."audio_next_input"]
+description = "Switches to the next microphone in the list."
+phrases = ["swap to my other microphone", "cycle through my mics", "use a different mic", "change what is recording my voice", "flip from the built-in mic to the headset mic"]
+
+[switchblade."screen_ocr"]
+description = "Copies the text inside an area of the screen you select."
+phrases = ["copy text from a picture", "grab words from a video", "text I can't select on a page", "read the writing in an image", "turn part of my screen into text"]
+
+[switchblade."snippets"]
+description = "Searches your saved pieces of text and pastes one."
+phrases = ["paste a canned reply", "insert my saved address", "find a text template I saved", "reuse the same email wording", "browse my boilerplate text"]
+
+[switchblade."create_snippet"]
+description = "Saves a piece of text you can paste again or expand from a keyword."
+phrases = ["save text I type all the time", "add a canned reply", "make a new text shortcut", "store an email template", "expand an abbreviation into a sentence"]
+
+[switchblade."paste_deck"]
+description = "Queues several copied items and pastes them one at a time, in the order you copied them."
+phrases = ["copy several things then paste them in order", "paste multiple items one by one", "queue up copied text", "fill in a form from a lot of copies", "first copied first pasted"]
+
+[switchblade."import_launcher"]
+description = "Previews and brings in text snippets and quicklinks from Raycast or Alfred."
+phrases = ["move over from my old launcher", "bring my alfred snippets across", "switch from raycast and keep my links", "load an export from another launcher", "migrate my saved text to this launcher"]
+
+[switchblade."edit_quicklinks"]
+description = "Browses, adds and edits the web links saved in Switchblade."
+phrases = ["change a saved web link", "add a website shortcut", "list my saved urls", "manage my launcher bookmarks", "open a site with a keyword"]
+
+[switchblade."save_current_page"]
+description = "Saves the web page open in your browser as a link in Switchblade."
+phrases = ["bookmark this website in the launcher", "keep this page for later", "add the open tab to my saved links", "remember this url", "make a shortcut to the site I am on"]
+
+[switchblade."open_scripts"]
+description = "Opens the folder holding Switchblade's custom scripts in Finder."
+phrases = ["where do my custom commands live", "add my own script to the launcher", "find the launcher's automation files", "show my shell scripts in finder", "edit a custom launcher command"]
+
+[switchblade."reload_scripts"]
+description = "Rescans the folder of custom scripts so changes show up in Switchblade."
+phrases = ["my new script is not showing up", "refresh my custom commands", "pick up changes to my shell scripts", "launcher is running an old version of my script", "load the script I just added"]
+
+[switchblade."toggle_summon_hotkey"]
+description = "Switches the shortcut that opens Switchblade between ⌘Space and ⌥Space."
+phrases = ["change the key that opens the launcher", "open the launcher with option space", "use command space for the launcher", "different keyboard shortcut to bring up the launcher", "swap the launcher's shortcut key"]
+
+[switchblade."restore_spotlight_hotkey"]
+description = "Gives ⌘Space back to Apple's Spotlight and moves Switchblade to ⌥Space."
+phrases = ["get apple's search back on command space", "command space should open spotlight again", "undo taking over the spotlight shortcut", "turn the built-in mac search back on", "give spotlight its old keys back"]
+
+[switchblade."toggle_dock_icon"]
+description = "Shows or hides Switchblade in the Dock."
+phrases = ["remove the launcher from the dock", "see the launcher at the bottom of my screen", "hide the launcher from the app switcher", "keep the launcher out of the dock", "put the launcher in the dock"]
+
+[switchblade."toggle_menu_bar_icon"]
+description = "Shows or hides Switchblade's icon in the menu bar at the top of the screen."
+phrases = ["remove the launcher from the top of my screen", "hide the launcher's status icon", "too many icons beside the clock", "show the launcher next to the clock", "put the launcher in the menu bar"]
+
+[switchblade."reset_window_position"]
+description = "Moves Switchblade's own window back to its default place on screen."
+phrases = ["the launcher is in the wrong spot", "launcher opens off screen", "put the launcher back where it started", "I dragged the search box somewhere odd", "return the search bar to the middle"]
+
+[switchblade."app_icon"]
+description = "Chooses a different icon design for Switchblade."
+phrases = ["change how the launcher looks in the dock", "pick a different logo for the launcher", "use another picture for this app", "customise the launcher's badge", "try a new launcher logo"]
+
+[switchblade."copy_latest_download"]
+description = "Copies the newest file in your Downloads folder."
+phrases = ["grab the file I just downloaded", "attach what I just saved from the web", "put my newest download on the clipboard", "paste the last thing I downloaded", "get the most recent file from downloads"]
+
+[switchblade."settings"]
+description = "Opens Switchblade's preferences for colour, glass, privacy and permissions."
+phrases = ["launcher preferences", "change the launcher's accent colour", "configure the launcher", "check what permissions the launcher has", "launcher privacy options"]
+
+[switchblade."onboarding"]
+description = "Replays Switchblade's interactive introduction."
+phrases = ["show me how to use this launcher", "getting started guide", "replay the first-run introduction", "learn the basics of the launcher", "beginner walkthrough"]
+
+[switchblade."whats_new"]
+description = "Shows the release notes for recent Switchblade updates."
+phrases = ["what changed in the last update", "read the changelog", "release notes for the launcher", "latest features in the launcher", "recent launcher changes"]
+
+[switchblade."update_check"]
+description = "Checks whether a newer version of Switchblade is available."
+phrases = ["is there a newer version of the launcher", "upgrade the launcher", "get the latest launcher release", "is my launcher out of date", "install the newest launcher version"]
+
+[switchblade."confetti"]
+description = "Floods the screen with animated blood from the top, then drains it away."
+phrases = ["celebrate something", "fill my screen with blood", "fun party effect", "dripping red animation", "make it rain on the screen for a laugh"]
+
+[switchblade."send_feedback"]
+description = "Opens a GitHub issue form with your Switchblade version filled in."
+phrases = ["report a bug in the launcher", "suggest a feature for the launcher", "tell the developer something is broken", "get help with a launcher problem", "complain about the launcher"]
+
+[switchblade."quit"]
+description = "Closes Switchblade completely, so it stops running until you open it again."
+phrases = ["close the launcher completely", "stop the launcher running", "exit the launcher", "turn this launcher off", "kill the launcher"]
+
+[switchblade."restart"]
+description = "Restarts your Mac, closing every open app and ending your session."
+phrases = ["reboot my mac", "turn the computer off and on again", "reboot to finish an update", "power cycle the computer", "boot the machine again"]
+
+[switchblade."shut_down"]
+description = "Turns your Mac off, closing every open app and ending your session."
+phrases = ["turn off my mac", "power off the computer", "switch the computer off for the night", "turn the whole machine off", "finished with the computer for today"]
+
+[switchblade."log_out"]
+description = "Signs you out of your Mac account, closing every open app and ending your session."
+phrases = ["sign out of my mac", "switch to another user account", "end my session", "get back to the login window", "leave my user account"]
+
+[switchblade."sleep"]
+description = "Puts the whole Mac to sleep, leaving your apps open for when it wakes."
+phrases = ["suspend my mac", "put the computer on standby", "pause the computer and keep my apps open", "low power while I am at lunch", "make the laptop take a nap"]
+
+[switchblade."eject_disks"]
+description = "Safely disconnects every external drive and mounted disk image."
+phrases = ["safely remove my usb stick", "unplug my external drive", "unmount all drives", "disconnect the sd card", "get rid of mounted dmg files"]
+
+[switchblade."mic_mute"]
+description = "Turns your microphone off or back on."
+phrases = ["stop people hearing me on a call", "turn my mic off", "unmute myself", "silence my voice in a meeting", "let them hear me again"]
+
+[switchblade."keep_awake"]
+description = "Stops your Mac from going to sleep."
+phrases = ["stop my mac going to sleep", "don't let the screen turn off", "stay on during a long download", "caffeinate", "prevent the computer from dozing off"]
+
+[switchblade."hidden_files"]
+description = "Shows or hides the files Finder normally keeps out of sight."
+phrases = ["see dotfiles in finder", "show invisible files", "where is my .zshrc in finder", "hide files that start with a dot", "reveal the library folder"]
+
+[switchblade."show_desktop"]
+description = "Moves every window aside so you can see the desktop."
+phrases = ["get all windows out of the way", "see the files on my desktop", "clear everything off the screen for a second", "look at my wallpaper", "push all windows aside"]
+
+[switchblade."hide_other_apps"]
+description = "Hides every open app except the one you are using."
+phrases = ["only show the app I am using", "get rid of distractions", "clear away everything but this window", "focus on one app", "tuck the rest of my apps away"]
+
+[switchblade."unhide_apps"]
+description = "Shows the windows of every hidden app again."
+phrases = ["bring back my hidden windows", "where did all my apps go", "show everything I hid", "make hidden programs visible", "get my other apps back on screen"]
+
+[switchblade."quit_frontmost_app"]
+description = "Closes the app you are using completely, asking it to exit normally."
+phrases = ["close the program I am using", "exit this app", "shut this app completely", "end the current program", "I am finished with this app"]
+
+[switchblade."restart_frontmost_app"]
+description = "Closes the app you are using and opens it again."
+phrases = ["this app is acting up", "close and reopen this program", "relaunch the current app", "app is stuck so open it fresh", "reopen what I am using"]
+
+[switchblade."dismiss_notifications"]
+description = "Clears the notification banners on screen."
+phrases = ["get rid of the alerts in the corner", "clear all these pop-ups", "close the banners at the top right", "too many alerts on my screen", "swipe away messages from apps"]
+
+[switchblade."open_trash"]
+description = "Opens the Trash in Finder so you can see what is in it, without deleting anything."
+phrases = ["see what I deleted", "get back a file I threw away", "look in the bin", "recover something I deleted by mistake", "show my deleted files"]
+
+[switchblade."menu_items"]
+description = "Searches the menus of the app you are using and clicks the item you pick."
+phrases = ["find an option in this app's menus", "click a menu option with the keyboard", "where is that command in this app", "do something from the file menu without the mouse", "run an action in the current app"]
+
+[switchblade."join_next_meeting"]
+description = "Opens the video call for the next meeting on your calendar."
+phrases = ["get on my zoom call", "open the video link for my next call", "I am late for a call", "join the google meet", "hop into the teams call"]
+
+[switchblade."create_event"]
+description = "Adds an event to your calendar from a plain sentence."
+phrases = ["put lunch with sam on friday at noon", "add something to my calendar", "book an appointment", "set up a meeting for tomorrow", "new calendar entry"]
+
+[switchblade."calc_history"]
+description = "Lists your recent calculations and conversions to copy or paste."
+phrases = ["sums I did earlier", "what was that answer I worked out", "past currency conversions", "find an old maths result", "copy an earlier total"]
+
+[switchblade."window_left_half"]
+description = "Resizes the current window to fill the left 50% of the screen."
+phrases = ["put this window on the left side of the screen", "fill the left 50 percent", "split screen with this app on the left", "two apps side by side, this one left", "left side, half the width"]
+
+[switchblade."window_right_half"]
+description = "Resizes the current window to fill the right 50% of the screen."
+phrases = ["put this window on the right side of the screen", "fill the right 50 percent", "split screen with this app on the right", "two apps side by side, this one right", "right side, half the width"]
+
+[switchblade."window_top_half"]
+description = "Resizes the current window to fill the upper 50% of the screen."
+phrases = ["put this window across the top of the screen", "fill the upper 50 percent", "stack two apps with this one above", "upper half of the monitor", "full width but only half the height, at the top"]
+
+[switchblade."window_bottom_half"]
+description = "Resizes the current window to fill the lower 50% of the screen."
+phrases = ["put this window across the bottom of the screen", "fill the lower 50 percent", "stack two apps with this one underneath", "lower half of the monitor", "full width but only half the height, at the bottom"]
+
+[switchblade."window_center_half"]
+description = "Resizes the current window to half the screen's width and puts it in the middle."
+phrases = ["half width in the middle of the screen", "middle 50 percent", "equal gaps left and right with a half-wide window", "window in the middle, half as wide as the monitor", "middle column taking up half the screen"]
+
+[switchblade."window_first_third"]
+description = "Resizes the current window to a narrow column filling the left 33% of the screen."
+phrases = ["narrow column on the left", "left third of the screen", "split the screen in three with this on the left", "leftmost 33 percent", "leftmost of three columns"]
+
+[switchblade."window_center_third"]
+description = "Resizes the current window to a narrow column filling the middle 33% of the screen."
+phrases = ["narrow column in the middle", "middle third of the screen", "split the screen in three with this in between", "middle 33 percent", "second of three columns"]
+
+[switchblade."window_last_third"]
+description = "Resizes the current window to a narrow column filling the right 33% of the screen."
+phrases = ["narrow column on the right", "right third of the screen", "split the screen in three with this on the right", "rightmost 33 percent", "rightmost of three columns"]
+
+[switchblade."window_first_two_thirds"]
+description = "Resizes the current window to fill the left 66% of the screen."
+phrases = ["left two thirds of the screen", "fill the left 66 percent", "wide on the left with a third free on the right", "cover two of three columns from the left", "big window left, small one right"]
+
+[switchblade."window_last_two_thirds"]
+description = "Resizes the current window to fill the right 66% of the screen."
+phrases = ["right two thirds of the screen", "fill the right 66 percent", "wide on the right with a third free on the left", "cover two of three columns from the right", "big window right, small one left"]
+
+[switchblade."window_first_three_fourths"]
+description = "Resizes the current window to fill the left 75% of the screen."
+phrases = ["left three quarters of the screen", "fill the left 75 percent", "leave a quarter free on the right", "cover three of four columns from the left", "very wide window against the left side"]
+
+[switchblade."window_center_three_fourths"]
+description = "Resizes the current window to 75% of the screen's width and puts it in the middle."
+phrases = ["middle three quarters of the screen", "75 percent wide in the middle", "three quarter width with equal gaps each side", "wide window in the middle with thin gaps left and right", "leave an eighth free on both sides"]
+
+[switchblade."window_last_three_fourths"]
+description = "Resizes the current window to fill the right 75% of the screen."
+phrases = ["right three quarters of the screen", "fill the right 75 percent", "leave a quarter free on the left", "cover three of four columns from the right", "very wide window against the right side"]
+
+[switchblade."window_top_center_sixth"]
+description = "Resizes the current window to one sixth of the screen, in the middle of the top row."
+phrases = ["small window at the top in the middle", "one sixth of the screen, upper middle", "middle of the top row in a three by two grid", "a third wide and half as tall, at the top middle", "tiny tile up top between two others"]
+
+[switchblade."window_top_left_quarter"]
+description = "Resizes the current window to fill the upper left quarter of the screen."
+phrases = ["put this window in the upper left corner", "upper left 25 percent", "four windows in a grid, this one top left", "quarter of the screen, up and to the left", "small window in the top left"]
+
+[switchblade."window_top_right_quarter"]
+description = "Resizes the current window to fill the upper right quarter of the screen."
+phrases = ["put this window in the upper right corner", "upper right 25 percent", "four windows in a grid, this one top right", "quarter of the screen, up and to the right", "small window in the top right"]
+
+[switchblade."window_bottom_left_quarter"]
+description = "Resizes the current window to fill the lower left quarter of the screen."
+phrases = ["put this window in the lower left corner", "lower left 25 percent", "four windows in a grid, this one bottom left", "quarter of the screen, down and to the left", "small window in the bottom left"]
+
+[switchblade."window_bottom_right_quarter"]
+description = "Resizes the current window to fill the lower right quarter of the screen."
+phrases = ["put this window in the lower right corner", "lower right 25 percent", "four windows in a grid, this one bottom right", "quarter of the screen, down and to the right", "small window in the bottom right"]
+
+[switchblade."window_maximize"]
+description = "Makes the current window fill the screen, keeping the menu bar and Dock."
+phrases = ["make this window as big as possible", "fill the whole screen but keep the menu bar", "use all the space on my monitor", "make the window take up everything", "blow this window up to full size"]
+
+[switchblade."window_almost_maximize"]
+description = "Makes the current window nearly fill the screen, with a small gap all round."
+phrases = ["nearly full screen", "big window with a small gap around it", "fill most of the screen", "large but still see the desktop edges", "leave a margin around a big window"]
+
+[switchblade."window_maximize_width"]
+description = "Stretches the current window to the full width of the screen."
+phrases = ["stretch the window from side to side", "as wide as the screen", "make it full width", "widen the window all the way across", "fill the screen left to right"]
+
+[switchblade."window_maximize_height"]
+description = "Stretches the current window to the full height of the screen."
+phrases = ["stretch the window from top to bottom", "as tall as the screen", "make it full height", "extend the window all the way up and down", "make the window taller without widening it"]
+
+[switchblade."window_center"]
+description = "Moves the current window to the middle of the screen without changing its size."
+phrases = ["put the window in the middle", "move this to the middle but keep its size", "window is off to one side", "line the window up with the middle of the monitor", "same size, middle of the screen"]
+
+[switchblade."window_reasonable_size"]
+description = "Resizes the current window to a comfortable size and puts it in the middle of the screen."
+phrases = ["make the window a normal size", "window is far too big or too small", "comfortable size for reading", "give this window sensible dimensions", "medium window in the middle"]
+
+[switchblade."window_restore"]
+description = "Puts the current window back to the size and place it had before."
+phrases = ["undo the last window resize", "put the window back how it was", "go back to the old window size", "I didn't mean to move that window", "return the window to where it was before"]
+
+[switchblade."window_next_display"]
+description = "Moves the current window to the next monitor."
+phrases = ["send this window to my other monitor", "move this to the second screen", "throw the window onto the external monitor", "push this app to the following screen", "put this on the monitor after this one"]
+
+[switchblade."window_previous_display"]
+description = "Moves the current window to the previous monitor."
+phrases = ["send this window back to the monitor before", "move this back to the first screen", "return the window to the earlier monitor", "cycle the window backwards through my screens", "bring this app back from the other monitor"]
+
+[switchblade."window_display_below"]
+description = "Moves the current window to the monitor underneath this one."
+phrases = ["move this to the lower monitor", "send the window down to my laptop screen", "put this on the screen underneath", "monitors stacked, use the bottom one", "drop this app onto the monitor beneath"]
+
+[switchblade."window_make_larger"]
+description = "Makes the current window a little bigger on every side."
+phrases = ["make this window a bit bigger", "grow the window slightly", "give this window more room", "increase the window size a step", "expand the window on all sides"]
+
+[switchblade."window_make_smaller"]
+description = "Makes the current window a little smaller on every side."
+phrases = ["shrink this window a bit", "reduce the window slightly", "window takes up too much room", "decrease the window size a step", "pull the window in on all sides"]
+
+[switchblade."window_move_up"]
+description = "Shifts the current window up a little without resizing it."
+phrases = ["nudge the window up", "shift this window slightly higher", "window is a bit too low", "slide the window upwards a touch", "raise the window a little"]
+
+[switchblade."window_move_down"]
+description = "Shifts the current window down a little without resizing it."
+phrases = ["nudge the window down", "shift this window slightly lower", "window is a bit too high", "slide the window downwards a touch", "lower the window a little"]
+
+[switchblade."window_move_left"]
+description = "Shifts the current window left a little without resizing it."
+phrases = ["nudge the window left", "shift this window slightly to the left", "window is a bit too far right", "slide the window leftwards a touch", "budge the window a little to the left"]
+
+[switchblade."window_move_right"]
+description = "Shifts the current window right a little without resizing it."
+phrases = ["nudge the window right", "shift this window slightly to the right", "window is a bit too far left", "slide the window rightwards a touch", "budge the window a little to the right"]
+
+[switchblade."window_move_to_left_edge"]
+description = "Moves the current window all the way to the left side of the screen without resizing it."
+phrases = ["push the window against the left side", "all the way left but keep its size", "touch the left border of the screen", "line the window up with the left of the monitor", "no gap on the left, same size"]
+
+[switchblade."window_move_to_right_edge"]
+description = "Moves the current window all the way to the right side of the screen without resizing it."
+phrases = ["push the window against the right side", "all the way right but keep its size", "touch the right border of the screen", "line the window up with the right of the monitor", "no gap on the right, same size"]
+
+[switchblade."window_move_to_top_edge"]
+description = "Moves the current window all the way to the top of the screen without resizing it."
+phrases = ["push the window against the top", "all the way up but keep its size", "touch the top border of the screen", "line the window up with the top of the monitor", "no gap above the window, same size"]
+
+[switchblade."window_move_to_bottom_edge"]
+description = "Moves the current window all the way to the bottom of the screen without resizing it."
+phrases = ["push the window against the bottom", "all the way down but keep its size", "touch the bottom border of the screen", "line the window up with the bottom of the monitor", "no gap below the window, same size"]
+
+[switchblade."window_toggle_fullscreen"]
+description = "Puts the current window in or out of macOS full screen, in a space of its own."
+phrases = ["make this app full screen", "get out of full screen", "hide the menu bar and dock for this app", "give this app its own space", "green button on the window"]
+
+[switchblade."contacts"]
+description = "Searches people in your address book, with birthdays and ways to reach them."
+phrases = ["find someone's phone number", "look up a friend's email address", "when is mum's birthday", "call someone on facetime", "open my address book"]
+
+[switchblade."system_monitor"]
+description = "Shows how hard your Mac is working: CPU, memory, disk, battery and network."
+phrases = ["why is my mac slow", "how much memory is being used", "check battery level and health", "see cpu load", "how fast is my network going"]
+
+[switchblade."translate"]
+description = "Turns text from one language into another, shown side by side."
+phrases = ["how do you say hello in spanish", "turn this french text into english", "what does this german sentence mean", "convert text to another language", "say something in japanese"]
+
+[switchblade."scratchpad"]
+description = "Opens a quick note that keeps what you write."
+phrases = ["jot something down", "write a quick note", "somewhere to put a thought", "temporary place to paste text", "keep a memo handy"]
+
+[switchblade."default_ai_model"]
+description = "Changes or resets the model Switchblade's AI commands use, in the OpenCode settings."
+phrases = ["choose which llm answers my questions", "switch the assistant to claude", "use a different model in the launcher", "change the opencode model", "go back to the original assistant model"]
+
+[switchblade."gif"]
+description = "Searches for animated GIFs, or turns a video link into one."
+phrases = ["find a funny reaction", "send a meme", "animated picture for a chat", "turn a tweet video into a looping image", "convert a youtube clip to an animation"]
+
+[switchblade."search_screenshots"]
+description = "Finds screenshots on your Mac by file name or by the text in them."
+phrases = ["find a screen grab I took", "look for a screenshot by the words in it", "where did my screen captures go", "picture of my screen from last week", "find a capture of an error message"]

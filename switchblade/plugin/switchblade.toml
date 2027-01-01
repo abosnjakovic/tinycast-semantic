@@ -1,0 +1,20 @@
+schema = 2
+abi = 1
+slug = "semantic"
+title = "Semantic Search"
+version = "0.1.0"
+icon = "magnifyingglass"
+tint = "blue"
+wasm = "plugin.wasm"
+
+[capabilities]
+http = ["http://127.0.0.1:8183"]
+clipboard = "write"
+notify = true
+store = true
+
+[[commands]]
+name = "search"
+title = "Semantic Search"
+mode = "view"
+keywords = ["describe", "find", "meaning"]

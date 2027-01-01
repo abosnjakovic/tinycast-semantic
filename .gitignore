@@ -2,5 +2,6 @@ node_modules/
 extension/*.js
 extension/*.js.map
 extension/raycast-env.d.ts
+switchblade/plugin/plugin.wasm
 __pycache__/
 .DS_Store

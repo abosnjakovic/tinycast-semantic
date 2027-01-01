@@ -1,0 +1,6 @@
+/// Semantic plugin for Switchblade.
+Package {
+    name: "semantic"
+    caps: []
+    deps: [Dep { name: "plugin" }]
+}

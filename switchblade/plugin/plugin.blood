@@ -1,0 +1,239 @@
+/// Semantic Search: lists what the helper in `../serve.ts` finds, and asks it to open the pick.
+namespace semantic
+
+priv const BASE: str = "http://127.0.0.1:8183"
+priv const FILTER_KEY: str = "filter"
+/// Action IDs that pick a filter are this plus the collection; "" searches everything.
+priv const FILTER_PREFIX: str = "in:"
+
+/// Collection and menu title, in ⌘1 to ⌘6 order.
+priv fn filters() -> Vec<(str, str)> {
+    [
+        ("", "All"),
+        ("apps", "Apps"),
+        ("vault", "Notes"),
+        ("shortcuts", "Shortcuts"),
+        ("settings", "Settings"),
+        ("switchblade", "Commands"),
+    ]
+}
+
+pub struct Hit {
+    pub id: str
+    pub title: str
+    pub subtitle: str
+    pub preview: str
+    pub copy: str
+}
+
+pub struct State {
+    pub hits: Vec<Hit> = []
+    pub text: str = ""
+    pub filter: str = ""
+    /// The query and filter behind `hits`, for the query log.
+    pub shown_text: str = ""
+    pub shown_filter: str = ""
+    pub preview: bool = true
+    pub searching: Option<plugin.ReqId> = .None
+    pub opening: Option<plugin.ReqId> = .None
+    pub error: str = ""
+}
+
+priv fn jstr(v: std.json.Value, key: str) -> str {
+    match (try v.get(key)).ok() {
+        .Some(std.json.Value.Str { value: t }) => t.clone(),
+        _ => "",
+    }
+}
+
+priv fn parse_hits(body: [u8]) -> Vec<Hit> {
+    let out: Vec<Hit> = []
+    let root = match try std.json.decode_value_bytes(body, 16) { .Ok(v) => v, .Err(_) => return out }
+    match (try root.get("items")).ok() {
+        .Some(std.json.Value.List { items }) => {
+            for i in 0..items.len() {
+                let v = items[i]
+                out.push(Hit {
+                    id: jstr(v, "id"),
+                    title: jstr(v, "title"),
+                    subtitle: jstr(v, "subtitle"),
+                    preview: jstr(v, "preview"),
+                    copy: jstr(v, "copy"),
+                })
+            }
+        }
+        _ => (),
+    }
+    out
+}
+
+/// The helper's own reason for a failed request, or `fallback`.
+priv fn reason(body: [u8], fallback: str) -> str {
+    let text = match try std.json.decode_value_bytes(body, 16) { .Ok(v) => jstr(v, "error"), .Err(_) => "" }
+    if text.is_empty() { fallback.clone() } else { text }
+}
+
+priv fn post(path: str, params: Vec<(str, str)>) -> plugin.ReqId needs { plugin.Http } fails { plugin.Error } {
+    let query: Vec<plugin.QueryParam> = []
+    for p in params { query.push(plugin.QueryParam { name: p.0.clone(), value: p.1.clone() }) }
+    plugin.Http.send(plugin.HttpRequest {
+        method: "POST",
+        url: "$BASE$path",
+        query: move query,
+        headers: [plugin.Header { name: "X-Semantic", value: "1" }],
+    })?
+}
+
+priv fn search(mut s: State) needs { plugin.Http } {
+    if s.searching is .Some(old) {
+        plugin.Http.cancel(old)
+        s.searching = .None
+    }
+    s.error = ""
+    if std.text.trim(s.text).len() < 3 {
+        s.hits = []
+        return
+    }
+    match try post("/search", [("q", s.text.clone()), ("in", s.filter.clone())]) {
+        .Ok(id) => s.searching = .Some(id),
+        .Err(err) => s.error = err.message("Search failed"),
+    }
+}
+
+priv fn open(mut s: State, action: str, item_id: str) needs { plugin.Http } {
+    let rank: u64 = 0
+    for i in 0..s.hits.len() { if s.hits[i].id == item_id { rank = i + 1 } }
+    match try post("/open", [
+        ("id", item_id.clone()),
+        ("action", action.clone()),
+        ("q", s.shown_text.clone()),
+        ("in", s.shown_filter.clone()),
+        ("rank", "$rank"),
+    ]) {
+        .Ok(id) => s.opening = .Some(id),
+        .Err(err) => s.error = err.message("Could not open it"),
+    }
+}
+
+pub fn on(mut s: State, ev: plugin.Event) needs { plugin.Http, plugin.Shell, plugin.Store, plugin.Clipboard, plugin.Notify } {
+    match ev {
+        .Launch { .. } => {
+            s.filter = match try plugin.Store.get_text(FILTER_KEY) { .Ok(.Some(saved)) => saved.clone(), _ => "" }
+            // qmd unloads its model after 5 idle minutes: load it while the user types. The reply is ignored.
+            let _ = try post("/search", [("q", "warm up"), ("in", "apps")])
+        }
+        .Query { text, composing } => {
+            if composing { return }
+            s.text = text.clone()
+            search(mut s)
+        }
+        .Refresh { .. } => search(mut s),
+        .Action { id, item_id } => {
+            if id.starts_with(FILTER_PREFIX) {
+                s.filter = id[FILTER_PREFIX.len()..id.len()].clone()
+                let _ = try plugin.Store.set_text(FILTER_KEY, s.filter)
+                search(mut s)
+            } else if id == "preview" {
+                s.preview = !s.preview
+            } else if id == "copy" {
+                for hit in s.hits {
+                    if hit.id == item_id {
+                        match try plugin.Clipboard.copy(hit.copy) {
+                            .Ok(_) => plugin.Notify.toast("Copied ${hit.copy}"),
+                            .Err(err) => s.error = err.message("Could not copy"),
+                        }
+                    }
+                }
+            } else {
+                open(mut s, id, item_id)
+            }
+        }
+        .HttpDone { id, result } => {
+            let was_open = s.opening == .Some(id)
+            if !was_open && s.searching != .Some(id) { return }
+            if was_open { s.opening = .None } else { s.searching = .None }
+            match result {
+                .Ok(r) => {
+                    if was_open {
+                        // 202: a Switchblade view or confirmation took the panel over, so leave it up.
+                        if r.status == 200 { plugin.Shell.close() }
+                        else if r.status != 202 { s.error = reason(r.body, "Could not open it") }
+                    } else if r.status == 200 {
+                        s.hits = parse_hits(r.body)
+                        s.shown_text = s.text.clone()
+                        s.shown_filter = s.filter.clone()
+                    } else {
+                        s.hits = []
+                        s.error = reason(r.body, "Search failed")
+                    }
+                }
+                .Err(_) => {
+                    s.hits = []
+                    s.error = "The Semantic Search helper is not running"
+                }
+            }
+        }
+        _ => (),
+    }
+}
+
+priv fn to_item(h: Hit) -> plugin.ListItem {
+    let kind = "Note"
+    let icon = "doc.text"
+    let actions: Vec<plugin.Action> = []
+    if h.id.starts_with("apps/") {
+        kind = "App"
+        icon = "app.badge"
+        actions.push(plugin.action("open", "Open App", icon: "app.badge"))
+        actions.push(plugin.action("copy", "Copy Bundle ID", icon: "doc.on.doc", shortcut: "primary+c"))
+    } else if h.id.starts_with("shortcuts/") {
+        kind = "Shortcut"
+        icon = "bolt.fill"
+        actions.push(plugin.action("open", "Run Shortcut", icon: "play.fill"))
+        actions.push(plugin.action("view", "Open in Shortcuts", icon: "bolt.fill"))
+    } else if h.id.starts_with("settings/") {
+        kind = "Setting"
+        icon = "gearshape"
+        actions.push(plugin.action("open", "Open Settings Pane", icon: "gearshape"))
+    } else if h.id.starts_with("switchblade/") {
+        kind = "Command"
+        icon = "command"
+        actions.push(plugin.action("open", "Run Command", icon: "play.fill"))
+    } else {
+        actions.push(plugin.action("open", "Open in Obsidian", icon: "doc.text"))
+        actions.push(plugin.action("reveal", "Show in Finder", icon: "folder"))
+        actions.push(plugin.action("copy", "Copy Path", icon: "doc.on.doc", shortcut: "primary+c"))
+    }
+    plugin.item(h.id, h.title,
+        subtitle: h.subtitle.clone(),
+        icon: icon,
+        accessory: kind,
+        detail: h.preview.clone(),
+        actions: actions)
+}
+
+pub fn draw(s: State) -> plugin.View {
+    let items: Vec<plugin.ListItem> = Vec.with_capacity<plugin.ListItem>(s.hits.len())
+    for h in s.hits { items.push(to_item(h)) }
+    let actions: Vec<plugin.Action> = []
+    let current = "All"
+    let all = filters()
+    for i in 0..all.len() { if all[i].0 == s.filter { current = all[i].1.clone() } }
+    // With no rows, Enter runs the first action: search again, rather than switch to All.
+    if items.is_empty() { actions.push(plugin.action("$FILTER_PREFIX${s.filter}", "Search Again", icon: "arrow.clockwise")) }
+    for i in 0..all.len() {
+        let (collection, title) = all[i].clone()
+        actions.push(plugin.action("$FILTER_PREFIX$collection", "Search $title", icon: "magnifyingglass", shortcut: "primary+${i + 1}"))
+    }
+    actions.push(plugin.action("preview", if s.preview { "Hide Preview" } else { "Show Preview" }, icon: if s.preview { "eye.slash" } else { "eye" }))
+    plugin.list(
+        placeholder: if s.filter.is_empty() { "Describe what you are after" } else { "Describe what you are after in $current" },
+        loading: s.searching is .Some,
+        error: s.error.clone(),
+        items: items,
+        empty: .Some(plugin.empty(if std.text.trim(s.text).len() >= 3 { "Nothing found" } else if s.filter.is_empty() { "Searching everything" } else { "Searching $current only" },
+            icon: "magnifyingglass",
+            message: "⌘1 to ⌘6 pick All, Apps, Notes, Shortcuts, Settings or Commands")),
+        detail: s.preview,
+        actions: actions)
+}

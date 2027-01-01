@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one Markdown note per installed app, shortcut, System Settings pane and Tinycast command for the qmd `tinycast` index.
+"""Build one Markdown note per installed app, shortcut, System Settings pane, Tinycast command and Switchblade command for the qmd `tinycast` index.
 
 Standard library only. Network and subprocess lookups sit behind small
 functions so the tests can pass data in instead.
@@ -36,6 +36,8 @@ SETTINGS_POINT = "com.apple.Settings.extension.ui"
 COMMANDS_OUT = "~/.local/share/tinycast-semantic/commands"
 TINYCAST_EXTENSIONS = "~/Library/Application Support/com.abueammar.tinycast/extensions"
 OWN_EXTENSION = "tinycast-semantic"
+SWITCHBLADE_OUT = "~/.local/share/tinycast-semantic/switchblade"
+SWITCHBLADE = "/opt/homebrew/bin/switchblade"
 SHORTCUTS = "/usr/bin/shortcuts"
 SHORTCUT_LINE = re.compile(r"(.+) \(([0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12})\)")
 CACHE_DIR = Path("~/.cache/tinycast-semantic").expanduser()
@@ -181,6 +183,28 @@ def tinycast_commands(curated: dict) -> list[dict]:
         for key, config in curated.items()
         if key.startswith("command.")
     ]
+
+
+# --- Switchblade commands -------------------------------------------------
+
+
+def parse_switchblade(text: str) -> list[dict]:
+    """One item per command in `switchblade commands`, less the `deny` ones, which its links refuse to run."""
+    return [
+        {"id": command["id"], "key": command["id"], "name": command["title"]}
+        for command in json.loads(text)["data"]["commands"]
+        if command["policy"] != "deny"
+    ]
+
+
+def list_switchblade() -> list[dict] | None:
+    """Switchblade's own commands, or None when it is missing or its answer cannot be read."""
+    try:
+        done = subprocess.run([SWITCHBLADE, "commands"], capture_output=True, text=True, timeout=60, check=True)
+        return parse_switchblade(done.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError, KeyError, TypeError) as exc:
+        warn(f"switchblade commands failed ({exc})")
+        return None
 
 
 def category_label(category_type: str | None) -> str | None:
@@ -580,6 +604,7 @@ def main(argv=None) -> int:
         curated_shortcuts = load_curated(curated_path, "shortcuts")
         curated_settings = load_curated(curated_path, "settings")
         curated_commands = load_curated(curated_path, "commands")
+        curated_switchblade = load_curated(curated_path, "switchblade")
     except (tomllib.TOMLDecodeError, OSError) as exc:
         warn(f"{curated_path}: {exc}")
         return 2
@@ -622,6 +647,10 @@ def main(argv=None) -> int:
         else:
             commands = extensions + tinycast_commands(curated_commands)
             report("commands", build_items(commands, curated_commands, Path(COMMANDS_OUT).expanduser(), phrases=phrases))
+        report(
+            "switchblade",
+            build_items(list_switchblade(), curated_switchblade, Path(SWITCHBLADE_OUT).expanduser(), phrases=phrases),
+        )
     except OSError as exc:
         warn(f"cannot write notes: {exc}")
         return 2

@@ -8,11 +8,13 @@ Shared decisions for the note builder (`apps/`), the curated app and shortcut te
 - Shortcut notes: `~/.local/share/tinycast-semantic/shortcuts/<id>.md`. The ID is the UUID that `shortcuts list --show-identifiers` prints.
 - Settings pane notes: `~/.local/share/tinycast-semantic/settings/<bundle id>.md`, one per `.appex` in `/System/Library/ExtensionKit/Extensions` whose extension point is `com.apple.Settings.extension.ui`.
 - Command notes: `~/.local/share/tinycast-semantic/commands/<id>.md`. An extension command's ID is `extension.<extension name>.<command name>`, from the `package.json` files under `~/Library/Application Support/com.abueammar.tinycast/extensions/`. A Tinycast command's ID is `command.<slug>`, its `tinycast://command/<slug>` link.
+- Switchblade command notes: `~/.local/share/tinycast-semantic/switchblade/<id>.md`. The ID is the one `switchblade commands` prints; commands with the `deny` policy are left out.
 - Vault root: `/Users/adam/Library/Mobile Documents/iCloud~md~obsidian/Documents/Obsidian`.
-- qmd index `tinycast` (every qmd command passes `--index tinycast`), collections `vault`, `apps`, `shortcuts`, `settings` and `commands`, HTTP on `127.0.0.1:8182`.
+- qmd index `tinycast` (every qmd command passes `--index tinycast`), collections `vault`, `apps`, `shortcuts`, `settings`, `commands` and `switchblade`, HTTP on `127.0.0.1:8182`.
+- Switchblade helper: `switchblade/serve.ts`, HTTP on `127.0.0.1:8183`.
 - Caches: `~/.cache/tinycast-semantic/`.
 - Query log: `~/.cache/tinycast-semantic/queries.jsonl`. Each opened result appends one JSON line: `{"at": "<ISO 8601>", "query": "<text>", "collections": [...], "picked": "<result ID>", "rank": <1-based>}`.
-- Result IDs: `apps/<bundle id>.md`, `shortcuts/<id>.md`, `settings/<bundle id>.md`, `commands/<id>.md` and `vault/<path relative to the vault root>`. The eval fixtures and the query log both use them.
+- Result IDs: `apps/<bundle id>.md`, `shortcuts/<id>.md`, `settings/<bundle id>.md`, `commands/<id>.md`, `switchblade/<id>.md` and `vault/<path relative to the vault root>`. The eval fixtures and the query log both use them.
 - No step runs `qmd query`, `qmd vsearch` or `qmd bench`: they load the 1.1 GB expansion model or the 640 MB reranker. Only the embedder (`embeddinggemma-300M`) is approved.
 
 ## Note format
@@ -64,6 +66,8 @@ name = "Clipboard History"
 description = "..."
 ```
 
+Switchblade's commands sit under `[switchblade."<id>"]`, with the same keys and rules. Curated text is their only description source.
+
 ## App description sources, first match wins
 
 1. `curated.toml`.
@@ -84,7 +88,7 @@ App folders: `/Applications`, `/Applications/Utilities`, `/System/Applications`,
  "collections": ["vault", "apps", "shortcuts"], "limit": 20, "rerank": false}
 ```
 
-`collections` holds one or more of `vault`, `apps`, `shortcuts`, `settings` and `commands`; all five by default. The search bar dropdown picks All, Apps, Notes, Shortcuts, Settings or Commands.
+`collections` holds one or more of `vault`, `apps`, `shortcuts`, `settings` and `commands`; all five by default. The Switchblade plugin sends `switchblade` in place of `commands`. The search bar dropdown picks All, Apps, Notes, Shortcuts, Settings or Commands.
 
 Response: `{"results": [{docid, file, title, score, context, line, snippet}]}`.
 
@@ -99,3 +103,4 @@ Response: `{"results": [{docid, file, title, score, context, line, snippet}]}`.
 - Settings pane: `x-apple.systempreferences:<bundle id>`.
 - Extension command: `tinycast://extensions/<extension name>/<command name>` through the extension API's `open()`, which Tinycast runs in-process.
 - Tinycast command: `/usr/bin/open tinycast://command/<slug>`. The extension API's `open()` sends any other `tinycast://` link back to the launcher (Tinycast 0.19.1 `ExtensionHostBridge.swift:539-569`). Only commands that `DeepLinkConsentPolicy` opens without asking are indexed.
+- Switchblade command: `switchblade open switchblade://command/<id>`, never `switchblade run`, which skips the confirmation on risky commands.

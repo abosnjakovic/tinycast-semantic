@@ -58,7 +58,7 @@ export function runShortcutArgs(id: string): string[] {
 export const COLLECTIONS = ["vault", "apps", "shortcuts", "settings", "commands"] as const;
 export type Collection = (typeof COLLECTIONS)[number];
 
-export function buildRequest(text: string, collections: readonly Collection[] = COLLECTIONS) {
+export function buildRequest(text: string, collections: readonly string[] = COLLECTIONS) {
   return {
     searches: [
       { type: "lex", query: text },
@@ -71,7 +71,7 @@ export function buildRequest(text: string, collections: readonly Collection[] = 
 }
 
 /** qmd snippets read `12: @@ -11,4 @@ (10 before, 3 after)` then numbered body lines. */
-function snippetBody(snippet: unknown): string[] {
+export function snippetBody(snippet: unknown): string[] {
   return String(snippet ?? "")
     .split("\n")
     .map((line) => line.replace(/^\s*\d+: ?/, ""))
