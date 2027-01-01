@@ -6,7 +6,7 @@ priv const FILTER_KEY: str = "filter"
 /// Action IDs that pick a filter are this plus the collection; "" searches everything.
 priv const FILTER_PREFIX: str = "in:"
 
-/// Collection and menu title, in ⌘1 to ⌘6 order.
+/// Collection and menu title, in ⌃1 to ⌃6 order. Window managers often take ⌘1 to ⌘9 for workspaces.
 priv fn filters() -> Vec<(str, str)> {
     [
         ("", "All"),
@@ -223,7 +223,7 @@ pub fn draw(s: State) -> plugin.View {
     if items.is_empty() { actions.push(plugin.action("$FILTER_PREFIX${s.filter}", "Search Again", icon: "arrow.clockwise")) }
     for i in 0..all.len() {
         let (collection, title) = all[i].clone()
-        actions.push(plugin.action("$FILTER_PREFIX$collection", "Search $title", icon: "magnifyingglass", shortcut: "primary+${i + 1}"))
+        actions.push(plugin.action("$FILTER_PREFIX$collection", "Search $title", icon: "magnifyingglass", shortcut: "ctrl+${i + 1}"))
     }
     actions.push(plugin.action("preview", if s.preview { "Hide Preview" } else { "Show Preview" }, icon: if s.preview { "eye.slash" } else { "eye" }))
     plugin.list(
@@ -233,7 +233,7 @@ pub fn draw(s: State) -> plugin.View {
         items: items,
         empty: .Some(plugin.empty(if std.text.trim(s.text).len() >= 3 { "Nothing found" } else if s.filter.is_empty() { "Searching everything" } else { "Searching $current only" },
             icon: "magnifyingglass",
-            message: "⌘1 to ⌘6 pick All, Apps, Notes, Shortcuts, Settings or Commands")),
+            message: "⌃1 to ⌃6 pick All, Apps, Notes, Shortcuts, Settings or Commands")),
         detail: s.preview,
         actions: actions)
 }

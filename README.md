@@ -39,7 +39,7 @@ macOS ties the vault permission to one build of Node, so it asks again after Hom
 
 It lists the same results as the Tinycast command, except that Switchblade's commands replace Tinycast's. Plugins cannot start programs or read files, so the plugin asks `serve.ts` to search and to open what you pick.
 
-- ⌘1 to ⌘6 pick All, Apps, Notes, Shortcuts, Settings or Commands. The plugin keeps the last choice.
+- ⌃1 to ⌃6 pick All, Apps, Notes, Shortcuts, Settings or Commands. The plugin keeps the last choice.
 - ⌘K lists the other actions: Copy Bundle ID, Copy Path, Show in Finder, Open in Shortcuts, and Show Preview or Hide Preview.
 - Enter on a command opens its `switchblade://command/<id>` link. Empty Trash, Shut Down and the other risky ones stop at a confirmation. The three commands Switchblade refuses to open from a link are not indexed.
 - A shortcut closes the panel as it starts. If it fails later, the panel comes back with the reason.
